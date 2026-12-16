@@ -1,0 +1,690 @@
+import { PORTAL_NOTES } from "@/lib/service-catalog";
+import { PROFILE_BLOCKS } from "@/lib/profile";
+import {
+  archivedNotices,
+  currentNotices,
+  fileSizeLabel,
+  regionalNews,
+  getDocument,
+  getDocuments,
+  getNotice,
+  getNotices,
+  getService,
+  getServices,
+  getWork,
+  getWorks,
+  isPublicStatus,
+  publicDocuments,
+  publicWorks,
+  publishedResolutions,
+  upcomingMeetings,
+} from "@/lib/content";
+import { englishMissing, formatDate, paragraphs, tx } from "@/lib/format";
+import { DOC_CATEGORIES, docCategoryLabel, ui, workStatusLabel } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
+import { SITE, localeHref } from "@/lib/site";
+import type { DocCategory, DocRecord, Locale, Notice, Service, Work, WorkStatus } from "@/lib/types";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Breadcrumbs, ExternalAnchor, Related, SampleBadge, SampleBanner, UpdatedLine } from "./bits";
+
+function EnglishNote({ locale, missing }: { locale: Locale; missing: boolean }) {
+  if (locale !== "en" || !missing) return null;
+  return <p className="meta">{ui(locale).englishPending}</p>;
+}
+
+export async function ServicesPage() {
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const services = getServices();
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "नागरिक सेवा" }]} />
+        <h1>{locale === "en" ? "Citizen Services" : "नागरिक सेवा"}</h1>
+        <p className="lede">{copy.servicesIntro}</p>
+        <div className="card-grid three">
+          {services.map((service) => (
+            <article className="card" key={service.id} id={service.id}>
+              {service.charter ? <p className="meta">{locale === "en" ? "State service charter" : "राज्य सेवा सनद"}</p> : null}
+              <h2>{tx(service.title, locale)}</h2>
+              <p>{tx(service.summary, locale)}</p>
+              <p className="actions">
+                <a className="btn" href={localeHref(locale, `/services/${service.id}`)}>{copy.view}</a>
+              </p>
+            </article>
+          ))}
+        </div>
+        <section className="card">
+          <h2>{locale === "en" ? "Other government portals" : "इतर शासकीय पोर्टल"}</h2>
+          {PORTAL_NOTES.map((note) => (
+            <p key={note.mr}>{tx(note, locale)}</p>
+          ))}
+          <p>
+            <ExternalAnchor href="https://aaplesarkar.mahaonline.gov.in/">
+              {locale === "en" ? "Aaple Sarkar" : "आपले सरकार"}
+            </ExternalAnchor>
+          </p>
+        </section>
+        <UpdatedLine locale={locale} iso="2026-12-16" />
+      </div>
+    </div>
+  );
+}
+
+export async function ServiceDetail({ slug }: { slug: string }) {
+  const service = getService(slug);
+  if (!service) notFound();
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const others = getServices().filter((item) => item.id !== service.id).slice(0, 3);
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { href: "/", label: "मुखपृष्ठ" },
+            { href: "/services", label: "नागरिक सेवा" },
+            { label: service.title.mr },
+          ]}
+        />
+        {service.placeholder ? <ServicePlaceholder service={service} locale={locale} /> : <ServiceArticle service={service} locale={locale} />}
+        <Related
+          locale={locale}
+          links={[
+            ...others.map((item) => ({ href: `/services/${item.id}`, label: tx(item.title, locale) })),
+            { href: "/documents", label: locale === "en" ? "Documents" : "दस्तऐवज" },
+            { href: "/contact", label: locale === "en" ? "Contact" : "संपर्क" },
+          ]}
+        />
+        <UpdatedLine locale={locale} iso={service.updatedAt} />
+      </div>
+    </div>
+  );
+}
+
+function ServiceArticle({ service, locale }: { service: Service; locale: Locale }) {
+  const copy = ui(locale);
+  return (
+    <article className="stack">
+      <h1>{tx(service.title, locale)}</h1>
+      <EnglishNote locale={locale} missing={englishMissing(service.title)} />
+      <p>{tx(service.summary, locale)}</p>
+      <section>
+        <h2>{copy.eligibility}</h2>
+        <p>{tx(service.eligibility, locale)}</p>
+      </section>
+      <section>
+        <h2>{copy.docsNeeded}</h2>
+        <p className="meta">{copy.guidanceNote}</p>
+        <ul>
+          {service.documents.map((item) => (
+            <li key={item.mr}>{tx(item, locale)}</li>
+          ))}
+        </ul>
+      </section>
+      {service.charter ? <CharterTable service={service} locale={locale} /> : null}
+      {service.notes?.map((note) => (
+        <p key={note.mr}>{tx(note, locale)}</p>
+      ))}
+      {service.id === "birth-certificate" || service.id === "death-certificate" ? (
+        <p>
+          <ExternalAnchor href={SITE.crs}>
+            {locale === "en" ? "Civil Registration System" : "सिव्हिल रजिस्ट्रेशन सिस्टम"}
+            <span className="visually-hidden"> ({copy.external})</span>
+          </ExternalAnchor>
+        </p>
+      ) : null}
+      {!service.charter && service.id === "local-certificates" ? (
+        <ul>
+          {service.otherItems.map((item) => (
+            <li key={item.mr}>{tx(item, locale)} — {copy.pending}</li>
+          ))}
+        </ul>
+      ) : null}
+      {service.showPortal ? (
+        <p className="actions">
+          <ExternalAnchor className="btn" href={SITE.portal}>
+            {copy.applyPortal}
+            <span className="visually-hidden"> ({copy.external})</span>
+          </ExternalAnchor>
+        </p>
+      ) : null}
+    </article>
+  );
+}
+
+function CharterTable({ service, locale }: { service: Service; locale: Locale }) {
+  const row = service.charter;
+  if (!row) return null;
+  const labels = locale === "en"
+    ? ["Time", "Designated officer", "First appeal", "Second appeal", "Fee", "Where"]
+    : ["मुदत", "नियुक्त अधिकारी", "पहिले अपील", "दुसरे अपील", "शुल्क", "कुठे"];
+  const values = [row.time, row.officer, row.firstAppeal, row.secondAppeal, row.fee, row.where];
+  return (
+    <div className="table-wrap">
+      <table className="fact-table">
+        <caption>{locale === "en" ? "State service charter" : "राज्य सेवा सनद"}</caption>
+        <tbody>
+          {labels.map((label, index) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{tx(values[index], locale)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function ServicePlaceholder({ service, locale }: { service: Service; locale: Locale }) {
+  const copy = ui(locale);
+  return (
+    <article className="stack">
+      <h1>{tx(service.title, locale)}</h1>
+      <p className="pending-note">{copy.otherIntro}</p>
+      <ul className="card-grid">
+        {service.otherItems.map((item) => (
+          <li className="card" key={item.mr}>
+            <h2>{tx(item, locale)}</h2>
+            <p>{copy.notConfirmed}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+export async function NoticesPage() {
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const meetings = upcomingMeetings();
+  const notices = currentNotices();
+  const resolutions = publishedResolutions();
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "सूचना व ग्रामसभा" }]} />
+        <h1>{locale === "en" ? "Notices and Gram Sabha" : "सूचना व ग्रामसभा"}</h1>
+        <p className="actions"><a className="btn secondary" href={localeHref(locale, "/notices/archive")}>{copy.archiveLink}</a></p>
+        <section>
+          <h2>{copy.gramSabha}</h2>
+          {meetings.length ? (
+            <div className="card-grid">{meetings.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
+          ) : <p className="pending-note">{copy.noMeeting}</p>}
+        </section>
+        <section>
+          <h2>{copy.noticesHeading}</h2>
+          {notices.length ? (
+            <div className="card-grid">{notices.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
+          ) : <p className="pending-note">{copy.noCurrentNotices}</p>}
+        </section>
+        <section id="regional">
+          <h2>{locale === "en" ? "Regional records" : "प्रादेशिक नोंदी"}</h2>
+          <p>{locale === "en"
+            ? "Dated newspaper and portal records. These are not Gram Panchayat notices and they are not the current official bearer list."
+            : "दिनांकित वर्तमानपत्र आणि पोर्टल नोंदी. या ग्रामपंचायतीच्या अधिकृत सूचना नाहीत आणि सद्य अधिकृत पदाधिकारी यादी नाहीत."}</p>
+          <div className="card-grid">
+            {regionalNews().map((notice) => (
+              <article className="card" key={notice.id}>
+                <h3>{tx(notice.title, locale)}</h3>
+                <p className="meta">{notice.sourceNote ? tx(notice.sourceNote, locale) : formatDate(notice.publishedOn, locale)}</p>
+                <p>{tx(notice.summary, locale)}</p>
+                <p className="actions">
+                  <a className="btn" href={localeHref(locale, `/notices/${notice.id}`)}>{copy.view}</a>
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section>
+          <h2>{copy.resolutions}</h2>
+          {resolutions.length ? (
+            <div className="card-grid">{resolutions.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
+          ) : <p className="pending-note">{copy.noResolutions}</p>}
+        </section>
+        <UpdatedLine locale={locale} iso="2026-12-16" />
+      </div>
+    </div>
+  );
+}
+
+function NoticeCard({ notice, locale }: { notice: Notice; locale: Locale }) {
+  const copy = ui(locale);
+  return (
+    <article className="card">
+      {notice.sample ? <p><SampleBadge locale={locale} /></p> : null}
+      <h3>{tx(notice.title, locale)}</h3>
+      <p className="meta">{copy.publicationDate}: {formatDate(notice.publishedOn, locale)}</p>
+      <p>{tx(notice.summary, locale)}</p>
+      <p className="actions">
+        <a className="btn" href={localeHref(locale, `/notices/${notice.id}`)}>{copy.view}</a>
+      </p>
+    </article>
+  );
+}
+
+export async function ArchivePage() {
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const notices = archivedNotices();
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { href: "/", label: "मुखपृष्ठ" },
+            { href: "/notices", label: "सूचना व ग्रामसभा" },
+            { label: "जुनी सूचना संग्रह" },
+          ]}
+        />
+        <h1>{copy.archiveTitle}</h1>
+        {notices.length ? (
+          <div className="card-grid">{notices.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
+        ) : <p className="pending-note">{copy.noCurrentNotices}</p>}
+        <UpdatedLine locale={locale} iso="2026-12-16" />
+      </div>
+    </div>
+  );
+}
+
+export async function NoticeDetail({ slug }: { slug: string }) {
+  const notice = getNotice(slug);
+  if (!notice || !isPublicStatus(notice.status)) notFound();
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const related = getNotices()
+    .filter((item) => item.id !== notice.id && item.status === "published")
+    .slice(0, 3);
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { href: "/", label: "मुखपृष्ठ" },
+            { href: "/notices", label: "सूचना व ग्रामसभा" },
+            { label: notice.title.mr },
+          ]}
+        />
+        <NoticeArticle notice={notice} locale={locale} />
+        <Related
+          locale={locale}
+          links={[
+            ...related.map((item) => ({ href: `/notices/${item.id}`, label: tx(item.title, locale) })),
+            { href: "/notices/archive", label: copy.archiveLink },
+            { href: "/contact", label: locale === "en" ? "Contact" : "संपर्क" },
+          ]}
+        />
+        <UpdatedLine locale={locale} iso={notice.updatedAt} />
+      </div>
+    </div>
+  );
+}
+
+export function NoticeArticle({ notice, locale }: { notice: Notice; locale: Locale }) {
+  const copy = ui(locale);
+  const time = locale === "en" && notice.timeEn ? notice.timeEn : notice.time;
+  return (
+    <article className="stack">
+      {notice.sample ? <SampleBanner>{copy.sampleNotice}</SampleBanner> : null}
+      {notice.channel === "regional" ? (
+        <p className="sample-banner">
+          {locale === "en"
+            ? "Regional record. This is not an official Gram Panchayat notice and not the current bearer list."
+            : "प्रादेशिक नोंद. ही ग्रामपंचायतीची अधिकृत सूचना नाही आणि सद्य पदाधिकारी यादी नाही."}
+        </p>
+      ) : null}
+      <h1>{tx(notice.title, locale)}</h1>
+      <EnglishNote locale={locale} missing={englishMissing(notice.title)} />
+      <dl>
+        <div>
+          <dt>{copy.publicationDate}</dt>
+          <dd>{notice.sourceNote ? tx(notice.sourceNote, locale) : formatDate(notice.publishedOn, locale)}</dd>
+        </div>
+        {notice.meetingDate ? (
+          <div>
+            <dt>{copy.meetingDate}</dt>
+            <dd>{formatDate(notice.meetingDate, locale)}</dd>
+          </div>
+        ) : null}
+        {time ? (
+          <div>
+            <dt>{copy.time}</dt>
+            <dd>{time} {notice.timeIsSample ? <SampleBadge locale={locale} /> : null}</dd>
+          </div>
+        ) : null}
+        {tx(notice.venue, locale) ? (
+          <div>
+            <dt>{copy.venue}</dt>
+            <dd>{tx(notice.venue, locale)} {notice.venueIsSample ? <SampleBadge locale={locale} /> : null}</dd>
+          </div>
+        ) : null}
+        {notice.deadline ? (
+          <div>
+            <dt>{copy.deadline}</dt>
+            <dd>{formatDate(notice.deadline, locale)}</dd>
+          </div>
+        ) : null}
+        {tx(notice.location, locale) ? (
+          <div>
+            <dt>{copy.location}</dt>
+            <dd>{tx(notice.location, locale)}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>{copy.approverPending.split(":")[0]}</dt>
+          <dd>{notice.approver.trim() ? notice.approver : copy.pending}</dd>
+        </div>
+      </dl>
+      {paragraphs(tx(notice.body, locale) || tx(notice.summary, locale)).map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      {notice.agenda.length ? (
+        <section>
+          <h2>{notice.sample ? copy.agendaSample : copy.agenda}</h2>
+          <ul>
+            {notice.agenda.map((item) => (
+              <li key={item.mr || item.en}>{tx(item, locale)}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      <FileActions locale={locale} filePath={notice.filePath} />
+    </article>
+  );
+}
+
+function FileActions({ locale, filePath }: { locale: Locale; filePath: string }) {
+  const copy = ui(locale);
+  if (!filePath) return null;
+  const size = fileSizeLabel(filePath);
+  if (!size) return <p className="pending-note">{copy.fileMissing}</p>;
+  return (
+    <p className="actions">
+      <a className="btn secondary" href={filePath} target="_blank" rel="noopener noreferrer">{copy.view}</a>
+      <a className="btn" href={filePath} download>{copy.download}</a>
+      <span className="meta">{size}</span>
+    </p>
+  );
+}
+
+export async function WorksPage({ status }: { status: string }) {
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const allowed: WorkStatus[] = ["planned", "ongoing", "complete"];
+  const selected = allowed.includes(status as WorkStatus) ? (status as WorkStatus) : "";
+  const works = publicWorks().filter((work) => (selected ? work.workStatus === selected : true));
+  const filters: { href: string; label: string; current: boolean }[] = [
+    { href: "/works", label: copy.all, current: selected === "" },
+    { href: "/works?status=planned", label: copy.statusPlanned, current: selected === "planned" },
+    { href: "/works?status=ongoing", label: copy.statusOngoing, current: selected === "ongoing" },
+    { href: "/works?status=complete", label: copy.statusComplete, current: selected === "complete" },
+  ];
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "विकास कामे" }]} />
+        <h1>{copy.worksHeading}</h1>
+        <p>
+          {locale === "en"
+            ? "The road card below is a published Zilla Parishad tender. Approved cost is not shown. GPDP and Finance Commission amounts are not published here."
+            : "खालील रस्ता कार्ड प्रकाशित जिल्हा परिषद निविदा आहे. मंजूर खर्च दाखवलेला नाही. आराखडा आणि वित्त आयोगाच्या रकमा येथे नाहीत."}
+        </p>
+        <nav className="filters" aria-label={copy.filterStatus}>
+          {filters.map((filter) => (
+            <a key={filter.href} href={localeHref(locale, filter.href)} aria-current={filter.current ? "true" : undefined}>
+              {filter.label}
+            </a>
+          ))}
+        </nav>
+        <section className="card" id="gpdp">
+          <h2>{tx(PROFILE_BLOCKS.find((block) => block.id === "gpdp")!.title, locale)}</h2>
+          <p>{tx(PROFILE_BLOCKS.find((block) => block.id === "gpdp")!.body, locale)}</p>
+        </section>
+        <section className="card" id="mgnrega">
+          <h2>{tx(PROFILE_BLOCKS.find((block) => block.id === "mgnrega")!.title, locale)}</h2>
+          <p>{tx(PROFILE_BLOCKS.find((block) => block.id === "mgnrega")!.body, locale)}</p>
+        </section>
+        {works.length ? (
+          <div className="card-grid three">
+            {works.map((work) => <WorkCard key={work.id} work={work} locale={locale} />)}
+          </div>
+        ) : <p className="pending-note">{copy.noWorks}</p>}
+        <UpdatedLine locale={locale} iso="2026-12-16" />
+      </div>
+    </div>
+  );
+}
+
+function WorkCard({ work, locale }: { work: Work; locale: Locale }) {
+  const copy = ui(locale);
+  return (
+    <article className="card">
+      {work.sample ? <p><SampleBadge locale={locale} /></p> : null}
+      <h3>{tx(work.title, locale)}</h3>
+      <p>{copy.location}: {tx(work.location, locale)}</p>
+      <p>{work.displayStatus ? tx(work.displayStatus, locale) : workStatusLabel(work.workStatus, locale)}</p>
+      <p className="meta">{copy.lastUpdate}: {formatDate(work.updatedAt, locale)}</p>
+      <p className="actions">
+        <a className="btn" href={localeHref(locale, `/works/${work.id}`)}>{copy.view}</a>
+      </p>
+    </article>
+  );
+}
+
+export async function WorkDetail({ slug }: { slug: string }) {
+  const work = getWork(slug);
+  if (!work || work.status !== "published") notFound();
+  const locale = await getLocale();
+  const related = getWorks().filter((item) => item.id !== work.id && item.status === "published").slice(0, 2);
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { href: "/", label: "मुखपृष्ठ" },
+            { href: "/works", label: "विकास कामे" },
+            { label: work.title.mr },
+          ]}
+        />
+        <WorkArticle work={work} locale={locale} />
+        <Related
+          locale={locale}
+          links={[
+            ...related.map((item) => ({ href: `/works/${item.id}`, label: tx(item.title, locale) })),
+            { href: "/works", label: locale === "en" ? "All works" : "सर्व विकास कामे" },
+            { href: "/contact", label: locale === "en" ? "Contact" : "संपर्क" },
+          ]}
+        />
+        <UpdatedLine locale={locale} iso={work.updatedAt} />
+      </div>
+    </div>
+  );
+}
+
+export function WorkArticle({ work, locale }: { work: Work; locale: Locale }) {
+  const copy = ui(locale);
+  return (
+    <article className="stack">
+      {work.sample ? <SampleBanner>{copy.sampleWork}</SampleBanner> : null}
+      <h1>{tx(work.title, locale)}</h1>
+      <EnglishNote locale={locale} missing={englishMissing(work.title)} />
+      <div className="photo-frame">
+        {work.photoPath ? (
+          <Image src={work.photoPath} alt={tx(work.title, locale)} width={960} height={540} />
+        ) : (
+          <p>{locale === "en" ? "No photograph is attached." : "छायाचित्र जोडलेले नाही."}</p>
+        )}
+      </div>
+      <dl>
+        <div>
+          <dt>{copy.location}</dt>
+          <dd>{tx(work.location, locale) || copy.pending}</dd>
+        </div>
+        <div>
+          <dt>{copy.filterStatus}</dt>
+          <dd>{work.displayStatus ? tx(work.displayStatus, locale) : workStatusLabel(work.workStatus, locale)}</dd>
+        </div>
+        <div>
+          <dt>{copy.progress}</dt>
+          <dd>{tx(work.progressNote, locale)}</dd>
+        </div>
+        {work.approvedCost.trim() ? (
+          <div>
+            <dt>{locale === "en" ? "Approved cost" : "मंजूर खर्च"}</dt>
+            <dd>{work.approvedCost}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>{copy.lastUpdate}</dt>
+          <dd>{formatDate(work.updatedAt, locale)}</dd>
+        </div>
+        <div>
+          <dt>{locale === "en" ? "Approver" : "मंजुरी नाव"}</dt>
+          <dd>{work.approver.trim() ? work.approver : copy.pending}</dd>
+        </div>
+      </dl>
+      {paragraphs(tx(work.body, locale)).map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </article>
+  );
+}
+
+export async function DocumentsPage({ category }: { category: string }) {
+  const locale = await getLocale();
+  const copy = ui(locale);
+  const selected = DOC_CATEGORIES.includes(category as DocCategory) ? (category as DocCategory) : "";
+  const documents = publicDocuments().filter((document) => (selected ? document.category === selected : true));
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "दस्तऐवज" }]} />
+        <h1>{locale === "en" ? "Documents" : "दस्तऐवज"}</h1>
+        <p>{copy.documentsIntro}</p>
+        <nav className="filters" aria-label={copy.filterType}>
+          <a href={localeHref(locale, "/documents")} aria-current={selected === "" ? "true" : undefined}>{copy.all}</a>
+          {DOC_CATEGORIES.map((item) => (
+            <a key={item} href={localeHref(locale, `/documents?category=${item}`)} aria-current={selected === item ? "true" : undefined}>
+              {docCategoryLabel(item, locale)}
+            </a>
+          ))}
+        </nav>
+        {selected ? (
+          documents.length ? (
+            <div className="card-grid">{documents.map((document) => <DocumentCard key={document.id} document={document} locale={locale} />)}</div>
+          ) : <p className="pending-note">{copy.emptyCategory}</p>
+        ) : (
+          DOC_CATEGORIES.map((item) => {
+            const group = publicDocuments().filter((document) => document.category === item);
+            return (
+              <section key={item}>
+                <h2>{docCategoryLabel(item, locale)}</h2>
+                {group.length ? (
+                  <div className="card-grid">{group.map((document) => <DocumentCard key={document.id} document={document} locale={locale} />)}</div>
+                ) : <p className="pending-note">{copy.emptyCategory}</p>}
+              </section>
+            );
+          })
+        )}
+        <UpdatedLine locale={locale} iso="2026-12-16" />
+      </div>
+    </div>
+  );
+}
+
+function DocumentCard({ document, locale }: { document: DocRecord; locale: Locale }) {
+  const copy = ui(locale);
+  const size = document.filePath ? fileSizeLabel(document.filePath) : undefined;
+  return (
+    <article className="card">
+      {document.sample ? <p><SampleBadge locale={locale} /></p> : null}
+      <h3>{tx(document.title, locale)}</h3>
+      <p className="meta">
+        {docCategoryLabel(document.category, locale)} · {formatDate(document.publishedOn, locale)}
+        {size ? ` · ${size}` : ""}
+      </p>
+      <p>{tx(document.summary, locale)}</p>
+      <p className="actions">
+        <a className="btn" href={localeHref(locale, `/documents/${document.id}`)}>{copy.view}</a>
+      </p>
+    </article>
+  );
+}
+
+export async function DocumentDetail({ slug }: { slug: string }) {
+  const document = getDocument(slug);
+  if (!document || document.status !== "published") notFound();
+  const locale = await getLocale();
+  const related = getDocuments().filter((item) => item.id !== document.id && item.status === "published").slice(0, 2);
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { href: "/", label: "मुखपृष्ठ" },
+            { href: "/documents", label: "दस्तऐवज" },
+            { label: document.title.mr },
+          ]}
+        />
+        <DocumentArticle document={document} locale={locale} />
+        <Related
+          locale={locale}
+          links={[
+            ...related.map((item) => ({ href: `/documents/${item.id}`, label: tx(item.title, locale) })),
+            { href: "/services", label: locale === "en" ? "Citizen Services" : "नागरिक सेवा" },
+            { href: "/contact", label: locale === "en" ? "Contact" : "संपर्क" },
+          ]}
+        />
+        <UpdatedLine locale={locale} iso={document.updatedAt} />
+      </div>
+    </div>
+  );
+}
+
+export function DocumentArticle({ document, locale }: { document: DocRecord; locale: Locale }) {
+  const copy = ui(locale);
+  const language = document.language === "en" ? copy.langEn : document.language === "both" ? copy.langBoth : copy.langMr;
+  const size = document.filePath ? fileSizeLabel(document.filePath) : undefined;
+  return (
+    <article className="stack">
+      {document.sample ? <SampleBanner>{copy.sampleDoc}</SampleBanner> : null}
+      <h1>{tx(document.title, locale)}</h1>
+      <EnglishNote locale={locale} missing={englishMissing(document.title)} />
+      <dl>
+        <div>
+          <dt>{copy.filterType}</dt>
+          <dd>{docCategoryLabel(document.category, locale)}</dd>
+        </div>
+        <div>
+          <dt>{copy.publicationDate}</dt>
+          <dd>{formatDate(document.publishedOn, locale)}</dd>
+        </div>
+        <div>
+          <dt>{copy.languageLabel}</dt>
+          <dd>{language}</dd>
+        </div>
+        {size ? (
+          <div>
+            <dt>{locale === "en" ? "File size" : "फाइल आकार"}</dt>
+            <dd>{size}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>{locale === "en" ? "Approver" : "मंजुरी नाव"}</dt>
+          <dd>{document.approver.trim() ? document.approver : copy.pending}</dd>
+        </div>
+      </dl>
+      {paragraphs(tx(document.body, locale) || tx(document.summary, locale)).map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      <FileActions locale={locale} filePath={document.filePath} />
+    </article>
+  );
+}

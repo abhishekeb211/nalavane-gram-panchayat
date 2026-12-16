@@ -1,0 +1,36 @@
+{
+  "entries": [
+    {
+      "q": "जन्म दाखला",
+      "key": "जन्म दाखला",
+      "count": 2,
+      "lastResultCount": 2,
+      "zeroCount": 0,
+      "lastAt": "2026-12-16T06:57:14.246Z"
+    },
+    {
+      "q": "namuna 8",
+      "key": "namuna 8",
+      "count": 1,
+      "lastResultCount": 2,
+      "zeroCount": 0,
+      "lastAt": "2026-12-16T05:59:23.998Z"
+    },
+    {
+      "q": "zzzzqqq-not-a-term",
+      "key": "zzzzqqq-not-a-term",
+      "count": 1,
+      "lastResultCount": 0,
+      "zeroCount": 1,
+      "lastAt": "2026-12-16T05:58:00.826Z"
+    },
+    {
+      "q": "birth certificate",
+      "key": "birth certificate",
+      "count": 1,
+      "lastResultCount": 2,
+      "zeroCount": 0,
+      "lastAt": "2026-12-16T05:57:58.728Z"
+    }
+  ]
+}

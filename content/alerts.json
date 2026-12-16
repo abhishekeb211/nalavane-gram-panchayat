@@ -1,0 +1,14 @@
+{
+  "active": true,
+  "sample": true,
+  "noticeId": "namuna-tatadi",
+  "headline": {
+    "mr": "नमुना: तातडीची सूचना — ही अधिकृत घटना नाही",
+    "en": "Sample urgent notice — this is not a real event"
+  },
+  "area": {
+    "mr": "नमुना विभाग",
+    "en": "Sample area"
+  },
+  "date": "2026-12-15"
+}

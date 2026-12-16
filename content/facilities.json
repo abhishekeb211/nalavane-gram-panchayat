@@ -1,0 +1,87 @@
+[
+  {
+    "id": "anganwadi",
+    "name": { "mr": "अंगणवाडी / पूर्व-प्राथमिक", "en": "Anganwadi / pre-primary" },
+    "category": "शिक्षण",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "जनगणना गाव निर्देशिका", "en": "Census village directory" },
+    "detail": {
+      "mr": "५ शासकीय पूर्व-प्राथमिक / अंगणवाडी केंद्रे. एकात्मिक बाल विकास सेवा (ICDS) अंतर्गत.",
+      "en": "5 government pre-primary / anganwadi centres, under ICDS."
+    },
+    "status": "published",
+    "updatedAt": "2011",
+    "approver": ""
+  },
+  {
+    "id": "schools",
+    "name": { "mr": "शाळा", "en": "Schools" },
+    "category": "शिक्षण",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "जनगणना गाव निर्देशिका; मतदान केंद्र नोंद; बातमीतील उल्लेख वेगळा", "en": "Census village directory; polling-station record; news mentions kept separate" },
+    "detail": {
+      "mr": "शासकीय प्राथमिक २. त्यापैकी एक जिल्हा परिषद प्राथमिक शाळा, नळवणे (मतदान केंद्र ९९, खोली १). शासकीय उच्च प्राथमिक १. खाजगी माध्यमिक १. स्थानिक विद्यार्थी सरदार पटेल हायस्कूलमध्येही जातात. बातमीतील उल्लेख, ग्रामपंचायत निर्देशिका नाही: शिक्षक तुषार आहेर, प्रसाद शिंदे. शाळा व्यवस्थापन समिती अध्यक्ष बंडू आहेर.",
+      "en": "2 government primary schools. One is Zilla Parishad Primary School, Nalavane (polling station 99, room 1). 1 government middle school. 1 private secondary school. Local students also attend Sardar Patel High School. News mention, not a Gram Panchayat directory: teachers Tushar Aher and Prasad Shinde. SMC chair Bandu Aher."
+    },
+    "status": "published",
+    "updatedAt": "2011",
+    "approver": ""
+  },
+  {
+    "id": "health",
+    "name": { "mr": "आरोग्य", "en": "Health" },
+    "category": "आरोग्य",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "जनगणना / सार्वजनिक निर्देशिका", "en": "Census / public directories" },
+    "detail": {
+      "mr": "गावात प्राथमिक आरोग्य केंद्र नाही. जवळचे केंद्र १० कि.मी. पेक्षा दूर. ऑनलाइन उपकेंद्र नोंद सापडली नाही, म्हणून उपकेंद्र गृहीत धरलेले नाही. आरोग्य शिबिरे होतात.",
+      "en": "No primary health centre in the village. The nearest centre is more than 10 km away. No online sub-centre record was found, so a sub-centre is not assumed. Health camps are held."
+    },
+    "status": "published",
+    "updatedAt": "2011",
+    "approver": ""
+  },
+  {
+    "id": "post-office",
+    "name": { "mr": "नळवणे उपपोस्ट", "en": "Nalavane Branch Post Office" },
+    "category": "टपाल",
+    "landmark": { "mr": "बेल्हे उपपोस्ट अंतर्गत", "en": "Under Belhe Sub Office" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "इंडिया पोस्ट निर्देशिका", "en": "India Post directory" },
+    "detail": {
+      "mr": "Nalavane B.O., पिन ४१२४१०, Belhe S.O. अंतर्गत. शिंदेवाडी आणि डोंगरवाडीलाही सेवा.",
+      "en": "Nalavane B.O., PIN 412410, under Belhe S.O. It also serves Shindewadi and Dongarwadi."
+    },
+    "status": "published",
+    "updatedAt": "2026-12-16",
+    "approver": ""
+  },
+  {
+    "id": "bank",
+    "name": { "mr": "बँक", "en": "Bank" },
+    "category": "वित्त",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "सार्वजनिक निर्देशिका आणि मनरेगा जॉब-कार्ड खाते तक्ता (वर्ष तक्त्यात स्पष्ट नाही)", "en": "Public directory and MGNREGA job-card account table (year not clear in the table)" },
+    "detail": {
+      "mr": "गावात बँक शाखा नाही. जवळची शाखा १० कि.मी. पेक्षा दूर. एटीएम ५ ते १० कि.मी. मनरेगा जॉब-कार्ड खाती प्रामुख्याने बँक ऑफ महाराष्ट्र ३००, बँक ऑफ इंडिया १२, एचडीएफसी ११.",
+      "en": "No bank branch in the village. The nearest branch is more than 10 km away. An ATM is 5 to 10 km away. MGNREGA job-card accounts are mainly Bank of Maharashtra 300, Bank of India 12, and HDFC 11."
+    },
+    "status": "published",
+    "updatedAt": "2026-12-16",
+    "approver": ""
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "zp-sai-road",
+    "status": "published",
+    "sample": false,
+    "title": {
+      "mr": "नळवणे साई मंदिर ते शिंदेवस्ती रस्ता करणे, ता. जुन्नर",
+      "en": "Road from the Nalavane Sai temple to Shindevasti, Taluka Junnar"
+    },
+    "summary": {
+      "mr": "पुणे जिल्हा परिषदेच्या सार्वजनिक निविदेतील रस्ता. स्थिती: निविदा प्रसिद्ध. मंजूर खर्च येथे दिलेला नाही.",
+      "en": "A Zilla Parishad public-amenity road with a published tender. Status: tender published. Approved cost is not shown."
+    },
+    "body": {
+      "mr": "स्रोत: जिल्हा परिषद सार्वजनिक सुविधा निविदा.\n\nकामाचे नाव: नळवणे साई मंदिर ते शिंदेवस्ती रस्ता करणे, ता. जुन्नर. स्थिती निविदा प्रसिद्ध. हा नमुना प्रकल्प नाही. मंजूर खर्च सार्वजनिक निविदेतून येथे उचललेला नाही, म्हणून रक्कम दाखवलेली नाही.\n\nआराखडा (GPDP) आणि १५ व्या वित्त आयोगाच्या कामांची यादी सार्वजनिक शोधात सापडली नाही. समर्थ पंचायत नळवणे (१८५९७७) पुणे DPID ४४६ आणि जुन्नर BPID ४८७२ खाली दाखवते, आणि सार्वजनिक प्रगती तक्ता No/0 होता. आकडे ई-ग्रामस्वराजवरून येणे बाकी. रक्कम येथे दिली नाही.",
+      "en": "Source: Zilla Parishad public-amenity tender.\n\nWork name: road from the Nalavane Sai temple to Shindevasti, Taluka Junnar. Status: tender published. This is not a sample project. An approved cost was not taken from the tender into this page, so no amount is shown.\n\nGPDP and 15th Finance Commission work lists were not found in public search. Samarth Panchayat lists Nalavane (185977) under Pune DPID 446 and Junnar BPID 4872, and the public progress table showed No/0. Figures must come from eGramSwaraj. No amount is stated here."
+    },
+    "publishedOn": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "category": "रस्ता",
+    "workStatus": "planned",
+    "displayStatus": { "mr": "निविदा प्रसिद्ध", "en": "Tender published" },
+    "progressNote": {
+      "mr": "निविदा प्रसिद्ध. स्रोत: जिल्हा परिषद सार्वजनिक सुविधा निविदा. मंजूर खर्च दिलेला नाही.",
+      "en": "Tender published. Source: Zilla Parishad public-amenity tender. Approved cost is not shown."
+    },
+    "approvedCost": "",
+    "filePath": "",
+    "photoPath": "",
+    "location": { "mr": "नळवणे", "en": "Nalavane" },
+    "approver": ""
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "birth-certificate",
+    "placeholder": false,
+    "title": { "mr": "जन्म दाखला", "en": "Birth certificate" },
+    "summary": {
+      "mr": "जन्म नोंदणी आणि जन्म दाखल्यासाठी अर्ज अधिकृत पोर्टलवर करा. हे पान सामान्य मार्गदर्शन आहे.",
+      "en": "Apply for birth registration and a birth certificate on the official portal. This page is general guidance."
+    },
+    "eligibility": {
+      "mr": "पालक किंवा कायदेशीर पालक या गावाच्या क्षेत्रातील जन्माच्या नोंदीसाठी अर्ज करू शकतात. नेमकी पात्रता अधिकृत पोर्टलवरील सेवेच्या अटींप्रमाणे आहे.",
+      "en": "A parent or legal guardian may apply to register a birth in this village area. The exact eligibility is the condition shown on the official portal."
+    },
+    "documents": [
+      {
+        "mr": "जन्माचा प्राथमिक पुरावा, जसे रुग्णालय किंवा स्थानिक नोंद",
+        "en": "Primary proof that the birth took place, such as a hospital or local record"
+      },
+      { "mr": "अर्जदाराची ओळख", "en": "Identity proof of the applicant" },
+      { "mr": "पत्त्याचा पुरावा", "en": "Address proof" }
+    ],
+    "otherItems": [],
+    "keywords": ["जन्म दाखला", "birth certificate", "birth", "जन्म"],
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "death-certificate",
+    "placeholder": false,
+    "title": { "mr": "मृत्यू दाखला", "en": "Death certificate" },
+    "summary": {
+      "mr": "मृत्यू नोंदणी आणि मृत्यू दाखल्यासाठी अर्ज अधिकृत पोर्टलवर करा. हे पान सामान्य मार्गदर्शन आहे.",
+      "en": "Apply for death registration and a death certificate on the official portal. This page is general guidance."
+    },
+    "eligibility": {
+      "mr": "नातेवाईक किंवा घटना नोंदवणारी व्यक्ती अर्ज करू शकते. नेमकी पात्रता अधिकृत पोर्टलवरील अटींप्रमाणे आहे.",
+      "en": "A relative or the person reporting the event may apply. The exact eligibility is the condition on the official portal."
+    },
+    "documents": [
+      {
+        "mr": "मृत्यूचा प्राथमिक पुरावा, जसे रुग्णालय किंवा स्थानिक नोंद",
+        "en": "Primary proof of death, such as a hospital or local record"
+      },
+      { "mr": "अर्जदाराची ओळख", "en": "Identity proof of the applicant" },
+      { "mr": "पत्त्याचा पुरावा", "en": "Address proof" }
+    ],
+    "otherItems": [],
+    "keywords": ["मृत्यू दाखला", "death certificate", "death", "मृत्यू"],
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "marriage-registration",
+    "placeholder": false,
+    "title": { "mr": "विवाह नोंदणी", "en": "Marriage registration" },
+    "summary": {
+      "mr": "विवाह नोंदणीसाठी अर्ज अधिकृत पोर्टलवर करा. हे पान सामान्य मार्गदर्शन आहे.",
+      "en": "Apply for marriage registration on the official portal. This page is general guidance."
+    },
+    "eligibility": {
+      "mr": "विवाह नोंदवू इच्छिणारे पक्ष अधिकृत पोर्टलवरील अटींनुसार अर्ज करतात. वय, कागदपत्रे आणि मुदत येथे स्वतंत्रपणे ठरवलेली नाही.",
+      "en": "The parties who want the marriage registered apply under the conditions on the official portal. Age, documents, and time limits are not set on this page."
+    },
+    "documents": [
+      { "mr": "दोन्ही पक्षांची ओळख", "en": "Identity proof of both parties" },
+      { "mr": "पत्त्याचा पुरावा", "en": "Address proof" },
+      {
+        "mr": "पोर्टलवर सांगितलेले इतर पुरावे",
+        "en": "Any other proof listed on the portal"
+      }
+    ],
+    "otherItems": [],
+    "keywords": ["विवाह नोंदणी", "marriage certificate", "marriage registration", "marriage", "विवाह"],
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "other",
+    "placeholder": true,
+    "title": { "mr": "इतर सेवा", "en": "Other services" },
+    "summary": {
+      "mr": "या सेवांची स्थानिक माहिती अद्याप प्रसिद्ध केलेली नाही.",
+      "en": "Local information for these services is not published yet."
+    },
+    "eligibility": { "mr": "", "en": "" },
+    "documents": [],
+    "otherItems": [
+      { "mr": "राहतेपणा दाखला", "en": "Residence certificate" },
+      { "mr": "मालमत्ता कर", "en": "Property tax" },
+      { "mr": "इतर प्रमाणपत्रे", "en": "Other certificates" }
+    ],
+    "keywords": ["इतर सेवा", "other services"],
+    "updatedAt": "2026-12-16"
+  }
+]

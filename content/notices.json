@@ -1,0 +1,391 @@
+[
+  {
+    "id": "namuna-tatadi",
+    "kind": "notice",
+    "status": "published",
+    "sample": true,
+    "title": {
+      "mr": "नमुना: तातडीची सूचना",
+      "en": "Sample urgent notice"
+    },
+    "summary": {
+      "mr": "ही फक्त नमुना सूचना आहे. कोणतीही खरी घटना, बंद किंवा आदेश येथे दिलेला नाही.",
+      "en": "This is only a sample notice. It does not describe a real event, closure, or order."
+    },
+    "body": {
+      "mr": "ही फक्त नमुना सूचना आहे. कोणतीही खरी घटना, बंद किंवा आदेश येथे दिलेला नाही.\n\nसंकेतस्थळावर तातडीची पट्टी कशी दिसेल हे दाखवण्यासाठी ही नोंद ठेवली आहे. ग्रामपंचायत खरी सूचना प्रसिद्ध करेपर्यंत ही नमुना म्हणूनच वाचा.",
+      "en": "This is only a sample notice. It does not describe a real event, closure, or order.\n\nThe record shows how an urgent strip will look. Read it as a sample until the Gram Panchayat publishes a real notice."
+    },
+    "publishedOn": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "नमुना विभाग",
+      "en": "Sample area"
+    },
+    "approver": ""
+  },
+  {
+    "id": "namuna-sarv",
+    "kind": "notice",
+    "status": "published",
+    "sample": true,
+    "title": {
+      "mr": "नमुना: सर्वसाधारण सूचना",
+      "en": "Sample general notice"
+    },
+    "summary": {
+      "mr": "ही नमुना सूचना संकेतस्थळाची रचना दाखवण्यासाठी आहे. ही ग्रामपंचायतीची अधिकृत सूचना नाही.",
+      "en": "This sample notice shows the page layout. It is not an official Gram Panchayat notice."
+    },
+    "body": {
+      "mr": "ही नमुना सूचना संकेतस्थळाची रचना दाखवण्यासाठी आहे. ही ग्रामपंचायतीची अधिकृत सूचना नाही.\n\nप्रसिद्धी दिनांक, सारांश आणि संबंधित दुवे येथे दिसतात. खरी माहिती कर्मचारी विभागातून प्रसिद्ध केल्यावर नमुना चिन्ह काढले जाईल.",
+      "en": "This sample notice shows the page layout. It is not an official Gram Panchayat notice.\n\nThe publication date, summary, and related links appear here. The sample mark comes off only when real information is published."
+    },
+    "publishedOn": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "",
+      "en": ""
+    },
+    "approver": ""
+  },
+  {
+    "id": "namuna-juni",
+    "kind": "notice",
+    "status": "archived",
+    "sample": true,
+    "title": {
+      "mr": "नमुना: कालबाह्य सूचना",
+      "en": "Sample expired notice"
+    },
+    "summary": {
+      "mr": "ही जुनी नमुना सूचना आहे. ती ताज्या यादीत दिसत नाही आणि जुन्या संग्रहात राहते.",
+      "en": "This is an old sample notice. It is not in the latest list and stays in the archive."
+    },
+    "body": {
+      "mr": "ही जुनी नमुना सूचना आहे. ती ताज्या यादीत दिसत नाही आणि जुन्या संग्रहात राहते.\n\nअंतिम दिनांक उलटला आहे. ही ग्रामपंचायतीची अधिकृत जुनी सूचना नाही.",
+      "en": "This is an old sample notice. It is not in the latest list and stays in the archive.\n\nThe deadline has passed. It is not an official past notice of the Gram Panchayat."
+    },
+    "publishedOn": "2026-09-01",
+    "updatedAt": "2026-10-16",
+    "applicableDate": "2026-09-01",
+    "deadline": "2026-10-15",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "",
+      "en": ""
+    },
+    "approver": ""
+  },
+  {
+    "id": "namuna-gramsabha",
+    "kind": "gram-sabha",
+    "status": "draft",
+    "sample": true,
+    "title": {
+      "mr": "नमुना ग्रामसभा",
+      "en": "Sample Gram Sabha"
+    },
+    "summary": {
+      "mr": "ही येणारी ग्रामसभा केवळ नमुना आहे. तारीख, वेळ, स्थळ आणि विषय अधिकृत नाहीत.",
+      "en": "This upcoming Gram Sabha is only a sample. The date, time, venue, and agenda are not official."
+    },
+    "body": {
+      "mr": "ही येणारी ग्रामसभा केवळ नमुना आहे. तारीख, वेळ, स्थळ आणि विषय अधिकृत नाहीत.\n\nग्रामपंचायत खरी बैठक जाहीर करेपर्यंत या पानावर नमुना चिन्ह राहील.",
+      "en": "This upcoming Gram Sabha is only a sample. The date, time, venue, and agenda are not official.\n\nThe sample mark stays until the Gram Panchayat announces a real meeting."
+    },
+    "publishedOn": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "applicableDate": "2026-12-28",
+    "deadline": "",
+    "meetingDate": "2026-12-28",
+    "time": "११:००",
+    "timeEn": "11:00",
+    "timeIsSample": true,
+    "venue": {
+      "mr": "नमुना स्थळ — अधिकृत स्थळ अद्याप निश्चित नाही",
+      "en": "Sample venue — the official place is not fixed yet"
+    },
+    "venueIsSample": true,
+    "agenda": [
+      {
+        "mr": "नमुना विषय: मागील बैठकीच्या नोंदीचे वाचन",
+        "en": "Sample item: reading the previous meeting note"
+      },
+      {
+        "mr": "नमुना विषय: कामांची माहिती",
+        "en": "Sample item: information on works"
+      },
+      {
+        "mr": "नमुना विषय: नागरिकांचे प्रश्न",
+        "en": "Sample item: residents' questions"
+      }
+    ],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "नमुना स्थळ — अधिकृत स्थळ अद्याप निश्चित नाही",
+      "en": "Sample venue — the official place is not fixed yet"
+    },
+    "approver": ""
+  },
+  {
+    "id": "news-drought-2026",
+    "kind": "notice",
+    "channel": "regional",
+    "status": "published",
+    "sample": false,
+    "title": {
+      "mr": "खरीप दुष्काळ आणि चाराटंचाई",
+      "en": "Kharif drought and fodder shortage"
+    },
+    "summary": {
+      "mr": "१९ सप्टेंबर २०२६, दैनिक प्रभात: पावसाअभावी सोयाबीन पीक आणि चाराटंचाई. ही प्रादेशिक नोंद आहे, ग्रामपंचायतीची अधिकृत सूचना नाही.",
+      "en": "19 September 2026, Dainik Prabhat: failed rain, scorched soybean, and a fodder shortage. This is a regional record, not a Gram Panchayat notice."
+    },
+    "body": {
+      "mr": "स्रोत: दैनिक प्रभात, १९ सप्टेंबर २०२६.\n\nबातमीनुसार सुमारे २ ते २.५ महिने पाऊस नव्हता, सोयाबीन पीक करपले आणि चाराटंचाई होती. माजी सरपंच तुषार देशमुख आणि सामाजिक कार्यकर्ता संतोष रामनाथ शिंदे यांनी पंचनामा, भरपाई आणि दुष्काळ जाहीर करण्याची मागणी केली. प्रादेशिक बातम्यांमध्ये टँकरचा उल्लेख आहे.\n\nही बातमीतील मांडणी आहे. या संकेतस्थळाचा स्वतंत्र निष्कर्ष नाही. टँकरची नोंद योजना-आकडा नाही. सद्य पदस्थिती कार्यालय पडताळणी बाकी.",
+      "en": "Source: Dainik Prabhat, 19 September 2026.\n\nThe report describes about 2 to 2.5 months without rain, a scorched soybean crop, and a fodder shortage. Former Sarpanch Tushar Deshmukh and social worker Santosh Ramnath Shinde asked for a panchnama, compensation, and a drought declaration. Regional reports mention water tankers.\n\nThis is the newspaper's account, not an independent finding of this website. The tanker note is not a scheme statistic. Current office status needs office verification."
+    },
+    "sourceNote": {
+      "mr": "दैनिक प्रभात, १९ सप्टेंबर २०२६",
+      "en": "Dainik Prabhat, 19 September 2026"
+    },
+    "publishedOn": "2026-09-19",
+    "updatedAt": "2026-09-19",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "आणे पठार / नळवणे",
+      "en": "Ane plateau / Nalavane"
+    },
+    "approver": ""
+  },
+  {
+    "id": "news-felicitation-2025",
+    "kind": "notice",
+    "channel": "regional",
+    "status": "published",
+    "sample": false,
+    "title": {
+      "mr": "इयत्ता दहावी विद्यार्थ्यांचा सत्कार",
+      "en": "Felicitation of Class 10 students"
+    },
+    "summary": {
+      "mr": "१४ मे २०२५, शिवनेरी एक्सप्रेस: सरदार पटेल हायस्कूलच्या नळवणे येथील विद्यार्थ्यांचा सत्कार. ही प्रादेशिक नोंद आहे.",
+      "en": "14 May 2025, Shivneri Express: a home felicitation of Sardar Patel High School students from Nalavane. This is a regional record."
+    },
+    "body": {
+      "mr": "स्रोत: शिवनेरी एक्सप्रेस, १४ मे २०२५.\n\nबातमीनुसार ग्रामपंचायतीतर्फे घरी सत्कार झाला. सरपंच अर्चना उबाळे यांचा उल्लेख आहे. सरदार पटेल हायस्कूल, इयत्ता दहावी: काव्या अरुण दाते (प्रथम), आर्या विठ्ठल गगे (द्वितीय), साधना पांडुरंग आहेर (८५ टक्क्यांपेक्षा जास्त). स्थानिक महिला उपस्थित होत्या.\n\nही वर्तमानपत्र नोंद आहे, सद्य अधिकृत पदाधिकारी यादी नाही. डिसेंबर २०२६ ची पदस्थिती कार्यालय पडताळणी बाकी.",
+      "en": "Source: Shivneri Express, 14 May 2025.\n\nThe report says the Gram Panchayat held a felicitation at home. It names Sarpanch Archana Ubale. Sardar Patel High School, Class 10: Kavya Arun Date (first), Arya Vitthal Gage (second), Sadhana Pandurang Aher (above 85%). Local women were present.\n\nThis is a newspaper record, not the current official bearer list. December 2026 status needs office verification."
+    },
+    "sourceNote": {
+      "mr": "शिवनेरी एक्सप्रेस, १४ मे २०२५",
+      "en": "Shivneri Express, 14 May 2025"
+    },
+    "publishedOn": "2025-05-14",
+    "updatedAt": "2025-05-14",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "नळवणे",
+      "en": "Nalavane"
+    },
+    "approver": ""
+  },
+  {
+    "id": "news-resignation-2023",
+    "kind": "notice",
+    "channel": "regional",
+    "status": "published",
+    "sample": false,
+    "title": {
+      "mr": "२०२३ राजीनामा बातमी",
+      "en": "2023 resignation report"
+    },
+    "summary": {
+      "mr": "२०–२१ सप्टेंबर २०२३, सकाळ: ९ पैकी ८ सदस्यांनी राजीनामे दिल्याची बातमी. ही बातमीतील घटना आहे, संकेतस्थळाचा निष्कर्ष नाही.",
+      "en": "20–21 September 2023, Sakal: a report that 8 of 9 members resigned. This is the newspaper's account, not a finding of this website."
+    },
+    "body": {
+      "mr": "स्रोत: सकाळ, २०–२१ सप्टेंबर २०२३. ग्रामसेवक म्हणून गुलाब जगताप यांचे नाव सकाळ, २१ सप्टेंबर २०२३ मध्ये आहे.\n\nबातमीनुसार तत्कालीन उपसरपंच संजोग शिंदे यांच्यासह ८ जणांनी ग्रामसेवक गुलाब जगताप यांच्याकडे राजीनामे दिले. बातमीत नावे: संजोग शिंदे, निकिता शिंदे, शीतल शेंगाळ, कविता साबळे, सुखदेव नवले, सुरेश गगे, सुवर्णा शिंदे, पल्लवी गगे. बातमीत पारदर्शकतेचा अभाव, मनमानी कारभार आणि मंडळ बरखास्त करण्याची मागणी होती.\n\nही बातमीतील मांडणी आहे. या संकेतस्थळाने तो आरोप सिद्ध केलेला नाही. मे २०२५ मध्ये सरपंच अर्चना उबाळे पदावर असल्याची नोंद आली. ग्रामसेवक पद बदलीचे आहे; सध्याचे ग्रामसेवक निश्चित नाहीत. सध्याचे ९ सदस्य ग्रामपंचायत नोंदवहीतून येणे बाकी. कार्यालय पडताळणी बाकी.",
+      "en": "Source: Sakal, 20–21 September 2023. Gram Sevak Gulab Jagtap is named in Sakal, 21 September 2023.\n\nThe report says then up-sarpanch Sanjog Shinde and seven others gave resignations to Gram Sevak Gulab Jagtap. Names in the report: Sanjog Shinde, Nikita Shinde, Sheetal Shengal, Kavita Sabale, Sukhdev Navale, Suresh Gage, Suvarna Shinde, Pallavi Gage. The report alleged a lack of transparency and arbitrary administration, and a demand to dissolve the body.\n\nThat is the newspaper's framing. This website has not found the allegation proved. By May 2025, Sarpanch Archana Ubale was still reported in office. The Gram Sevak post is transferable; the current Gram Sevak is not confirmed. The current 9 members must come from the Gram Panchayat register. Office verification is pending."
+    },
+    "sourceNote": {
+      "mr": "सकाळ, २०–२१ सप्टेंबर २०२३",
+      "en": "Sakal, 20–21 September 2023"
+    },
+    "publishedOn": "2023-09-21",
+    "updatedAt": "2023-09-21",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "नळवणे",
+      "en": "Nalavane"
+    },
+    "approver": ""
+  },
+  {
+    "id": "news-upsarpanch-undated",
+    "kind": "notice",
+    "channel": "regional",
+    "status": "published",
+    "sample": false,
+    "title": {
+      "mr": "उपसरपंच निवड — दिनांक अपूर्ण",
+      "en": "Up-sarpanch election — date incomplete"
+    },
+    "summary": {
+      "mr": "शिवनेरी एक्सप्रेस: जयश्री डावखर यांची बिनविरोध उपसरपंच निवड. प्रकाशन दिनांक उपलब्ध नाही. सद्य पदसूची नाही.",
+      "en": "Shivneri Express: Jayshri Davkhar elected unopposed as up-sarpanch. The publication date was not available. This is not the current bearer list."
+    },
+    "body": {
+      "mr": "स्रोत: शिवनेरी एक्सप्रेस. प्रकाशन दिनांक उपलब्ध नाही.\n\nबातमीनुसार जयश्री डावखर यांची बिनविरोध उपसरपंच म्हणून निवड झाली आणि त्या गावातील पहिल्या महिला उपसरपंच म्हणून वर्णन केले आहे.\n\nही दिनांकित नसलेली प्रादेशिक नोंद आहे. डिसेंबर २०२६ ची सद्य पदस्थिती नाही. कार्यालय पडताळणी बाकी.",
+      "en": "Source: Shivneri Express. Publication date unavailable.\n\nThe report says Jayshri Davkhar was elected unopposed as up-sarpanch and describes her as the village's first woman up-sarpanch.\n\nThis regional record has no publication date. It is not the December 2026 office list. Office verification is pending."
+    },
+    "sourceNote": {
+      "mr": "शिवनेरी एक्सप्रेस, प्रकाशन दिनांक उपलब्ध नाही",
+      "en": "Shivneri Express, publication date unavailable"
+    },
+    "publishedOn": "",
+    "updatedAt": "2026-12-16",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "नळवणे",
+      "en": "Nalavane"
+    },
+    "approver": ""
+  },
+  {
+    "id": "news-community-undated",
+    "kind": "notice",
+    "channel": "regional",
+    "status": "published",
+    "sample": false,
+    "title": {
+      "mr": "समुदाय नोंदी — तारखा अपूर्ण",
+      "en": "Community records — dates incomplete"
+    },
+    "summary": {
+      "mr": "खंडेराय यात्रा, गुणवंत सत्कार, मोफत आरोग्य शिबिर आणि कुकडी पाण्याची मागणी. उपलब्ध बातम्यांत तारखा नव्हत्या.",
+      "en": "Khanderay yatra, honouring meritorious residents, a free health camp, and the Kukadi water demand. Dates were not in the available reports."
+    },
+    "body": {
+      "mr": "उपलब्ध बातम्यांत या नोंदींच्या तारखा नव्हत्या.\n\nग्रामदैवत श्री कुलस्वामी खंडेराय मंदिराची यात्रा चैत्र पौर्णिमेला होते, अशी प्रादेशिक माहिती आहे. गुणवंत रहिवाशांचा सत्कार, एक मोफत आरोग्य शिबिर, आणि आणे पठारावर कुकडी प्रकल्पाचे पाणी वळवण्याची मागणी या नोंदी आहेत.\n\nदेवस्थान ट्रस्टचे पदाधिकारी, इतिहास आणि जुनी कागदपत्रे ऑनलाइन सापडली नाहीत. प्रमाणित तपशील बाकी. कालवा किंवा तलावाची सिंचन नोंद जनगणना तक्त्यात शून्य आहे; सिंचन फाळणी महसूल नोंदीशिवाय निश्चित केलेली नाही.",
+      "en": "The available reports did not give dates for these items.\n\nRegional descriptions say the yatra of the village deity, Shri Kulsami Khanderay temple, falls on Chaitra Purnima. They also mention honouring meritorious residents, a free health camp, and an Ane plateau demand to reallocate Kukadi project water.\n\nTemple-trust office-bearers, history, and old records were not found online. Certified detail is pending. The census table records canal and tank irrigation as zero; the irrigation split is not confirmed without the revenue record."
+    },
+    "sourceNote": {
+      "mr": "प्रादेशिक वर्णन; तारीख उपलब्ध नाही",
+      "en": "Regional description; date not available"
+    },
+    "publishedOn": "",
+    "updatedAt": "2026-12-16",
+    "applicableDate": "",
+    "deadline": "",
+    "meetingDate": "",
+    "time": "",
+    "timeEn": "",
+    "timeIsSample": false,
+    "venue": {
+      "mr": "",
+      "en": ""
+    },
+    "venueIsSample": false,
+    "agenda": [],
+    "filePath": "",
+    "photoPath": "",
+    "location": {
+      "mr": "नळवणे",
+      "en": "Nalavane"
+    },
+    "approver": ""
+  }
+]

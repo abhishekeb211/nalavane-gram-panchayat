@@ -1,0 +1,52 @@
+[
+  {
+    "id": "namuna-arj",
+    "status": "published",
+    "sample": true,
+    "title": {
+      "mr": "नमुना अर्ज फॉर्म — अधिकृत दस्तऐवज नाही",
+      "en": "Sample application form — not an official document"
+    },
+    "summary": {
+      "mr": "हा नमुना अर्ज फॉर्म आहे. तो ग्रामपंचायतीचा अधिकृत फॉर्म नाही. अधिकृत अर्जासाठी आपले सरकार पोर्टल वापरा.",
+      "en": "This is a sample application form. It is not the Gram Panchayat's official form. Use the Aaple Sarkar portal for an official application."
+    },
+    "body": {
+      "mr": "हा नमुना अर्ज फॉर्म आहे. तो ग्रामपंचायतीचा अधिकृत फॉर्म नाही.\n\nफाइलमधील पहिली ओळ: नमुना — अधिकृत दस्तऐवज नाही. अधिकृत अर्जासाठी आपले सरकार पोर्टल वापरा.",
+      "en": "This is a sample application form. It is not the Gram Panchayat's official form.\n\nThe file begins with the words: sample — not an official document. Use the Aaple Sarkar portal for an official application."
+    },
+    "publishedOn": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "category": "form",
+    "language": "mr",
+    "filePath": "/documents/namuna-arj.txt",
+    "photoPath": "",
+    "location": { "mr": "", "en": "" },
+    "approver": ""
+  },
+  {
+    "id": "namuna-rti",
+    "status": "published",
+    "sample": true,
+    "title": {
+      "mr": "माहिती अधिकार — अर्ज कसा करावा (नमुना मार्गदर्शन)",
+      "en": "Right to Information — how to apply (sample guidance)"
+    },
+    "summary": {
+      "mr": "माहिती अधिकार अधिनियम, २००५ अंतर्गत लेखी अर्ज करता येतो. जनमाहिती अधिकाऱ्याचे नाव अद्याप प्रसिद्ध नाही. हा मजकूर नमुना मार्गदर्शन आहे.",
+      "en": "A written request can be made under the Right to Information Act, 2005. The public information officer is not named yet. This text is sample guidance."
+    },
+    "body": {
+      "mr": "ही माहिती मार्गदर्शनाचा नमुना आहे. हा ग्रामपंचायतीचा अधिकृत आदेश नाही.\n\nमाहिती अधिकार अधिनियम, २००५ अंतर्गत नागरिक ग्रामपंचायतीकडे लेखी अर्ज करू शकतात. अर्जात कोणती माहिती हवी आहे ते स्पष्ट लिहा. अर्जदाराचे नाव आणि पत्ता लिहा.\n\nया ग्रामपंचायतीचे जनमाहिती अधिकारी पदनाम आणि नाव अद्याप प्रसिद्ध केलेले नाही. माहिती अद्ययावत करणे बाकी.\n\nशुल्काची रक्कम येथे दिलेली नाही. अधिकृत दरपत्रक पाहा. पहिल्या अपील अधिकाऱ्याचे नावही अद्याप प्रसिद्ध नाही.",
+      "en": "This is sample guidance. It is not an official order of the Gram Panchayat.\n\nUnder the Right to Information Act, 2005, a resident may give a written application to the Gram Panchayat. State clearly what information is sought, and give the applicant's name and address.\n\nThis Gram Panchayat has not published the public information officer's designation or name. Information awaiting update.\n\nNo fee amount is stated here. Check the official schedule. The first appellate authority is not named yet either."
+    },
+    "publishedOn": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "category": "rti",
+    "language": "both",
+    "filePath": "/documents/namuna-rti.txt",
+    "photoPath": "",
+    "location": { "mr": "", "en": "" },
+    "approver": ""
+  }
+]
