@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getFacilities, getPlaces, getVillage, mapPlaceChoices } from "@/lib/content";
 import { tx } from "@/lib/format";
 import { ui } from "@/lib/i18n";
@@ -6,6 +5,7 @@ import { getLocale } from "@/lib/locale";
 import { CHECKLIST, DATED_RECORDS, PENDING, PROFILE_BLOCKS, VERIFY } from "@/lib/profile";
 import { localeHref } from "@/lib/site";
 import { Breadcrumbs, ExternalAnchor, UpdatedLine } from "./bits";
+import { PhotoGrid } from "./photo-grid";
 import { MapFrame } from "./map-frame";
 
 export async function VillagePage() {
@@ -92,38 +92,7 @@ export async function VillagePage() {
         </section>
         <section className="card" id="gallery">
           <h2>{copy.gallery}</h2>
-          <figure className="gallery-photo">
-            <Image
-              src="/images/khandoba-nalawane.jpg"
-              alt={locale === "en" ? "Khandoba, described by the photographer as Nalawane" : "खंडोबा. छायाचित्रकाराच्या वर्णनानुसार नळवणे"}
-              width={1280}
-              height={1024}
-              style={{ width: "100%", height: "auto" }}
-            />
-            <figcaption>
-              {locale === "en" ? (
-                <>
-                  Subject: Khandoba. Photographer Dr.sachin23 described this as Nalawane. This is not a general photograph of the village and not a photograph of the Gram Panchayat office. Photographer:{" "}
-                  <ExternalAnchor href="https://commons.wikimedia.org/wiki/User:Dr.sachin23">Dr.sachin23</ExternalAnchor>
-                  . Licence:{" "}
-                  <ExternalAnchor href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</ExternalAnchor>
-                  . Source:{" "}
-                  <ExternalAnchor href="https://commons.wikimedia.org/wiki/File:Khandobanalawane.jpg">Wikimedia Commons</ExternalAnchor>
-                  .
-                </>
-              ) : (
-                <>
-                  विषय: खंडोबा. छायाचित्रकार Dr.sachin23 यांनी हे नळवणे (Nalawane) असे वर्णन केले आहे. हे गावाचे सर्वसाधारण छायाचित्र नाही आणि ग्रामपंचायत कार्यालयाचा फोटो नाही. छायाचित्रकार:{" "}
-                  <ExternalAnchor href="https://commons.wikimedia.org/wiki/User:Dr.sachin23">Dr.sachin23</ExternalAnchor>
-                  . परवाना:{" "}
-                  <ExternalAnchor href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</ExternalAnchor>
-                  . स्रोत:{" "}
-                  <ExternalAnchor href="https://commons.wikimedia.org/wiki/File:Khandobanalawane.jpg">विकिमीडिया कॉमन्स</ExternalAnchor>
-                  .
-                </>
-              )}
-            </figcaption>
-          </figure>
+          <PhotoGrid locale={locale} />
         </section>
         <section className="card" id="checklist">
           <h2>{locale === "en" ? "Still to verify at the office" : "कार्यालय पडताळणी बाकी"}</h2>

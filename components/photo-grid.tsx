@@ -1,0 +1,55 @@
+import Image from "next/image";
+import { tx } from "@/lib/format";
+import { GALLERY_CELLS, GALLERY_EMPTY_SOURCE, GALLERY_PENDING, type GalleryPhotoCredit } from "@/lib/gallery";
+import type { Locale } from "@/lib/types";
+import { ExternalAnchor } from "./bits";
+
+function PhotoCredit({ locale, photo }: { locale: Locale; photo: GalleryPhotoCredit }) {
+  return (
+    <p className="photo-source">
+      {tx(photo.note, locale)}{" "}
+      {locale === "en" ? "Photographer" : "छायाचित्रकार"}:{" "}
+      <ExternalAnchor href={photo.photographerHref}>{photo.photographer}</ExternalAnchor>
+      . {locale === "en" ? "Licence" : "परवाना"}:{" "}
+      <ExternalAnchor href={photo.licenceHref}>{photo.licence}</ExternalAnchor>
+      . {locale === "en" ? "Source" : "स्रोत"}:{" "}
+      <ExternalAnchor href={photo.sourceHref}>{tx(photo.sourceLabel, locale)}</ExternalAnchor>.
+    </p>
+  );
+}
+
+export function PhotoGrid({ locale }: { locale: Locale }) {
+  return (
+    <ul className="photo-grid">
+      {GALLERY_CELLS.map((cell) => (
+        <li key={cell.id}>
+          <figure className="photo-cell">
+            {cell.photo ? (
+              <Image
+                className="photo-cell-img"
+                src={cell.photo.src}
+                alt={tx(cell.photo.alt, locale)}
+                width={cell.photo.width}
+                height={cell.photo.height}
+                sizes="(min-width: 800px) 33vw, 50vw"
+                style={{ width: "100%", height: "auto" }}
+              />
+            ) : (
+              <div className="photo-cell-empty">
+                <p>{tx(GALLERY_PENDING, locale)}</p>
+              </div>
+            )}
+            <figcaption>
+              <p className="photo-caption">{tx(cell.caption, locale)}</p>
+              {cell.photo ? (
+                <PhotoCredit locale={locale} photo={cell.photo} />
+              ) : (
+                <p className="photo-source">{tx(GALLERY_EMPTY_SOURCE, locale)}</p>
+              )}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}

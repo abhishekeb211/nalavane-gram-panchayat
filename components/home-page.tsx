@@ -7,6 +7,7 @@ import { getLocale } from "@/lib/locale";
 import { localeHref } from "@/lib/site";
 import { Breadcrumbs, OfficePanel, SampleBadge } from "./bits";
 import { MapFrame } from "./map-frame";
+import { PhotoGrid } from "./photo-grid";
 import { IconBell, IconDownload, IconFile, IconPhone } from "./icons";
 
 export async function HomePage() {
@@ -71,6 +72,10 @@ export async function HomePage() {
             </a>
           </div>
         </div>
+        <section aria-labelledby="home-gallery-heading">
+          <h2 id="home-gallery-heading">{copy.gallery}</h2>
+          <PhotoGrid locale={locale} />
+        </section>
         <div className="two-col">
           <section className="card" aria-labelledby="sabha-heading">
             <h2 id="sabha-heading">{copy.nextSabha}</h2>
