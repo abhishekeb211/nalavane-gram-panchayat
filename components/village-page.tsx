@@ -12,7 +12,7 @@ export async function VillagePage() {
   const locale = await getLocale();
   const copy = ui(locale);
   const village = getVillage();
-  const blocks = ["about", "geography", "land", "people", "water"].map((id) => PROFILE_BLOCKS.find((block) => block.id === id)!);
+  const blocks = ["about", "geography", "land", "people", "water", "directory"].map((id) => PROFILE_BLOCKS.find((block) => block.id === id)!);
   const special = PROFILE_BLOCKS.find((block) => block.id === "specialities")!;
   return (
     <div className="page">

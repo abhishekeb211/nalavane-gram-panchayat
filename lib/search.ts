@@ -57,7 +57,7 @@ const VILLAGE_SECTIONS = [
   { id: "facilities", mr: "सुविधा", en: "Facilities" },
   { id: "places", mr: "जवळची ठिकाणे", en: "Nearby places" },
   { id: "specialities", mr: "गावाची वैशिष्ट्ये", en: "Village specialities" },
-  { id: "gallery", mr: "फोटो गॅलरी", en: "Photo gallery" },
+  { id: "gallery", mr: "फोटो आणि आकृत्या", en: "Photos and graphics" },
 ];
 
 const CONTACT_LABELS = [

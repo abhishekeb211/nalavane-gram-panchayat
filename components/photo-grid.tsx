@@ -1,8 +1,16 @@
 import Image from "next/image";
 import { tx } from "@/lib/format";
-import { GALLERY_CELLS, GALLERY_EMPTY_SOURCE, GALLERY_PENDING, type GalleryPhotoCredit } from "@/lib/gallery";
+import {
+  GALLERY_CELLS,
+  GALLERY_EMPTY_SOURCE,
+  GALLERY_PENDING,
+  type ExplainerCredit,
+  type GalleryPhotoCredit,
+} from "@/lib/gallery";
+import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
 import { ExternalAnchor } from "./bits";
+import { ExplainerCard } from "./explainer-card";
 
 function PhotoCredit({ locale, photo }: { locale: Locale; photo: GalleryPhotoCredit }) {
   return (
@@ -14,6 +22,18 @@ function PhotoCredit({ locale, photo }: { locale: Locale; photo: GalleryPhotoCre
       <ExternalAnchor href={photo.licenceHref}>{photo.licence}</ExternalAnchor>
       . {locale === "en" ? "Source" : "स्रोत"}:{" "}
       <ExternalAnchor href={photo.sourceHref}>{tx(photo.sourceLabel, locale)}</ExternalAnchor>.
+    </p>
+  );
+}
+
+function GraphicCredit({ locale, credit }: { locale: Locale; credit: ExplainerCredit }) {
+  const href = credit.sourceHref.startsWith("/") ? localeHref(locale, credit.sourceHref) : credit.sourceHref;
+  const label = tx(credit.sourceLabel, locale);
+  return (
+    <p className="photo-source">
+      {tx(credit.note, locale)}{" "}
+      {locale === "en" ? "Source" : "स्रोत"}:{" "}
+      {href.startsWith("http") ? <ExternalAnchor href={href}>{label}</ExternalAnchor> : <a href={href}>{label}</a>}.
     </p>
   );
 }
@@ -34,6 +54,8 @@ export function PhotoGrid({ locale }: { locale: Locale }) {
                 sizes="(min-width: 800px) 33vw, 50vw"
                 style={{ width: "100%", height: "auto" }}
               />
+            ) : cell.explainer ? (
+              <ExplainerCard id={cell.explainer} locale={locale} />
             ) : (
               <div className="photo-cell-empty">
                 <p>{tx(GALLERY_PENDING, locale)}</p>
@@ -43,6 +65,8 @@ export function PhotoGrid({ locale }: { locale: Locale }) {
               <p className="photo-caption">{tx(cell.caption, locale)}</p>
               {cell.photo ? (
                 <PhotoCredit locale={locale} photo={cell.photo} />
+              ) : cell.explainerCredit ? (
+                <GraphicCredit locale={locale} credit={cell.explainerCredit} />
               ) : (
                 <p className="photo-source">{tx(GALLERY_EMPTY_SOURCE, locale)}</p>
               )}
