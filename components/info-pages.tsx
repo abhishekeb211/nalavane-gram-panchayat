@@ -66,6 +66,9 @@ export async function SearchResults({
     ["facility", copy.typeFacility],
     ["place", copy.typePlace],
     ["contact", copy.typeContact],
+    ["story", copy.typeStory],
+    ["tourism", copy.typeTourism],
+    ["scheme", copy.typeScheme],
   ] as const;
   return (
     <div className="page">

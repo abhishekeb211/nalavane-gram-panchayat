@@ -1,0 +1,10 @@
+.banner {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #1b1406;
+  color: #fff8e6;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: center;
+}

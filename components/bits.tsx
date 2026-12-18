@@ -4,7 +4,7 @@ import { FOOTER_HREFS, NAV, navLabel, ui } from "@/lib/i18n";
 import { getLocale, getPathname, getSearchString } from "@/lib/locale";
 import { mapPlaceChoices } from "@/lib/content";
 import { OFFICE_ADDRESS, OFFICE_EMAIL, OFFICE_EMAIL_NOTE, STD_NOTE } from "@/lib/profile";
-import { SITE, localeHref } from "@/lib/site";
+import { OFFICE_MAP_QUERY, SITE, localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
 import { IconPhone, IconPin } from "./icons";
 import { MapFrame } from "./map-frame";
@@ -168,8 +168,8 @@ export function OfficePanel({ locale, detailed = false }: { locale: Locale; deta
         <p>
           {copy.mapNote}{" "}
           {locale === "en"
-            ? "The search text is Nalavane, Junnar, Pune 412410. Approximate village coordinates on the village page are not an office pin."
-            : "शोधाचा मजकूर Nalavane, Junnar, Pune 412410 आहे. गाव पानावरील अंदाजे निर्देशांक कार्यालय पिन नाहीत."}
+            ? `The search text is ${OFFICE_MAP_QUERY}. The site uses the data-report coordinate 19.1926 N, 74.1954 E for ग्रामपंचायत कार्यालय, नळवणे.`
+            : `शोधाचा मजकूर ${OFFICE_MAP_QUERY} आहे. संकेतस्थळ ग्रामपंचायत कार्यालय, नळवणे यासाठी डेटा अहवालातील १९.१९२६ उत्तर, ७४.१९५४ पूर्व वापरते.`}
         </p>
       ) : null}
       {detailed ? <MapFrame locale={locale} places={mapPlaceChoices()} /> : null}

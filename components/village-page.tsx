@@ -1,12 +1,88 @@
 import { getFacilities, getPlaces, getVillage, mapPlaceChoices } from "@/lib/content";
 import { tx } from "@/lib/format";
+import { GALLERY_CELLS } from "@/lib/gallery";
 import { ui } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { CHECKLIST, DATED_RECORDS, PENDING, PROFILE_BLOCKS, VERIFY } from "@/lib/profile";
+import {
+  CHECKLIST,
+  DATED_RECORDS,
+  GRAM_SEVAK_BOARD,
+  OFFICE_BOARD,
+  OFFICE_BOARD_PHOTO,
+  PENDING,
+  PROFILE_BLOCKS,
+  SARPANCH_BOARD,
+  VERIFY,
+  type PaintedTerm,
+} from "@/lib/profile";
+import type { Locale } from "@/lib/types";
+import { STORY_FRAMES } from "@/lib/story";
 import { localeHref } from "@/lib/site";
 import { Breadcrumbs, ExternalAnchor, UpdatedLine } from "./bits";
-import { PhotoGrid } from "./photo-grid";
 import { MapFrame } from "./map-frame";
+import { LicensedFigure, MediaFigure } from "./media-figure";
+import { PhotoGrid } from "./photo-grid";
+
+function devanagariDigits(value: string): string {
+  const digits = "०१२३४५६७८९";
+  return value.replace(/\d/g, (digit) => digits[Number(digit)] ?? digit);
+}
+
+function unread(locale: Locale): string {
+  return locale === "en" ? "Not clear" : "स्पष्ट नाही";
+}
+
+function boardCell(value: string | null, locale: Locale): string {
+  if (value === null) return unread(locale);
+  if (value === "") return "—";
+  return locale === "en" ? value : devanagariDigits(value);
+}
+
+function boardName(name: PaintedTerm["name"], locale: Locale): string {
+  const value = tx(name, locale).trim();
+  return value || unread(locale);
+}
+
+function BoardTerms({
+  locale,
+  headingId,
+  heading,
+  rows,
+}: {
+  locale: Locale;
+  headingId: string;
+  heading: string;
+  rows: PaintedTerm[];
+}) {
+  return (
+    <>
+      <h3 id={headingId}>{heading}</h3>
+      <table className="board-table" aria-labelledby={headingId}>
+        <thead>
+          <tr>
+            <th className="n" scope="col">{locale === "en" ? "No." : "क्र."}</th>
+            <th scope="col">{locale === "en" ? "Name" : "नाव"}</th>
+            <th className="when" scope="col">{locale === "en" ? "From" : "पासून"}</th>
+            <th className="when" scope="col">{locale === "en" ? "To" : "पर्यंत"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={`${headingId}-${row.n}`}>
+              <td>{locale === "en" ? row.n : devanagariDigits(String(row.n))}</td>
+              <td>
+                {boardName(row.name, locale)}
+                {row.note ? <span className="board-note">{tx(row.note, locale)}</span> : null}
+              </td>
+              <td>{boardCell(row.from, locale)}</td>
+              <td>{boardCell(row.to, locale)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
 
 export async function VillagePage() {
   const locale = await getLocale();
@@ -14,11 +90,44 @@ export async function VillagePage() {
   const village = getVillage();
   const blocks = ["about", "geography", "land", "people", "water", "directory"].map((id) => PROFILE_BLOCKS.find((block) => block.id === id)!);
   const special = PROFILE_BLOCKS.find((block) => block.id === "specialities")!;
+  const tank = STORY_FRAMES.find((frame) => frame.id === "glimpse-tank");
+  const khandoba = GALLERY_CELLS.find((cell) => cell.id === "gramdaivat")?.photo;
   return (
     <div className="page">
       <div className="wrap stack">
         <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "गाव व पंचायत" }]} />
         <h1>{locale === "en" ? "Village and Panchayat" : "गाव व पंचायत"}</h1>
+        <section className="band two" aria-label={locale === "en" ? "Water and the village deity" : "पाणी आणि ग्रामदैवत"}>
+          {tank ? (
+            <article className="band-card">
+              <h2>{locale === "en" ? "A frame from the water film" : "पाणी चित्रपटातील फ्रेम"}</h2>
+              <MediaFigure
+                src={tank.src}
+                width={tank.width}
+                height={tank.height}
+                alt={tx(tank.alt, locale)}
+                caption={tx(tank.caption, locale)}
+                sizes="(min-width: 800px) 40vw, 100vw"
+              />
+              <p className="actions">
+                <a className="btn" href={localeHref(locale, "/village/story")}>
+                  {locale === "en" ? "Water story" : "पाणी कहाणी"}
+                </a>
+              </p>
+            </article>
+          ) : null}
+          {khandoba ? (
+            <article className="band-card">
+              <h2>{locale === "en" ? "Village deity, Khandoba" : "ग्रामदैवत खंडोबा"}</h2>
+              <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 40vw, 100vw" />
+              <p className="actions">
+                <a className="btn secondary" href={localeHref(locale, "/tourism#khanderay")}>
+                  {locale === "en" ? "Tourism" : "पर्यटन"}
+                </a>
+              </p>
+            </article>
+          ) : null}
+        </section>
         {blocks.map((block) => (
           <section className="card" id={block.id} key={block.id}>
             <h2>{tx(block.title, locale)}</h2>
@@ -34,12 +143,40 @@ export async function VillagePage() {
               : "निवडून आलेले सदस्य ९. २०२१ चे सरपंच पद अनुसूचित जाती महिलांसाठी राखीव होते. डिसेंबर २०२६ ची यादी ई-ग्रामस्वराज, मेरी पंचायत किंवा जिल्हा परिषद सार्वजनिक निर्देशांकावर नाही."}
           </p>
           <p className="pending-note">{tx(PENDING, locale)}. {tx(VERIFY, locale)}.</p>
+          <h3>{locale === "en" ? "Painted office board" : "रंगवलेला कार्यालय फलक"}</h3>
+          <p>{tx(OFFICE_BOARD.body, locale)}</p>
+          <figure className="board-figure">
+            {/* Static public photograph; width and height are set on the element. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={OFFICE_BOARD_PHOTO.src}
+              width={OFFICE_BOARD_PHOTO.width}
+              height={OFFICE_BOARD_PHOTO.height}
+              alt={tx(OFFICE_BOARD_PHOTO.alt, locale)}
+            />
+          </figure>
+          <p className="meta">
+            {locale === "en"
+              ? "Not clear means that glyph could not be read in the photograph, so that cell is left out. A dash means the board does not paint an end year or date. The dash does not show a current post."
+              : "स्पष्ट नाही म्हणजे ते अक्षर या छायाचित्रात वाचता आले नाही, म्हणून तो रकाना येथे दिलेला नाही. — म्हणजे फलकावर समाप्ती वर्ष किंवा दिनांक रंगवलेला नाही. तो डॅश सद्य पद दाखवत नाही."}
+          </p>
+          <BoardTerms
+            locale={locale}
+            headingId="sarpanch-terms"
+            heading={locale === "en" ? "Sarpanch terms" : "सरपंच कालवधी"}
+            rows={SARPANCH_BOARD}
+          />
+          <BoardTerms
+            locale={locale}
+            headingId="gram-sevak-terms"
+            heading={locale === "en" ? "Gram Sevak terms" : "ग्रामसेवक कालावधी"}
+            rows={GRAM_SEVAK_BOARD}
+          />
           <h3>{locale === "en" ? "Regional records — dated, not the current list" : "प्रादेशिक नोंदी — दिनांकित, सद्य यादी नाही"}</h3>
           {DATED_RECORDS.map((record) => (
             <article key={record.id}>
               <h4>{tx(record.title, locale)}</h4>
               <p>{tx(record.body, locale)}</p>
-              <p><a href={localeHref(locale, record.href)}>{copy.view}</a></p>
             </article>
           ))}
           <p>{locale === "en" ? "The live ward list is awaiting the Gram Panchayat register. Ward numbers are not invented for these names." : "सद्य प्रभाग यादी ग्रामपंचायत नोंदवहीची वाट पाहते. या नावांना प्रभाग क्रमांक दिलेले नाहीत."}</p>
@@ -92,6 +229,14 @@ export async function VillagePage() {
         </section>
         <section className="card" id="gallery">
           <h2>{copy.gallery}</h2>
+          <p>
+            <a href={localeHref(locale, "/village/story")}>
+              {locale === "en" ? "Village water story" : "गावाची पाणी कहाणी"}
+            </a>
+            {locale === "en"
+              ? " — frames from two films, and newspaper reports. These are not office-approved photographs and not Gram Panchayat resolutions."
+              : " — दोन चित्रपटांचे फ्रेम आणि वर्तमानपत्र नोंदी. ही कार्यालय-मंजूर छायाचित्रे नाहीत आणि ग्रामपंचायत ठराव नाहीत."}
+          </p>
           <PhotoGrid locale={locale} />
         </section>
         <section className="card" id="checklist">

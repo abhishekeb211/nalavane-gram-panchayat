@@ -1,5 +1,8 @@
 import type { Locale } from "./types";
 
+/** English Google query for the Gram Panchayat office. Shared by SITE.maps and the default iframe. */
+export const OFFICE_MAP_QUERY = "Gram Panchayat Office, Nalavane, Junnar, Pune 412410";
+
 export const SITE = {
   name: { mr: "नळवणे ग्रामपंचायत", en: "Nalavane Gram Panchayat" },
   place: { mr: "ता. जुन्नर, जि. पुणे", en: "Taluka Junnar, District Pune" },
@@ -11,11 +14,33 @@ export const SITE = {
   // address 164.100.52.216. HTTPS from this network was reset. The Rural
   // Development department lists https://www.punezp.gov.in/ as the Zilla Parishad site.
   puneZp: "https://www.punezp.gov.in/",
-  maps: "https://www.google.com/maps/search/?api=1&query=Nalavane%2C%20Junnar%2C%20Pune%20412410",
+  maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_MAP_QUERY)}`,
   crs: "https://dc.crsorgi.gov.in/",
   namoShetkari: "https://nsmny.mahait.org",
   helpline: "1800 120 8040",
 } as const;
+
+/**
+ * Origin for absolute public URLs such as sitemap and robots.
+ * Reads NEXT_PUBLIC_SITE_URL only. Returns null when that value is missing,
+ * not an http(s) URL, or a vercel.app host. There is no default host.
+ * Set NEXT_PUBLIC_SITE_URL in the server environment once an official domain
+ * exists. Do not point it at a vercel.app URL.
+ */
+export function siteOrigin(): string | null {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!raw) return null;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+  const host = url.hostname.toLowerCase();
+  if (host === "vercel.app" || host.endsWith(".vercel.app")) return null;
+  return url.origin;
+}
 
 export function localeHref(locale: Locale, path: string): string {
   const hashAt = path.indexOf("#");

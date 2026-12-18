@@ -1,7 +1,7 @@
 [
   {
     "id": "namuna-arj",
-    "status": "published",
+    "status": "draft",
     "sample": true,
     "title": {
       "mr": "नमुना अर्ज फॉर्म — अधिकृत दस्तऐवज नाही",
@@ -26,7 +26,7 @@
   },
   {
     "id": "namuna-rti",
-    "status": "published",
+    "status": "draft",
     "sample": true,
     "title": {
       "mr": "माहिती अधिकार — अर्ज कसा करावा (नमुना मार्गदर्शन)",

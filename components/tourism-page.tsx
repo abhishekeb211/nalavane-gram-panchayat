@@ -1,0 +1,116 @@
+import type { ReactNode } from "react";
+import { formatDate, paragraphs, tx } from "@/lib/format";
+import { GALLERY_CELLS } from "@/lib/gallery";
+import { getLocale } from "@/lib/locale";
+import { OUTSIDE_NOTE, STORY_FRAMES, TOURISM_ENTRIES, type TourismEntry } from "@/lib/story";
+import { localeHref } from "@/lib/site";
+import type { Locale } from "@/lib/types";
+import { Breadcrumbs, UpdatedLine } from "./bits";
+import { LicensedFigure, MediaFigure } from "./media-figure";
+
+function PlaceCard({
+  entry,
+  locale,
+  figure,
+}: {
+  entry: TourismEntry;
+  locale: Locale;
+  figure?: ReactNode;
+}) {
+  return (
+    <article className="card" id={entry.id}>
+      <h3>{tx(entry.title, locale)}</h3>
+      {figure}
+      {paragraphs(tx(entry.body, locale)).map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      <p className="meta">
+        {locale === "en" ? "Source" : "स्रोत"}: {tx(entry.source, locale)}
+        {entry.date ? ` · ${formatDate(entry.date, locale)}` : ""}
+      </p>
+      <p className="pending-note">{tx(entry.note, locale)}</p>
+      {entry.href.startsWith("/village/") ? (
+        <p>
+          <a href={localeHref(locale, entry.href)}>{locale === "en" ? "Village water story" : "गावाची पाणी कहाणी"}</a>
+        </p>
+      ) : null}
+    </article>
+  );
+}
+
+export async function TourismPage() {
+  const locale = await getLocale();
+  const village = TOURISM_ENTRIES.filter((entry) => entry.group === "village" && entry.id !== "tourism-intro");
+  const nearby = TOURISM_ENTRIES.filter((entry) => entry.group === "junnar");
+  const intro = TOURISM_ENTRIES.find((entry) => entry.id === "tourism-intro");
+  const khandoba = GALLERY_CELLS.find((cell) => cell.id === "gramdaivat")?.photo;
+  const junnarTown = GALLERY_CELLS.find((cell) => cell.id === "junnar-town")?.photo;
+  const junnarMap = GALLERY_CELLS.find((cell) => cell.id === "junnar-taluka")?.photo;
+  const tank = STORY_FRAMES.find((frame) => frame.id === "glimpse-tank");
+  const figureFor = (entry: TourismEntry) => {
+    if (entry.id === "khanderay" && khandoba) {
+      return <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 720px, 100vw" />;
+    }
+    if (entry.id === "water-story" && tank) {
+      return (
+        <MediaFigure
+          src={tank.src}
+          width={tank.width}
+          height={tank.height}
+          alt={tx(tank.alt, locale)}
+          caption={tx(tank.caption, locale)}
+          sizes="(min-width: 800px) 720px, 100vw"
+        />
+      );
+    }
+    return undefined;
+  };
+  return (
+    <div className="page">
+      <div className="wrap stack">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { href: "/", label: "मुखपृष्ठ" },
+            { label: "पर्यटन" },
+          ]}
+        />
+        <h1>{locale === "en" ? "Tourism" : "पर्यटन"}</h1>
+        {intro ? <p>{tx(intro.body, locale)}</p> : null}
+        <section className="stack" aria-labelledby="tourism-village">
+          <h2 id="tourism-village">{locale === "en" ? "In the village" : "गावात"}</h2>
+          <p>
+            {locale === "en"
+              ? "What a visitor can see in Nalavane: the Khanderay temple, and the water-conservation story told in the films and the newspapers."
+              : "नळवणे गावात पाहुण्याला खंडेराय मंदिर आणि चित्रपट व वर्तमानपत्रांतील पाणी कहाणी दिसते."}
+          </p>
+          {village.map((entry) => (
+            <PlaceCard key={entry.id} entry={entry} locale={locale} figure={figureFor(entry)} />
+          ))}
+        </section>
+        <section className="stack nearby" aria-labelledby="tourism-junnar">
+          <h2 id="tourism-junnar">{locale === "en" ? "Nearby in Junnar" : "जुन्नरमधील जवळची ठिकाणे"}</h2>
+          <p>
+            {locale === "en"
+              ? "Forts, ghats, and Ashtavinayak temples in Junnar taluka. They are not in Nalavane and are not run by Nalavane Gram Panchayat."
+              : "जुन्नर तालुक्यातील किल्ले, घाट आणि अष्टविनायक मंदिरे. ती नळवणे गावात नाहीत आणि नळवणे ग्रामपंचायत ती चालवत नाही."}
+          </p>
+          <p className="pending-note">{tx(OUTSIDE_NOTE, locale)}</p>
+          <div className="band two">
+            {junnarTown ? <LicensedFigure locale={locale} photo={junnarTown} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
+            {junnarMap ? <LicensedFigure locale={locale} photo={junnarMap} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
+          </div>
+          {nearby.map((entry) => (
+            <PlaceCard key={entry.id} entry={entry} locale={locale} />
+          ))}
+        </section>
+        <p>
+          <a href={localeHref(locale, "/village")}>{locale === "en" ? "Village and Panchayat" : "गाव व पंचायत"}</a>
+          {" · "}
+          <a href={localeHref(locale, "/village/story")}>{locale === "en" ? "Village water story" : "गावाची पाणी कहाणी"}</a>
+        </p>
+        <UpdatedLine locale={locale} iso="2026-12-17" />
+      </div>
+    </div>
+  );
+}

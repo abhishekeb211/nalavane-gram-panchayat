@@ -4,7 +4,16 @@ import { getLocale } from "@/lib/locale";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return { title: locale === "en" ? "Village and Panchayat" : "गाव व पंचायत" };
+  if (locale === "en") {
+    return {
+      title: "Village and Panchayat",
+      description: "Village and Gram Panchayat profile for Nalavane, Junnar, Pune, including the introduction and details still awaiting office verification.",
+    };
+  }
+  return {
+    title: "गाव व पंचायत",
+    description: "नळवणे गाव आणि ग्रामपंचायत, तालुका जुन्नर, जिल्हा पुणे. गावाचा परिचय आणि कार्यालय पडताळणीसाठी बाकी असलेली माहिती.",
+  };
 }
 
 export default function Page() {

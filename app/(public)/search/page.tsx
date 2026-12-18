@@ -5,7 +5,16 @@ import { getLocale } from "@/lib/locale";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return { title: locale === "en" ? "Search results" : "शोध निकाल" };
+  if (locale === "en") {
+    return {
+      title: "Search results",
+      description: "Search services, notices, documents, and works on the Nalavane Gram Panchayat website, Junnar, Pune.",
+    };
+  }
+  return {
+    title: "शोध निकाल",
+    description: "नळवणे ग्रामपंचायत, जुन्नर, पुणे या संकेतस्थळावर सेवा, सूचना, दस्तऐवज आणि कामे शोधा.",
+  };
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

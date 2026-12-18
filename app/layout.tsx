@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
-import { getLocale } from "@/lib/locale";
 import { ui } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const noto = Noto_Sans_Devanagari({
@@ -18,13 +19,21 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "नळवणे ग्रामपंचायत",
-    template: "%s · नळवणे ग्रामपंचायत",
-  },
-  description: "नळवणे ग्रामपंचायत, तालुका जुन्नर, जिल्हा पुणे. नागरिक सेवा, सूचना आणि गावाची सार्वजनिक नोंद.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const name = SITE.name[locale];
+  const description =
+    locale === "en"
+      ? "Nalavane Gram Panchayat, Taluka Junnar, District Pune. Citizen services, notices, and the village public record."
+      : "नळवणे ग्रामपंचायत, तालुका जुन्नर, जिल्हा पुणे. नागरिक सेवा, सूचना आणि गावाची सार्वजनिक नोंद.";
+  return {
+    title: {
+      default: name,
+      template: `%s · ${name}`,
+    },
+    description,
+  };
+}
 
 export const dynamic = "force-dynamic";
 

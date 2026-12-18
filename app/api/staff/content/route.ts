@@ -38,6 +38,15 @@ function dateOrBlank(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
 }
 
+function isCalendarDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
 function cleanId(value: string, prefix: string) {
   if (/^[a-z0-9-]{3,80}$/.test(value)) return value;
   return `${prefix}-${Date.now().toString(36)}`;
@@ -82,8 +91,22 @@ export async function POST(request: Request) {
     return back(request, "/staff?error=forbidden");
   }
 
+  const approver = clip(form.get("approver"), 120);
+  const sample = form.get("sample") === "1";
+  const publishedOnInput = clip(form.get("publishedOn"));
+  if (nextStatus === "published") {
+    if (collection !== "notices" && collection !== "works" && collection !== "documents") {
+      return back(request, "/staff?error=collection");
+    }
+    const edit = `/staff/edit/${collection}/${rawId || "new"}`;
+    if (!approver) return back(request, `${edit}?error=approver`);
+    if (!isCalendarDate(publishedOnInput)) return back(request, `${edit}?error=date`);
+    if (sample) return back(request, `${edit}?error=sample`);
+  }
+
   const id = cleanId(clip(form.get("id")), collection === "works" ? "work" : collection === "documents" ? "doc" : "notice");
   const today = todayISO();
+  const publishedOn = nextStatus === "published" ? publishedOnInput : (dateOrBlank(publishedOnInput) || today);
   let uploaded: string | null;
   try {
     uploaded = await takeUpload(form.get("upload"), id);
@@ -111,11 +134,11 @@ export async function POST(request: Request) {
       kind,
       channel,
       status: nextStatus,
-      sample: form.get("sample") === "1",
+      sample,
       title,
       summary: local(form, "summaryMr", "summaryEn"),
       body: local(form, "bodyMr", "bodyEn"),
-      publishedOn: dateOrBlank(clip(form.get("publishedOn"))) || today,
+      publishedOn,
       updatedAt: today,
       applicableDate: dateOrBlank(clip(form.get("applicableDate"))),
       deadline: dateOrBlank(clip(form.get("deadline"))),
@@ -130,7 +153,7 @@ export async function POST(request: Request) {
       filePath,
       photoPath,
       location: local(form, "locationMr", "locationEn", 300),
-      approver: clip(form.get("approver"), 120),
+      approver,
     };
     upsertNotice(notice);
   } else if (collection === "works") {
@@ -143,11 +166,11 @@ export async function POST(request: Request) {
     const work: Work = {
       id,
       status: nextStatus,
-      sample: form.get("sample") === "1",
+      sample,
       title,
       summary: local(form, "summaryMr", "summaryEn"),
       body: local(form, "bodyMr", "bodyEn"),
-      publishedOn: dateOrBlank(clip(form.get("publishedOn"))) || today,
+      publishedOn,
       updatedAt: today,
       category: clip(form.get("category"), 80) || "विकास काम",
       workStatus,
@@ -157,7 +180,7 @@ export async function POST(request: Request) {
       filePath: "",
       photoPath,
       location: local(form, "locationMr", "locationEn", 300),
-      approver: clip(form.get("approver"), 120),
+      approver,
     };
     upsertWork(work);
   } else if (collection === "documents") {
@@ -173,18 +196,18 @@ export async function POST(request: Request) {
     const document: DocRecord = {
       id,
       status: nextStatus,
-      sample: form.get("sample") === "1",
+      sample,
       title,
       summary: local(form, "summaryMr", "summaryEn"),
       body: local(form, "bodyMr", "bodyEn"),
-      publishedOn: dateOrBlank(clip(form.get("publishedOn"))) || today,
+      publishedOn,
       updatedAt: today,
       category,
       language,
       filePath,
       photoPath,
       location: local(form, "locationMr", "locationEn", 300),
-      approver: clip(form.get("approver"), 120),
+      approver,
     };
     upsertDocument(document);
   } else {

@@ -40,7 +40,7 @@ img { max-width: 100%; height: auto; }
 
 a { color: var(--green); text-underline-offset: 0.15em; }
 
-:focus { outline: none; }
+:focus:not(:focus-visible) { outline: none; }
 
 :focus-visible {
   outline: 3px solid var(--green);
@@ -148,6 +148,13 @@ a { color: var(--green); text-underline-offset: 0.15em; }
 select,
 textarea {
   font: inherit;
+}
+
+.search-form input::placeholder,
+textarea::placeholder,
+.staff-app input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .search-form input,
@@ -403,6 +410,22 @@ textarea,
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--page);
+}
+
+.story-frame {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  background: #111;
+  border-radius: 8px;
+}
+
+.story-frame iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 
 .photo-cell-empty {
@@ -666,6 +689,48 @@ dd { margin: 0; }
 
 .fact-table th { width: 34%; }
 
+.board-figure { margin: 0.35rem 0 0.75rem; }
+
+.board-figure img {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+
+.board-table th,
+.board-table td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.4rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.board-table th { font-weight: 700; }
+
+.board-table .n { width: 2.2rem; }
+
+.board-table .when { width: 6.5rem; }
+
+.board-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 fieldset {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -721,9 +786,11 @@ label.check {
       "actions actions";
     align-items: center;
   }
-  .hero-copy { grid-area: copy; }
-  .quick { grid-area: actions; grid-template-columns: repeat(4, 1fr); }
-  .photo-frame { grid-area: photo; max-height: 16rem; min-height: 11rem; }
+  .home-hero .hero-copy { grid-area: copy; }
+  .quick { grid-template-columns: repeat(4, 1fr); }
+  .home-hero .quick { grid-area: actions; }
+  .photo-frame { max-height: 16rem; min-height: 11rem; }
+  .home-hero .photo-frame { grid-area: photo; }
   .home-hero:has(.map-block) {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -744,4 +811,102 @@ label.check {
 @media (min-width: 900px) {
   .menu-button,
   .mobile-panel { display: none !important; }
+}
+
+.visual-lead,
+.band,
+.essay-grid,
+.band-card,
+.media-block,
+.nearby {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page .stack > *,
+.page .card,
+.essay-grid > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.visual-lead {
+  display: grid;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy { min-width: 0; }
+
+.hero-copy h1 { margin-bottom: 0.35rem; }
+
+.band {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.band-card {
+  min-width: 0;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.band-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.media-block {
+  margin: 0;
+  width: 100%;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #e7eee9;
+}
+
+.essay-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.essay-grid > li { margin: 0; }
+
+.nearby {
+  margin-top: 0.25rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--green);
+}
+
+@media (min-width: 800px) {
+  .visual-lead { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); }
+  .band.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .essay-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .essay-grid > li:first-child { grid-column: 1 / -1; }
 }

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "painted-office-boards-sarpanch-gramsevak",
+    "file": "45.jpeg",
+    "kind": "office-board",
+    "whatItIs": "Photograph of two painted boards hanging in the Gram Panchayat office at Nalavane. One is titled सरपंच कालावधी and the other ग्रामसेवक कालावधी. This is a photograph of the painted office board. It is not a certified current list and it is not the December 2026 office-bearer list.",
+    "whatIsVisible": "Two green-framed boards on a wall. Both are headed ग्रामपंचायत कार्यालय नळवणे and ता. जुन्नर जि. पुणे. The left board is सरपंच कालावधी, with columns क्र., नाव and वर्ष, and twelve rows. The year heading sits over two columns, read here as from and to. Rows 2 to 11 use a ditto mark where the first row has श्री. Row 12 begins with सौ. A dash is painted in the last end-year cell. The right board is ग्रामसेवक कालावधी, with columns क्र., ग्रामसेवकाचे नाव, पासून and पर्यंत, and nineteen rows. स्थापना and २४-३-१९६६ are painted in the top corners. Rows 2 to 19 use a ditto mark. The last पर्यंत cell is a dash. Names and years that could not be read are stored as empty strings. The gram sevak day-month-year glyphs are small; only the first from-date and the last from-date were clear.",
+    "transcription": {
+      "sarpanch": {
+        "heading": "ग्रामपंचायत कार्यालय नळवणे",
+        "place": "ता. जुन्नर जि. पुणे",
+        "title": "सरपंच कालावधी",
+        "columns": ["क्र.", "नाव", "वर्ष"],
+        "rows": [
+          {"serial": "१", "name": "श्री. रावजी दामाजी शिंदे", "from": "१९१५", "to": "१९६२"},
+          {"serial": "२", "name": "गोपीनाथ रं. देशमुख", "from": "१९६२", "to": "१९६६", "ditto": true},
+          {"serial": "३", "name": "दशरथ ग. नवले", "from": "१९६७", "to": "१९७२", "ditto": true},
+          {"serial": "४", "name": "महादू वि. शिंदे", "from": "१९७२", "to": "१९७८", "ditto": true},
+          {"serial": "५", "name": "शंकर ना. शिंदे", "from": "१९७८", "to": "१९८३", "ditto": true},
+          {"serial": "६", "name": "बळवंत शंकर शिंदे", "from": "१९८३", "to": "१९८८", "ditto": true},
+          {"serial": "७", "name": "", "from": "१९८८", "to": "१९८९", "ditto": true, "underName": "प्रशासक"},
+          {"serial": "८", "name": "", "from": "१९८९", "to": "१९९५", "ditto": true},
+          {"serial": "९", "name": "जयराम वि. शिंदे", "from": "१९९५", "to": "२०००", "ditto": true},
+          {"serial": "१०", "name": "", "from": "२०००", "to": "२००५", "ditto": true},
+          {"serial": "११", "name": "राजु महादू नवले", "from": "२००५", "to": "२०१०", "ditto": true},
+          {"serial": "१२", "name": "सौ. कमल बाबाजी रायकर", "from": "२०१०", "to": ""}
+        ]
+      },
+      "gramSevak": {
+        "heading": "ग्रामपंचायत कार्यालय नळवणे",
+        "place": "ता. जुन्नर जि. पुणे",
+        "title": "ग्रामसेवक कालावधी",
+        "corner": "स्थापना २४-३-१९६६",
+        "columns": ["क्र.", "ग्रामसेवकाचे नाव", "पासून", "पर्यंत"],
+        "rows": [
+          {"serial": "१", "name": "श्री. एस. जी. जोशी", "from": "२३-३-१९६६", "to": ""},
+          {"serial": "२", "name": "जे. एन. आतकरी", "from": "", "to": "", "ditto": true},
+          {"serial": "३", "name": "डि. के. वाणी", "from": "", "to": "", "ditto": true},
+          {"serial": "४", "name": "एस. आर. ठाकूर", "from": "", "to": "", "ditto": true},
+          {"serial": "५", "name": "एस. जी. जोशी", "from": "", "to": "", "ditto": true},
+          {"serial": "६", "name": "के. आर. मंडनकर", "from": "", "to": "", "ditto": true},
+          {"serial": "७", "name": "एस. बी. इंदलकर", "from": "", "to": "", "ditto": true},
+          {"serial": "८", "name": "एस. एस. हांडे", "from": "", "to": "", "ditto": true},
+          {"serial": "९", "name": "डी. डी. तैली", "from": "", "to": "", "ditto": true},
+          {"serial": "१०", "name": "आसवार", "from": "", "to": "", "ditto": true},
+          {"serial": "११", "name": "बी. टी. गाडेकर", "from": "", "to": "", "ditto": true},
+          {"serial": "१२", "name": "", "from": "", "to": "", "ditto": true},
+          {"serial": "१३", "name": "बी. जी. महिरे", "from": "", "to": "", "ditto": true},
+          {"serial": "१४", "name": "एस. डी. गिरमकर", "from": "", "to": "", "ditto": true},
+          {"serial": "१५", "name": "एस. आर. गाढवे", "from": "", "to": "", "ditto": true},
+          {"serial": "१६", "name": "के. एच. तितर", "from": "", "to": "", "ditto": true},
+          {"serial": "१७", "name": "एस. एस. जंजाळ", "from": "", "to": "", "ditto": true},
+          {"serial": "१८", "name": "एस. जी. आहिरे", "from": "", "to": "", "ditto": true},
+          {"serial": "१९", "name": "आर. ए. आहिर", "from": "३०-१२-२००४", "to": "", "ditto": true}
+        ]
+      }
+    },
+    "source": "Photograph of the painted boards in the Gram Panchayat office, Nalavane. Not a certified current list and not the December 2026 office-bearer list.",
+    "date": null
+  },
+  {
+    "id": "samruddha-questionnaire-row-9-4-photo",
+    "file": "WhatsApp Image 2026-12-18 at 12.04.56.jpeg",
+    "kind": "resolution",
+    "whatItIs": "Photograph of one printed questionnaire row, serial ९.४, headed ग्रामपंचायत वेबसाईट. It states what a gram panchayat website is to contain. It is not a score this village has earned.",
+    "whatIsVisible": "A table with columns अ.क्र., अभियान कालावधीपर्यंत करावयाच्या कामाचा तपशील, उद्दिष्ट्ये, साध्य, कार्यवाहीचे स्वरूप and गुण. The full row is ९.४. The top edge shows only the end of the previous row, about complaints on CP GRAM, the PG portal and the Meri Panchayat app; that fragment is not a complete row. The गुण cell prints १ as the marks for this questionnaire row. Nothing on the photograph says Nalavane has earned that mark.",
+    "transcription": {
+      "serial": "९.४",
+      "columns": {
+        "तपशील": "ग्रामपंचायत वेबसाईट - ग्रामपंचायतीची वेबसाईट अद्ययावत करुन ग्रामपंचायतीची सर्व माहिती प्रसिद्ध करणे",
+        "उद्दिष्ट्ये": "ग्रामपंचायत वेबसाइट तयार करणे.",
+        "साध्य": "ग्रामपंचायतची वेबसाईट अद्ययावत करुन ग्रामपंचायतीची सर्व माहिती दर महा प्रसिद्ध करणे. नागरिकांना ग्रामपंचायतीची माहिती ऑनलाईन पध्दतीने पाहणे सुलभ करणे.",
+        "कार्यवाहीचे स्वरूप": "ग्रामपंचायतीची वेबसाईट तयार करणे. वेबसाईटवर सर्व माहिती प्रसिद्ध करणे व दरमहा अद्ययावत करणे. ग्रामपंचायतीची सर्वसाधारण माहिती, ग्रामपंचायतीमार्फत देण्यात येत असलेल्या सेवा-सुविधा, ग्रामपंचायतीचा जमा व खर्च, ग्रामपंचायतीला प्राप्त झालेले अनुदान, हाती घेतलेली कामे, पूर्ण झालेली कामे, योजना व त्या अनुषंगाने लाभार्थ्यांची माहिती व माहिती अधिकार कायद्यान्वये प्रसिद्ध करावयाची माहिती, नागरिकांची सनद इ. दर्शनी भागावर व ग्रामपंचायतीच्या वेबसाईटवर दरमहा प्रसिद्ध करणे."
+      },
+      "marksColumnOnTheForm": "१",
+      "notAVillageScore": "The १ is the गुण printed for this row on the questionnaire. It is not a score Nalavane has earned."
+    },
+    "source": "Photograph of the printed questionnaire. This photograph is the source for row ९.४. The filename carries 2026-12-18.",
+    "date": null
+  },
+  {
+    "id": "gr-musampa-2026-399",
+    "file": ".मुख्यमंत्री समृद्ध अभियान 202627 gr.pdf",
+    "kind": "resolution",
+    "whatItIs": "Maharashtra government resolution of the Rural Development Department on the Mukhyamantri Samruddha Panchayat Raj Abhiyan for 2026–27. The file is 26 pages. Only the opening decision and the digital signature are clear enough to record. The annexure text is not transcribed from this file.",
+    "whatIsVisible": "The opening pages identify the Rural Development Department, resolution मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, dated 11 October 2026. The campaign for 2026–27 runs from the date of the resolution through 31 March 2027. Participating gram panchayats are grouped as population 0–2000, 2001–5000, and above 5000. The digital signature block reads PRASHANT VINAYAKRAO PATIL, Rural Development Department, signed 2026-10-11 12:00:51 +05:30. The resolution code is 202610111015251820. Two earlier resolutions are cited with readable numbers: मुसपंअ-२०२५/प्र.क्र.152, E-1123057/यो-11, 06.08.2025, and मुसपंअ-२०२५/प्र.क्र.152, E-1266333/यो-11, 13 May 2026. Text extraction of the later pages is garbled, so no annexure wording is taken from those pages.",
+    "transcription": {
+      "department": "Rural Development Department, Government of Maharashtra",
+      "resolutionNumber": "मुसपंअ-2026/प्र.क्र.399",
+      "fileNumber": "E-1881681/यो-11",
+      "resolutionDate": "2026-10-11",
+      "campaign": "मुख्यमंत्री समृद्ध पंचायतराज अभियान",
+      "period": "2026–27, from the date of this resolution through 31 March 2027",
+      "populationBands": ["0–2000", "2001–5000", "above 5000"],
+      "earlierResolutionsCited": [
+        "मुसपंअ-२०२५/प्र.क्र.152, E-1123057/यो-11, 06.08.2025",
+        "मुसपंअ-२०२५/प्र.क्र.152, E-1266333/यो-11, 13 May 2026"
+      ],
+      "digitalSignature": {
+        "nameEn": "PRASHANT VINAYAKRAO PATIL",
+        "nameMr": "प्रशांत पाटील",
+        "department": "Rural Development Department",
+        "signedAt": "2026-10-11 12:00:51 +05:30"
+      },
+      "code": "202610111015251820",
+      "annexure": "Not transcribed from this PDF. Questionnaire row ९.४ is recorded from the photograph WhatsApp Image 2026-12-18 at 12.04.56.jpeg."
+    },
+    "source": "Government resolution PDF, Rural Development Department, Maharashtra",
+    "date": "2026-10-11"
+  },
+  {
+    "id": "junnar-taluka-road-map-punediary",
+    "file": "WhatsApp Image 2026-12-18 at 09.22.16.jpeg",
+    "kind": "map",
+    "whatItIs": "A printed road map of Junnar taluka, photographed or scanned with a large watermark.",
+    "whatIsVisible": "An orange taluka outline with roads and a few blue water bodies. जुन्नर is lettered near the centre. Malsej Ghat is labelled in English on the western side. A pale watermark www.punediary.com runs across the middle. Village names are printed on the map and are not copied out here. The image was not copied anywhere else.",
+    "transcription": {
+      "description": "Junnar taluka road map. English label: Malsej Ghat. Watermark: www.punediary.com.",
+      "watermark": "www.punediary.com"
+    },
+    "source": "www.punediary.com, as printed in the watermark. The filename carries 2026-12-18.",
+    "date": null
+  }
+]

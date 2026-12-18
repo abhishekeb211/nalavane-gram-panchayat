@@ -200,7 +200,10 @@ export type SearchType =
   | "village"
   | "facility"
   | "place"
-  | "contact";
+  | "contact"
+  | "story"
+  | "tourism"
+  | "scheme";
 
 export interface SearchHit {
   id: string;

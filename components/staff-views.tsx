@@ -10,6 +10,9 @@ const empty = { mr: "", en: "" };
 function message(ok: string, error: string) {
   if (error === "title") return "मराठी शीर्षक आवश्यक आहे.";
   if (error === "summary") return "पूर्वावलोकन किंवा प्रसिद्धीसाठी मराठी सारांश आवश्यक आहे.";
+  if (error === "approver") return "प्रसिद्धीसाठी मंजुरी नाव आवश्यक आहे.";
+  if (error === "date") return "प्रसिद्धीसाठी वैध दिनांक आवश्यक आहे (YYYY-MM-DD).";
+  if (error === "sample") return "नमुना नोंद प्रसिद्ध करता येत नाही.";
   if (error === "forbidden") return "या भूमिकेला प्रसिद्धी किंवा संग्रहण करता येत नाही.";
   if (error === "file") return "फाइल स्वीकारली नाही. फक्त pdf, txt किंवा प्रतिमा, २ एमबीपर्यंत, आणि सुरक्षित मार्ग.";
   if (error === "readonly") return "होस्ट केलेल्या संकेतस्थळावर प्रसिद्धी उपलब्ध नाही. येथील फाइल प्रणाली केवळ वाचता येते.";
@@ -26,23 +29,16 @@ export function LoginForm({ error }: { error: string }) {
     <div className="stack">
       <h1>कर्मचारी प्रवेश</h1>
       <p className="warning">
-        हे स्टेजिंग कार्यप्रवाह आहे. ही उत्पादन-स्तर सुरक्षा नाही. ग्रामपंचायतीने सर्व्हरवरील STAFF_PASSWORD बदलावा.
-        स्रोत कोडमध्ये पासवर्ड ठेवू नका. भूमिका निवड फक्त या सत्रासाठी आहे.
+        हे स्टेजिंग कार्यप्रवाह आहे. ही उत्पादन-स्तर सुरक्षा नाही. स्रोत कोडमध्ये पासवर्ड ठेवू नका.
+        पुनरावलोकन पासवर्ड (STAFF_PASSWORD) मसुदा आणि पूर्वावलोकन करतो; त्यातून प्रसिद्धी किंवा संग्रहण करता येत नाही.
+        प्रसिद्धीसाठी वेगळा env var लागतो (STAFF_PUBLISH_PASSWORD). दोन्ही एकसारखे असल्यास प्रवेश पुनरावलोकनच राहतो.
       </p>
-      {error === "invalid" ? <p className="error" role="alert">पासवर्ड चुकीचा आहे किंवा भूमिका निवडलेली नाही.</p> : null}
+      {error === "invalid" ? <p className="error" role="alert">पासवर्ड चुकीचा आहे.</p> : null}
       {error === "config" ? <p className="error" role="alert">STAFF_PASSWORD सेट केलेला नाही. .env.example पहा.</p> : null}
       <form className="card form-grid" method="post" action="/api/staff/login">
         <label>
           पासवर्ड
           <input name="password" type="password" autoComplete="current-password" required />
-        </label>
-        <label>
-          भूमिका
-          <select name="role" defaultValue="publisher" required>
-            <option value="admin">प्रशासन</option>
-            <option value="publisher">प्रकाशक</option>
-            <option value="reviewer">पुनरावलोकन</option>
-          </select>
         </label>
         <button type="submit">प्रवेश</button>
       </form>
@@ -59,7 +55,7 @@ export function Dashboard({ role, ok, error }: { role: StaffRole; ok: string; er
       <h1>कर्मचारी विभाग</h1>
       <p>भूमिका: {role === "admin" ? "प्रशासन" : role === "publisher" ? "प्रकाशक" : "पुनरावलोकन"}</p>
       {note ? <p className={error ? "error" : "success"} role="status">{note}</p> : null}
-      <p className="warning">पुनरावलोकन भूमिका पूर्वावलोकन करू शकते. प्रकाशक आणि प्रशासन प्रसिद्ध करतात आणि संग्रहण करतात.</p>
+      <p className="warning">पुनरावलोकन पासवर्ड मसुदा आणि पूर्वावलोकन करतो. प्रसिद्धी आणि संग्रहण फक्त वेगळ्या STAFF_PUBLISH_PASSWORD ने होते.</p>
       <section className="card">
         <h2>तातडीची सूचना</h2>
         <p>{alert.active ? "सक्रिय" : "बंद"} — {tx(alert.headline, "mr")}</p>
@@ -171,17 +167,20 @@ export function Editor({
         <label>सारांश (English)<textarea name="summaryEn" rows={3} defaultValue={summary.en} /></label>
         <label>मजकूर (मराठी)<textarea name="bodyMr" rows={5} defaultValue={body.mr} /></label>
         <label>मजकूर (English)<textarea name="bodyEn" rows={5} defaultValue={body.en} /></label>
-        <label>दिनांक<input type="date" name="publishedOn" defaultValue={(notice?.publishedOn || work?.publishedOn || document?.publishedOn || "").slice(0, 10)} /></label>
+        <label>दिनांक<span className="help">प्रसिद्धीसाठी वैध दिनांक YYYY-MM-DD आवश्यक आहे.</span>
+          <input type="date" name="publishedOn" defaultValue={(notice?.publishedOn || work?.publishedOn || document?.publishedOn || "").slice(0, 10)} />
+        </label>
         <label>स्थान (मराठी)<input name="locationMr" defaultValue={location.mr} /></label>
         <label>स्थान (English)<input name="locationEn" defaultValue={location.en} /></label>
-        <label>मंजुरी नाव<span className="help">जोपर्यंत व्यक्ती निश्चित नाही तोपर्यंत रिकामे ठेवा.</span>
+        <label>मंजुरी नाव<span className="help">मसुद्यात रिकामे ठेवता येते. प्रसिद्धीसाठी मंजुरी नाव भरावे लागते.</span>
           <input name="approver" defaultValue={notice?.approver || work?.approver || document?.approver || ""} />
         </label>
         {collection === "notices" ? <NoticeFields notice={notice} /> : null}
         {collection === "works" ? <WorkFields work={work} /> : null}
         {collection === "documents" ? <DocumentFields document={document} /> : null}
         <label className="check"><input type="checkbox" name="sample" value="1" defaultChecked={id === "new" ? true : sample} /> नमुना (अधिकृत प्रसिद्धी नाही)</label>
-        <p className="help">नमुना काढा फक्त तेव्हा, जेव्हा माहिती मंजूर असेल.</p>
+        <p className="help">नमुना काढा फक्त तेव्हा, जेव्हा माहिती मंजूर असेल. नमुना खूण असलेली नोंद प्रसिद्ध होत नाही.</p>
+        <p className="help">प्रसिद्धीसाठी मंजुरी नाव, वैध दिनांक, आणि नमुना खूण काढणे आवश्यक आहे.</p>
         <div className="actions">
           <button type="submit" name="action" value="draft">मसुदा जतन करा</button>
           <button type="submit" name="action" value="preview">पूर्वावलोकन</button>

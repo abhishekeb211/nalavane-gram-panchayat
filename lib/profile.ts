@@ -15,6 +15,14 @@ export interface ProfileBlock {
   body: LocalText;
 }
 
+export interface PaintedTerm {
+  n: number;
+  name: LocalText;
+  from: string | null;
+  to: string | null;
+  note?: LocalText;
+}
+
 export const VERIFY = text("कार्यालय पडताळणी बाकी", "Office verification pending");
 export const PENDING = text("माहिती अद्ययावत करणे बाकी", "Information awaiting update");
 
@@ -40,8 +48,8 @@ export const PROFILE_BLOCKS: ProfileBlock[] = [
     href: "/village#about",
     title: text("गावाची माहिती", "About the village"),
     body: text(
-      "नळवणे (Nalawane / Nalavane) हे एकखंडी ग्रामपंचायतीचे एकमेव महसुली गाव आहे. गाव एलजीडी / जनगणना २०११ कोड ५५५३९०. ग्रामपंचायत नाव नळवणे, एलजीडी १८५९७७ (अद्यतन २१ ऑक्टोबर २०२६ पर्यंत). तालुका / ब्लॉक जुन्नर, एलजीडी ४१८७ / ०४१८७. समर्थ पंचायत ब्लॉक कोड ४८७२. जिल्हा पुणे (५२१), राज्य महाराष्ट्र (२७). पंचायत राज: नळवणे ग्रामपंचायत, जुन्नर पंचायत समिती, पुणे जिल्हा परिषद. प्राथमिक पिन ४१२४१० (Nalavane B.O., Belhe S.O. अंतर्गत). स्रोत: इंडिया पोस्ट निर्देशिका, निवडणूक आयोगाची २०२६ मसुदा यादी, महाराष्ट्र राजपत्र. काही एलजीडी संग्रहक ४१२४०९ दाखवतात; हे संकेतस्थळ ४१२४१० वापरते. विधानसभा १९५ जुन्नर (ईसीआय मसुदा यादी २०२६). गाव पोर्टलवरील आमदार नोंद: शरददादा भीमाजी सोनवणे (अपक्ष, २०२४ पासून) — ही पोर्टल नोंद आहे, ग्रामपंचायतीचे प्रमाणपत्र नाही. लोकसभा शिरूर. गाव-माहिती पोर्टलवरील खासदार: डॉ. अमोल रामसिंग कोळ्हे (राष्ट्रवादी काँग्रेस शरदचंद्र पवार गट, २०२४ पासून) — तीच मर्यादा. एसटीडी ०२० हा क्षेत्र संकेत आहे, कार्यालयीन फोन नाही.",
-      "Nalavane (also spelled Nalawane) is a single-village Gram Panchayat and its only revenue village. Village LGD / Census 2011 code 555390. Gram Panchayat name Nalavane, LGD 185977 (updated through 21 October 2026). Taluka / block Junnar, LGD 4187 / 04187. Samarth Panchayat block code 4872. District Pune (521), state Maharashtra (27). Panchayat Raj: Nalavane GP, Junnar Panchayat Samiti, Pune Zilla Parishad. Primary PIN 412410 (Nalavane B.O. under Belhe S.O.). Sources: India Post directory, ECI draft roll 2026, Maharashtra gazette. Some LGD aggregators show 412409; this site uses 412410. Assembly 195 Junnar (ECI draft roll 2026). MLA noted on village portals: Sharadadada Bhimaji Sonawane (Independent, from 2024) — a portal record, not a Gram Panchayat certification. Lok Sabha: Shirur. MP on village-data portals: Dr Amol Ramsing Kolhe (NCP-SP, from 2024) — the same caveat. STD 020 is an area code, not an office phone.",
+      "नळवणे (Nalawane / Nalavane) हे एकखंडी ग्रामपंचायतीचे एकमेव महसुली गाव आहे. गाव एलजीडी / जनगणना २०११ कोड ५५५३९०. ग्रामपंचायत नाव नळवणे, एलजीडी १८५९७७ (अद्यतन २१ ऑक्टोबर २०२६ पर्यंत). तालुका / ब्लॉक जुन्नर, एलजीडी ४१८७ / ०४१८७. समर्थ पंचायत ब्लॉक कोड ४८७२. जिल्हा पुणे (५२१), राज्य महाराष्ट्र (२७). पंचायत राज: नळवणे ग्रामपंचायत, जुन्नर पंचायत समिती, पुणे जिल्हा परिषद. प्राथमिक पिन ४१२४१० (Nalavane B.O., Belhe S.O. अंतर्गत). स्रोत: इंडिया पोस्ट निर्देशिका, निवडणूक आयोगाची २०२६ मसुदा यादी, महाराष्ट्र राजपत्र. काही एलजीडी संग्रहक ४१२४०९ दाखवतात; हे संकेतस्थळ ४१२४१० वापरते. विधानसभा १९५ जुन्नर (ईसीआय मसुदा यादी २०२६). गाव पोर्टलवरील आमदार नोंद: शरददादा भीमाजी सोनवणे (अपक्ष, २०२४ पासून). कार्यालय पडताळणी बाकी. लोकसभा शिरूर. गाव-माहिती पोर्टलवरील खासदार: डॉ. अमोल रामसिंग कोळ्हे (राष्ट्रवादी काँग्रेस शरदचंद्र पवार गट, २०२४ पासून). कार्यालय पडताळणी बाकी. एसटीडी ०२० हा क्षेत्र संकेत आहे, कार्यालयीन फोन नाही.",
+      "Nalavane (also spelled Nalawane) is a single-village Gram Panchayat and its only revenue village. Village LGD / Census 2011 code 555390. Gram Panchayat name Nalavane, LGD 185977 (updated through 21 October 2026). Taluka / block Junnar, LGD 4187 / 04187. Samarth Panchayat block code 4872. District Pune (521), state Maharashtra (27). Panchayat Raj: Nalavane GP, Junnar Panchayat Samiti, Pune Zilla Parishad. Primary PIN 412410 (Nalavane B.O. under Belhe S.O.). Sources: India Post directory, ECI draft roll 2026, Maharashtra gazette. Some LGD aggregators show 412409; this site uses 412410. Assembly 195 Junnar (ECI draft roll 2026). MLA noted on village portals: Sharadadada Bhimaji Sonawane (Independent, from 2024). Office verification pending. Lok Sabha: Shirur. MP on village-data portals: Dr Amol Ramsing Kolhe (NCP-SP, from 2024). Office verification pending. STD 020 is an area code, not an office phone.",
     ),
   },
   {
@@ -49,8 +57,8 @@ export const PROFILE_BLOCKS: ProfileBlock[] = [
     href: "/village#geography",
     title: text("भूगोल", "Geography"),
     body: text(
-      "अंदाजे स्थान १९.१९२६ उत्तर, ७४.१९५४ पूर्व, आणे पठार, पूर्व जुन्नर. ओपनस्ट्रीटमॅपवर अचूक गाव पिन नाही. हे कार्यालयाचे निर्देशांक नाहीत. अचूक कार्यालय पिन नाही. रस्त्याचे अंतर जुन्नरपासून सुमारे ६१ कि.मी. / सुमारे १.७ तास, पुण्यापासून सुमारे १०५ कि.मी. / सुमारे ३ तास. जवळचे रेल्वे स्थानक विळद (VL). हवाई अंतराने जवळचे विमानतळ शिर्डी, सुमारे ४५.८ कि.मी. सर्वऋतू रस्ता आहे. एक मुख्य जिल्हा रस्ता आणि एक जिल्हा रस्ता गावातून जातात. राष्ट्रीय महामार्ग ५ ते १० कि.मी.च्या आत. गावात सार्वजनिक बस आहे. खाजगी बस १० कि.मी.पलीकडे.",
-      "Approximate location 19.1926 N, 74.1954 E, on the Ane plateau in eastern Junnar. OpenStreetMap has no exact village pin. These are not office coordinates. There is no exact office pin. Road distance is about 61 km / about 1.7 hours from Junnar and about 105 km / about 3 hours from Pune. Nearest rail: Vilad (VL). Nearest airport by air: Shirdi, about 45.8 km. The road is all-weather. A major district road and a district road pass through. A national highway is within 5–10 km. A public bus serves the village. A private bus is beyond 10 km.",
+      "ग्रामपंचायत कार्यालय, नळवणे यासाठी डेटा अहवालातील स्थान १९.१९२६ उत्तर, ७४.१९५४ पूर्व, आणे पठार, पूर्व जुन्नर. ओपनस्ट्रीटमॅपवर स्वतंत्र सर्वेक्षण केलेला कार्यालय पिन नाही, त्यामुळे हे प्रसिद्ध निर्देशांक वापरले आहेत. रस्त्याचे अंतर जुन्नरपासून सुमारे ६१ कि.मी. / सुमारे १.७ तास, पुण्यापासून सुमारे १०५ कि.मी. / सुमारे ३ तास. जवळचे रेल्वे स्थानक विळद (VL). हवाई अंतराने जवळचे विमानतळ शिर्डी, सुमारे ४५.८ कि.मी. सर्वऋतू रस्ता आहे. एक मुख्य जिल्हा रस्ता आणि एक जिल्हा रस्ता गावातून जातात. राष्ट्रीय महामार्ग ५ ते १० कि.मी.च्या आत. गावात सार्वजनिक बस आहे. खाजगी बस १० कि.मी.पलीकडे.",
+      "The location used for ग्रामपंचायत कार्यालय, नळवणे is the data-report coordinate 19.1926 N, 74.1954 E, on the Ane plateau in eastern Junnar. OpenStreetMap has no separate surveyed office pin, so this published coordinate is what the site uses. Road distance is about 61 km / about 1.7 hours from Junnar and about 105 km / about 3 hours from Pune. Nearest rail: Vilad (VL). Nearest airport by air: Shirdi, about 45.8 km. The road is all-weather. A major district road and a district road pass through. A national highway is within 5–10 km. A public bus serves the village. A private bus is beyond 10 km.",
     ),
   },
   {
@@ -76,8 +84,8 @@ export const PROFILE_BLOCKS: ProfileBlock[] = [
     href: "/village#specialities",
     title: text("गावाची वैशिष्ट्ये", "Village character"),
     body: text(
-      "हे प्रादेशिक वर्णन आहे, ग्रामपंचायतीचा ठराव नाही. आणे पठार दुष्काळी भागात गणले जाते. खरीप कोरडवाहू. मुख्य पीक सोयाबीन. दुग्ध आणि पशुधन महत्त्वाचे. नळवणे–पेमदराच्या झुडपी आणि वन भागातील करवंद स्थानिक बाजारात विकले जाते. कालवा किंवा तलाव सिंचन नाही. शेतकऱ्यांनी कुकडी प्रकल्पाचे पाणी वळवण्याची मागणी केली आहे. सप्टेंबर २०२६: सुमारे २ ते २.५ महिने पाऊस नव्हता, सोयाबीन करपले, चाराटंचाई (दैनिक प्रभात, १९ सप्टेंबर २०२६). टंचाईच्या काळात टँकरचा उल्लेख आहे. एका जमीन आदेशात “CR 16 solar agriculture Nalavane” असा प्रशासनिक उल्लेख आहे. तो पूर्ण झालेला ग्रामपंचायत प्रकल्प म्हणून दाखवलेला नाही. ग्रामदैवत श्री कुलस्वामी खंडेराय मंदिर, यात्रा चैत्र पौर्णिमेला. शिंदेवाडी परिसरात साई मंदिर. इतिहास, ट्रस्ट पदाधिकारी आणि जुनी कागदपत्रे ऑनलाइन सापडली नाहीत. देवस्थान ट्रस्टकडून प्रमाणित तपशील बाकी.",
-      "This is a regional description, not a Gram Panchayat resolution. The Ane plateau is described as drought-prone. Kharif is rainfed. The main crop is soybean. Dairy and livestock are important. Karvand from the Nalavane–Pemdara scrub and forest is sold in local markets. There is no canal or tank irrigation. Farmers have asked for Kukadi project water to be reallocated. September 2026: about 2 to 2.5 months without rain, soybean scorched, fodder shortage (Dainik Prabhat, 19 September 2026). Water tankers are reported in shortage periods. A land order mentions “CR 16 solar agriculture Nalavane” only as an administrative reference, not as a completed Gram Panchayat project. Village deity: Shri Kulsami Khanderay temple, yatra on Chaitra Purnima. A Sai temple is in the Shindewadi area. History, trust office-bearers, and old records were not found online. Certified detail from the temple trust is pending.",
+      "आणे पठार दुष्काळी भागात गणले जाते. खरीप कोरडवाहू. मुख्य पीक सोयाबीन. दुग्ध आणि पशुधन महत्त्वाचे. नळवणे–पेमदराच्या झुडपी आणि वन भागातील करवंद स्थानिक बाजारात विकले जाते. कालवा किंवा तलाव सिंचन नाही. शेतकऱ्यांनी कुकडी प्रकल्पाचे पाणी वळवण्याची मागणी केली आहे. सप्टेंबर २०२६: सुमारे २ ते २.५ महिने पाऊस नव्हता, सोयाबीन करपले, चाराटंचाई (दैनिक प्रभात, १९ सप्टेंबर २०२६). टंचाईच्या काळात टँकरचा उल्लेख आहे. एका जमीन आदेशात “CR 16 solar agriculture Nalavane” असा प्रशासनिक उल्लेख आहे. तो पूर्ण झालेला ग्रामपंचायत प्रकल्प म्हणून दाखवलेला नाही. ग्रामदैवत श्री कुलस्वामी खंडेराय मंदिर, यात्रा चैत्र पौर्णिमेला. शिंदेवाडी परिसरात साई मंदिर. इतिहास, ट्रस्ट पदाधिकारी आणि जुनी कागदपत्रे ऑनलाइन सापडली नाहीत. देवस्थान ट्रस्टकडून प्रमाणित तपशील बाकी.",
+      "The Ane plateau is described as drought-prone. Kharif is rainfed. The main crop is soybean. Dairy and livestock are important. Karvand from the Nalavane–Pemdara scrub and forest is sold in local markets. There is no canal or tank irrigation. Farmers have asked for Kukadi project water to be reallocated. September 2026: about 2 to 2.5 months without rain, soybean scorched, fodder shortage (Dainik Prabhat, 19 September 2026). Water tankers are reported in shortage periods. A land order mentions “CR 16 solar agriculture Nalavane” only as an administrative reference, not as a completed Gram Panchayat project. Village deity: Shri Kulsami Khanderay temple, yatra on Chaitra Purnima. A Sai temple is in the Shindewadi area. History, trust office-bearers, and old records were not found online. Certified detail from the temple trust is pending.",
     ),
   },
   {
@@ -121,7 +129,7 @@ export const PROFILE_BLOCKS: ProfileBlock[] = [
 export const DATED_RECORDS: ProfileBlock[] = [
   {
     id: "record-archana",
-    href: "/notices/news-felicitation-2025",
+    href: "/village#officials",
     title: text("अर्चना उबाळे — दिनांकित नोंद", "Archana Ubale — dated record"),
     body: text(
       "२०२१ मध्ये बहुमताने सरपंच म्हणून निवड. सप्टेंबर २०२३ मध्ये कार्यरत आणि १४ मे २०२५ रोजी पदावर असल्याची बातमी. डिसेंबर २०२६ ची पाच वर्षांची पदस्थिती निश्चित नाही. ही सद्य अधिकृत यादी नाही.",
@@ -130,7 +138,7 @@ export const DATED_RECORDS: ProfileBlock[] = [
   },
   {
     id: "record-jayshri",
-    href: "/notices/news-upsarpanch-undated",
+    href: "/village#officials",
     title: text("जयश्री डावखर — दिनांक अपूर्ण", "Jayshri Davkhar — date incomplete"),
     body: text(
       "शिवनेरी एक्सप्रेस: बिनविरोध उपसरपंच, गावातील पहिल्या महिला उपसरपंच म्हणून वर्णन. प्रकाशन दिनांक उपलब्ध नाही. सद्य पदसूची नाही.",
@@ -139,7 +147,7 @@ export const DATED_RECORDS: ProfileBlock[] = [
   },
   {
     id: "record-2023",
-    href: "/notices/news-resignation-2023",
+    href: "/village#officials",
     title: text("२० सप्टेंबर २०२३ — राजीनामा बातमी", "20 September 2023 — resignation report"),
     body: text(
       "संजोग शिंदे तेव्हा उपसरपंच. त्यांच्यासह निकिता शिंदे, शीतल शेंगाळ, कविता साबळे, सुखदेव नवले, सुरेश गगे, सुवर्णा शिंदे, पल्लवी गगे यांनी राजीनामे दिल्याची सकाळची बातमी. ग्रामसेवक गुलाब जगताप (सकाळ, २१ सप्टेंबर २०२३). पद बदलीचे आहे; सध्याचे ग्रामसेवक निश्चित नाहीत. बातमीत मनमानी कारभाराचा आरोप आणि मंडळ बरखास्त करण्याची मागणी होती. तो या संकेतस्थळाचा निष्कर्ष नाही. मे २०२५ मध्ये सरपंच पदावर असल्याची नोंद होती. सध्याचे ९ सदस्य नोंदवहीतून येणे बाकी.",
@@ -148,7 +156,7 @@ export const DATED_RECORDS: ProfileBlock[] = [
   },
   {
     id: "record-tushar",
-    href: "/notices/news-drought-2026",
+    href: "/village#officials",
     title: text("तुषार देशमुख — १९ सप्टेंबर २०२६", "Tushar Deshmukh — 19 September 2026"),
     body: text(
       "दैनिक प्रभातने माजी सरपंच म्हणून उल्लेख केला. ही प्रादेशिक नोंद आहे, सद्य पदाधिकारी यादी नाही.",
@@ -181,6 +189,18 @@ export const SCHEME_GROUPS: { title: LocalText; items: LocalText[] }[] = [
       text("नमो शेतकरी महासान्मान निधी. सार्वजनिक माहिती पोर्टलवरील नियमात वर्षाला ६,००० रुपये. हे ग्रामपंचायतीच्या वितरणाचे आकडे नाहीत.", "Namo Shetkari Mahasanman Nidhi. Public information portals state Rs 6,000 a year. These are not Gram Panchayat disbursement figures."),
       text("पीएम-किसान. सार्वजनिक नियमात वर्षाला ६,००० रुपये. नमो शेतकरी आणि पीएम-किसान मिळून वर्षाला १२,००० रुपये अशी सार्वजनिक माहिती आहे. ई-केवायसी, जमीन सिडिंग, ॲग्रीस्टॅक शेतकरी ओळख आणि एनपीसीआय बँक जोडणी लागते.", "PM-KISAN. Public rules state Rs 6,000 a year. Together with Namo Shetkari, public information says Rs 12,000 a year. e-KYC, land seeding, an AgriStack farmer ID, and NPCI bank mapping are required."),
       text("पीक विमा, मागेल त्याला शेततळे, ठिबक सिंचन.", "Crop insurance, Magel Tyala Shettale, and drip irrigation."),
+      text(
+        "ठिबक सिंचन. अर्ज आणि पात्रता विभागीय पोर्टलवर पाहा. पुण्यनगरी, २१ नोव्हेंबर २०२६, या बातमीत ठिबक संचांचा उल्लेख आहे. ती बातमी ग्रामपंचायतीची लाभार्थी यादी नाही.",
+        "Drip irrigation. Check the application and eligibility on the department portal. Punya Nagari, 21 November 2026, mentions drip sets. That report is not a Gram Panchayat beneficiary list.",
+      ),
+      text(
+        "शेततळे (मागेल त्याला शेततळे). अर्ज विभागीय पोर्टलवर पाहा. स्थानिक लाभार्थी संख्या दिलेली नाही.",
+        "Farm ponds (Magel Tyala Shettale). Apply on the department portal. No local beneficiary count is stated.",
+      ),
+      text(
+        "जलसंधारण. सद्य कामे विभागीय पोर्टलवर किंवा ई-ग्रामस्वराजवर तपासा. पुढारी, २८ जून २०२६, मधील तलाव बातम्या ग्रामपंचायत ठराव नाहीत.",
+        "Watershed works. Check the current status on the department portal or on eGramSwaraj. The Pudhari tank reports of 28 June 2026 are not Gram Panchayat resolutions.",
+      ),
     ],
   },
   {
@@ -193,6 +213,106 @@ export const SCHEME_GROUPS: { title: LocalText; items: LocalText[] }[] = [
 ];
 
 export const SCHEME_INTRO = text(
-  "पात्रता आणि दुवे विभागीय पोर्टलवर पुन्हा तपासा. गावात अनुसूचित जमाती २२.८५% आणि अनुसूचित जाती ७.०१% (जनगणना २०११) आणि खरीप कोरडवाहू शेती आहे, म्हणून या योजना संबंधित आहेत. स्थानिक लाभार्थी संख्या दिलेली नाही.",
-  "Recheck eligibility and links on the department portal before relying on them. The village profile has 22.85% Scheduled Tribe and 7.01% Scheduled Caste (Census 2011) and rainfed farming, so these schemes are relevant. No local beneficiary counts are stated.",
+  "पात्रता आणि दुवे विभागीय पोर्टलवर पुन्हा तपासा. गावात अनुसूचित जमाती २२.८५% आणि अनुसूचित जाती ७.०१% (जनगणना २०११) आणि खरीप कोरडवाहू शेती आहे, म्हणून या योजना संबंधित आहेत. स्थानिक लाभार्थी संख्या दिलेली नाही. ठिबक सिंचन, शेततळे आणि जलसंधारण विभागीय पोर्टलवर शोधा. वर्तमानपत्रातील ठिबक किंवा तलाव उल्लेख ही बातमी आहे, ग्रामपंचायत ठराव नाही.",
+  "Recheck eligibility and links on the department portal before relying on them. The village profile has 22.85% Scheduled Tribe and 7.01% Scheduled Caste (Census 2011) and rainfed farming, so these schemes are relevant. No local beneficiary counts are stated. Look up drip irrigation, farm ponds, and watershed works on the department portal. A newspaper mention of drip sets or tanks is a press report, not a Gram Panchayat resolution.",
 );
+
+export const OFFICE_BOARD_PHOTO = {
+  src: "/village/office-boards.jpg",
+  width: 774,
+  height: 1032,
+  alt: text(
+    "नळवणे ग्रामपंचायत कार्यालयातील दोन रंगवलेले फलक: सरपंच कालवधी आणि ग्रामसेवक कालावधी. ही प्रमाणित सद्य यादी नाही.",
+    "Two painted boards at the Nalavane Gram Panchayat office, titled sarpanch terms and gram sevak terms. Not a certified current list.",
+  ),
+};
+
+export const OFFICE_BOARD = {
+  href: "/village#officials",
+  title: text(
+    "सरपंच कालवधी — रंगवलेला कार्यालय फलक",
+    "Sarpanch terms — painted office board",
+  ),
+  body: text(
+    "हे रंगवलेल्या कार्यालय फलकाचे छायाचित्र आहे. ही प्रमाणित सद्य यादी नाही. ही नावे सद्य सरपंच किंवा सद्य ग्रामसेवक नाहीत. सरपंच फलक २०१० ला थांबतो. ग्रामसेवक फलक ३० डिसेंबर २००४ ला थांबतो. ऐतिहासिक फलक आडनावे: शिंदे, रायकर, आहिर.",
+    "This is a photograph of the painted office board. It is not a certified current list. These names are not the current Sarpanch or Gram Sevak. The sarpanch board stops at 2010. The gram sevak board stops at 30 December 2004. Historical board surnames include Shinde, Raykar, and Ahir.",
+  ),
+};
+
+export const SARPANCH_BOARD: PaintedTerm[] = [
+  { n: 1, name: text("श्री. रावजी दामाजी शिंदे", "Shri. Ravji Damaji Shinde"), from: "1915", to: "1962" },
+  { n: 2, name: text("गोपीनाथ रं. देशमुख", "Gopinath Ran. Deshmukh"), from: "1962", to: "1966" },
+  { n: 3, name: text("दशरथ ग. नवले", "Dashrath G. Navale"), from: "1967", to: "1972" },
+  { n: 4, name: text("महादू वि. शिंदे", "Mahadu V. Shinde"), from: "1972", to: "1978" },
+  { n: 5, name: text("शंकर ना. शिंदे", "Shankar Na. Shinde"), from: "1978", to: "1983" },
+  { n: 6, name: text("बळवंत शंकर शिंदे", "Balvant Shankar Shinde"), from: "1983", to: "1988" },
+  {
+    n: 7,
+    name: text("", ""),
+    from: "1988",
+    to: "1989",
+    note: text(
+      "फलकावर नावाखाली प्रशासक असे लिहिले आहे.",
+      "The board has प्रशासक written under this name.",
+    ),
+  },
+  { n: 8, name: text("", ""), from: "1989", to: "1995" },
+  { n: 9, name: text("जयराम वि. शिंदे", "Jayram V. Shinde"), from: "1995", to: "2000" },
+  { n: 10, name: text("", ""), from: "2000", to: "2005" },
+  { n: 11, name: text("राजु महादू नवले", "Raju Mahadu Navale"), from: "2005", to: "2010" },
+  { n: 12, name: text("सौ. कमल बाबाजी रायकर", "Sau. Kamal Babaji Raykar"), from: "2010", to: "" },
+];
+
+export const GRAM_SEVAK_BOARD: PaintedTerm[] = [
+  { n: 1, name: text("श्री. एस.जी. जोशी", "Shri. S.G. Joshi"), from: "23-3-1966", to: null },
+  { n: 2, name: text("जे.एन. आतकरी", "J.N. Atkari"), from: null, to: null },
+  { n: 3, name: text("डि.के. वाणी", "Di.K. Vani"), from: null, to: null },
+  { n: 4, name: text("एस.आर. ठाकूर", "S.R. Thakur"), from: null, to: null },
+  { n: 5, name: text("एस.जी. जोशी", "S.G. Joshi"), from: null, to: null },
+  { n: 6, name: text("के.आर. मंडनकर", "K.R. Mandankar"), from: null, to: null },
+  { n: 7, name: text("एस.बी. इंदलकर", "S.B. Indalkar"), from: null, to: null },
+  { n: 8, name: text("एस.एस. हांडे", "S.S. Hande"), from: null, to: null },
+  { n: 9, name: text("डी.डी. तैली", "D.D. Taili"), from: null, to: null },
+  {
+    n: 10,
+    name: text("आसवार", "Aswar"),
+    from: null,
+    to: null,
+    note: text("पहिले नाव स्पष्ट नाही.", "The given name is not clear."),
+  },
+  { n: 11, name: text("बी.टी. गाडेकर", "B.T. Gadekar"), from: null, to: null },
+  { n: 12, name: text("", ""), from: null, to: null },
+  { n: 13, name: text("बी.जी. महिरे", "B.G. Mahire"), from: null, to: null },
+  { n: 14, name: text("एस.डी. गिरमकर", "S.D. Giramkar"), from: null, to: null },
+  { n: 15, name: text("एस.आर. गाढवे", "S.R. Gadhave"), from: null, to: null },
+  { n: 16, name: text("के.एच. तितर", "K.H. Titar"), from: null, to: null },
+  { n: 17, name: text("एस.एस. जंजाळ", "S.S. Janjal"), from: null, to: null },
+  { n: 18, name: text("एस.जी. आहिरे", "S.G. Ahire"), from: null, to: null },
+  { n: 19, name: text("आर.ए. आहिर", "R.A. Ahir"), from: "30-12-2004", to: "" },
+];
+
+export const SAMRUDDHA_SCHEME = {
+  href: "/services/schemes",
+  link: "https://www.maharashtra.gov.in/",
+  title: text(
+    "मुख्यमंत्री समृद्ध पंचायत राज अभियान",
+    "Mukhyamantri Samruddha Panchayat Raj Abhiyan",
+  ),
+  resolution: text(
+    "ठराव मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, ग्रामीण विकास विभाग, ११ ऑक्टोबर २०२६.",
+    "Resolution मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, Rural Development Department, 11 October 2026.",
+  ),
+  until: text("अभियान ३१ मार्च २०२७ पर्यंत.", "The campaign runs through 31 March 2027."),
+  bands: text(
+    "ठरावात लोकसंख्येचे तीन पट्टे आहेत. त्यापैकी एक पट्टा ०–२,००० आहे. जनगणना २०११ नुसार नळवणेची लोकसंख्या १,७५५ आहे; तो आकडा गाव पानावर आधीच आहे. विभागाने या ग्रामपंचायतीला ०–२,००० पट्ट्यात ठेवले आहे, असे येथे म्हटलेले नाही.",
+    "The resolution sets three population bands. One of those bands is 0–2,000. Census 2011 records Nalavane’s population as 1,755, and that figure is already on the village page. This page does not say the department has placed this Gram Panchayat in the 0–2,000 band.",
+  ),
+  item: text(
+    "अ.क्र. ९.४ प्रत्येक ग्रामपंचायतीला वेबसाइट तयार करून आपली माहिती, ऑनलाइन सेवा, अनुदान, कामे, योजना आणि लाभार्थी प्रसिद्ध करण्यास सांगते.",
+    "Item 9.4 asks each Gram Panchayat to prepare a website and publish its information, online services, grants, works, schemes, and beneficiaries.",
+  ),
+  score: text(
+    "या अभियानाखाली या नमुना संकेतस्थळाला गुण दिलेले नाहीत.",
+    "This prototype has not been scored under that campaign.",
+  ),
+};

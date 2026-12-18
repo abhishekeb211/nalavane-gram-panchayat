@@ -2,7 +2,7 @@
   {
     "id": "namuna-tatadi",
     "kind": "notice",
-    "status": "published",
+    "status": "draft",
     "sample": true,
     "title": {
       "mr": "नमुना: तातडीची सूचना",
@@ -41,7 +41,7 @@
   {
     "id": "namuna-sarv",
     "kind": "notice",
-    "status": "published",
+    "status": "draft",
     "sample": true,
     "title": {
       "mr": "नमुना: सर्वसाधारण सूचना",
@@ -80,7 +80,7 @@
   {
     "id": "namuna-juni",
     "kind": "notice",
-    "status": "archived",
+    "status": "draft",
     "sample": true,
     "title": {
       "mr": "नमुना: कालबाह्य सूचना",
@@ -172,7 +172,7 @@
     "id": "news-drought-2026",
     "kind": "notice",
     "channel": "regional",
-    "status": "published",
+    "status": "draft",
     "sample": false,
     "title": {
       "mr": "खरीप दुष्काळ आणि चाराटंचाई",
@@ -216,7 +216,7 @@
     "id": "news-felicitation-2025",
     "kind": "notice",
     "channel": "regional",
-    "status": "published",
+    "status": "draft",
     "sample": false,
     "title": {
       "mr": "इयत्ता दहावी विद्यार्थ्यांचा सत्कार",
@@ -260,7 +260,7 @@
     "id": "news-resignation-2023",
     "kind": "notice",
     "channel": "regional",
-    "status": "published",
+    "status": "draft",
     "sample": false,
     "title": {
       "mr": "२०२३ राजीनामा बातमी",
@@ -304,7 +304,7 @@
     "id": "news-upsarpanch-undated",
     "kind": "notice",
     "channel": "regional",
-    "status": "published",
+    "status": "draft",
     "sample": false,
     "title": {
       "mr": "उपसरपंच निवड — दिनांक अपूर्ण",
@@ -348,7 +348,7 @@
     "id": "news-community-undated",
     "kind": "notice",
     "channel": "regional",
-    "status": "published",
+    "status": "draft",
     "sample": false,
     "title": {
       "mr": "समुदाय नोंदी — तारखा अपूर्ण",

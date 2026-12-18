@@ -1,0 +1,55 @@
+{
+  "research_note": "docs/tourism-development-flora.md stays research. Forts, ghats, and Ashtavinayak temples named there are near Junnar, not in Nalavane. They are not records here because that note does not cite a publication or clipping for them.",
+  "items": [
+    {
+      "id": "tourism-kulswami-khanderaya-punyanagari-2026-12-12",
+      "name": "श्री कुलस्वामी खंडेराय देवस्थान",
+      "where": "In Nalavane (नळवणे), taluka Junnar, district Pune. This is the village temple, not a fort, ghat, or Ashtavinayak temple.",
+      "source": "Punyanagari, page 3, Pimpri Chinchwad sub-edition, Belhe correspondent",
+      "path": "WhatsApp Image 2026-12-17 at 10.49.08 (1).jpeg",
+      "date": "2026-12-12",
+      "url": "epaper.punyanagari.in (printed on the clipping)",
+      "claims": [
+        {
+          "claim": "The 20th renovation anniversary and gold kalash ceremony of Shri Kulswami Khanderaya temple is reported for Champashashthi, Tuesday 15 December 2026, at the temple in Nalavane (taluka Junnar).",
+          "read_from": "Punyanagari clipping WhatsApp Image 2026-12-17 at 10.49.08 (1).jpeg"
+        },
+        {
+          "claim": "The clipping calls the place a kshetra sanctified by the visit of the late Swami Gagangiri Maharaj.",
+          "read_from": "Punyanagari clipping WhatsApp Image 2026-12-17 at 10.49.08 (1).jpeg"
+        },
+        {
+          "claim": "Kisan Shinde is named as chairman of the Shri Kulswami Khanderaya Devsthan trust.",
+          "read_from": "Punyanagari clipping WhatsApp Image 2026-12-17 at 10.49.08 (1).jpeg"
+        }
+      ]
+    },
+    {
+      "id": "tourism-kulswami-khanderaya-pilgrimdata",
+      "name": "श्री कुलस्वामी खंडेराय देवस्थान",
+      "where": "In Nalavane village, on the border of Sangamner, Junnar, and Parner talukas, about 88 km from Pune. Not a fort, ghat, or Ashtavinayak temple.",
+      "source": "Pilgrim Data Services, title stored in docs/scraped-sources-raw.json under pilgrimdata. Only the stored 2,500-character preview is used; the field says the page text is longer.",
+      "path": "docs/scraped-sources-raw.json",
+      "date": null,
+      "url": null,
+      "claims": [
+        {
+          "claim": "The page describes Shri Kulswami Khanderaya Devsthan at Nalavane, taluka Junnar, district Pune, as one of Maharashtra's principal Khandoba places.",
+          "read_from": "pilgrimdata text_preview in docs/scraped-sources-raw.json"
+        },
+        {
+          "claim": "It says the village is on the Sangamner–Junnar–Parner border, about 88 km from Pune, and that Khandoba is said to have been there since the 9th century.",
+          "read_from": "pilgrimdata text_preview in docs/scraped-sources-raw.json"
+        },
+        {
+          "claim": "It says Gagangiri Maharaj restored the temple in 2006 and a new structure was built.",
+          "read_from": "pilgrimdata text_preview in docs/scraped-sources-raw.json"
+        },
+        {
+          "claim": "The stored preview gives the Nala–Damayanti and Banu legend, a stay on Durgadi's Nal plateau, installation of a Shiva linga, and later worship of both Khandoba and the linga.",
+          "read_from": "pilgrimdata text_preview in docs/scraped-sources-raw.json"
+        }
+      ]
+    }
+  ]
+}

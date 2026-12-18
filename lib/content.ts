@@ -121,6 +121,21 @@ export function isPublicStatus(status: string): boolean {
   return status === "published" || status === "archived";
 }
 
+export function isApprovedPublic(
+  record: { sample?: boolean; approver?: string | null; status?: string | null },
+  statuses: readonly string[],
+): boolean {
+  if (record.sample === true) return false;
+  const approver = typeof record.approver === "string" ? record.approver.trim() : "";
+  if (!approver) return false;
+  return typeof record.status === "string" && statuses.includes(record.status);
+}
+
+function isOfficialNotice(notice: Notice, statuses: readonly string[]): boolean {
+  if (notice.channel === "regional") return false;
+  return isApprovedPublic(notice, statuses);
+}
+
 export function noticeEndDate(notice: Notice): string {
   if (notice.kind === "gram-sabha") return notice.meetingDate || notice.deadline || notice.applicableDate;
   return notice.deadline || notice.applicableDate;
@@ -135,14 +150,14 @@ export function isOldNotice(notice: Notice, today = todayISO()): boolean {
 
 export function currentNotices(today = todayISO()): Notice[] {
   return getNotices()
-    .filter((notice) => notice.status === "published" && notice.kind === "notice" && notice.channel !== "regional" && !isOldNotice(notice, today))
+    .filter((notice) => isOfficialNotice(notice, ["published"]) && notice.kind === "notice" && !isOldNotice(notice, today))
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
 }
 
 export function upcomingMeetings(today = todayISO()): Notice[] {
   return getNotices()
     .filter((notice) => {
-      if (notice.status !== "published" || notice.kind !== "gram-sabha") return false;
+      if (!isOfficialNotice(notice, ["published"]) || notice.kind !== "gram-sabha") return false;
       if (!notice.meetingDate) return true;
       return notice.meetingDate >= today;
     })
@@ -151,31 +166,29 @@ export function upcomingMeetings(today = todayISO()): Notice[] {
 
 export function publishedResolutions(today = todayISO()): Notice[] {
   return getNotices()
-    .filter((notice) => notice.status === "published" && notice.kind === "resolution" && !isOldNotice(notice, today))
+    .filter((notice) => isOfficialNotice(notice, ["published"]) && notice.kind === "resolution" && !isOldNotice(notice, today))
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
 }
 
 export function archivedNotices(today = todayISO()): Notice[] {
   return getNotices()
-    .filter((notice) => isPublicStatus(notice.status) && isOldNotice(notice, today))
+    .filter((notice) => isOfficialNotice(notice, ["published", "archived"]) && isOldNotice(notice, today))
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
 }
 
 export function regionalNews(): Notice[] {
-  return getNotices()
-    .filter((notice) => notice.channel === "regional" && notice.status === "published")
-    .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
+  return [];
 }
 
 export function publicWorks(): Work[] {
   return getWorks()
-    .filter((work) => work.status === "published")
+    .filter((work) => isApprovedPublic(work, ["published"]))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
 export function publicDocuments(): DocRecord[] {
   return getDocuments()
-    .filter((document) => document.status === "published")
+    .filter((document) => isApprovedPublic(document, ["published"]))
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
 }
 
@@ -236,8 +249,9 @@ export function cleanPublicPath(input: string, kind: "file" | "photo"): string |
 
 export function activeAlert() {
   const alert = getAlert();
-  if (!alert.active || !alert.headline.mr.trim()) return null;
+  const headline = typeof alert.headline?.mr === "string" ? alert.headline.mr.trim() : "";
+  if (!alert.active || alert.sample === true || !headline) return null;
   const notice = alert.noticeId ? getNotice(alert.noticeId) : undefined;
-  if (alert.noticeId && (!notice || !isPublicStatus(notice.status))) return null;
+  if (alert.noticeId && (!notice || notice.channel === "regional" || !isApprovedPublic(notice, ["published", "archived"]))) return null;
   return { alert, notice };
 }

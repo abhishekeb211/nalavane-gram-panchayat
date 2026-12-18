@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import { ui } from "@/lib/i18n";
-import { SITE } from "@/lib/site";
+import { OFFICE_MAP_QUERY, SITE } from "@/lib/site";
 import type { Locale, LocalText } from "@/lib/types";
 
 const OSM_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=74.15,19.15,74.24,19.23&layer=mapnik&marker=19.1926,74.1954";
 const NALAVANE_ID = "nalavane";
-const NALAVANE_QUERY = "Nalavane, Junnar, Pune 412410";
 
 export type MapPlace = {
   id: string;
@@ -37,7 +36,7 @@ export function MapFrame({ locale, places }: { locale: Locale; places: MapPlace[
   const copy = ui(locale);
   const [selectedId, setSelectedId] = useState(NALAVANE_ID);
   const selected = places.find((place) => place.id === selectedId);
-  const query = selected ? placeQuery(selected) : NALAVANE_QUERY;
+  const query = selected ? placeQuery(selected) : OFFICE_MAP_QUERY;
   const googleDirections = selected?.directionsUrl || SITE.maps;
   const selectedLabel = selected ? (locale === "en" ? selected.name.en : selected.name.mr) : copy.mapNalavane;
 

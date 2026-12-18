@@ -1,7 +1,18 @@
-import { fileSizeLabel, getDocuments, getFacilities, getNotices, getPlaces, getServices, getVillage, getWorks, isPublicStatus } from "./content";
+import { fileSizeLabel, getDocuments, getFacilities, getNotices, getPlaces, getServices, getVillage, getWorks } from "./content";
+import { isPublicDocument, isPublicNotice, isPublicWork } from "./public-route";
 import { snippet, tx } from "./format";
 import { docCategoryLabel, searchTypeLabel, workStatusLabel } from "./i18n";
-import { DATED_RECORDS, PROFILE_BLOCKS, SCHEME_GROUPS, SCHEME_INTRO } from "./profile";
+import {
+  DATED_RECORDS,
+  GRAM_SEVAK_BOARD,
+  OFFICE_BOARD,
+  PROFILE_BLOCKS,
+  SAMRUDDHA_SCHEME,
+  SARPANCH_BOARD,
+  SCHEME_GROUPS,
+  SCHEME_INTRO,
+} from "./profile";
+import { STORY_CARDS, STORY_FRAMES, TOURISM_ENTRIES } from "./story";
 import { localeHref } from "./site";
 import type { Locale, SearchHit, SearchType } from "./types";
 
@@ -18,6 +29,19 @@ const SYNONYM_GROUPS = [
   ["मनरेगा", "mgnrega", "mnrega"],
   ["pmay", "पीएमआय", "प्रधानमंत्री आवास"],
   ["लाडकी बहीण", "ladki bahin"],
+  ["जलयुक्त", "jalyukta", "जलयुक्त नळवणे"],
+  ["मोरशेत", "morshet", "मोरशेत पाझर"],
+  ["पळसठिका", "palasthika"],
+  ["ठिबक", "drip", "ठिबक सिंचन", "drip irrigation"],
+  ["पर्यटन", "tourism"],
+  ["सरपंच", "sarpanch"],
+  ["सरपंच कालवधी", "sarpanch terms", "sarpanch term"],
+  ["ग्रामसेवक कालावधी", "gram sevak terms", "gram sevak"],
+  ["समृद्ध", "samruddha", "समृद्ध पंचायत", "mukhyamantri samruddha"],
+  ["शिंदे", "shinde"],
+  ["रायकर", "raykar"],
+  ["आहिर", "ahir"],
+  ["शिवनेरी", "shivneri"],
 ];
 
 function norm(value: string): string {
@@ -49,6 +73,8 @@ function hitMatches(text: string, query: string): boolean {
   return words.length > 0 && words.every((word) => text.includes(word));
 }
 
+const directoryBlock = PROFILE_BLOCKS.find((block) => block.id === "directory")!;
+
 const VILLAGE_SECTIONS = [
   { id: "about", mr: "गावाची माहिती", en: "About the village" },
   { id: "officials", mr: "पदाधिकारी", en: "Office bearers" },
@@ -57,6 +83,7 @@ const VILLAGE_SECTIONS = [
   { id: "facilities", mr: "सुविधा", en: "Facilities" },
   { id: "places", mr: "जवळची ठिकाणे", en: "Nearby places" },
   { id: "specialities", mr: "गावाची वैशिष्ट्ये", en: "Village specialities" },
+  { id: "directory", mr: directoryBlock.title.mr, en: directoryBlock.title.en },
   { id: "gallery", mr: "फोटो आणि आकृत्या", en: "Photos and graphics" },
 ];
 
@@ -103,7 +130,7 @@ export function searchContent(
   }
 
   for (const notice of getNotices()) {
-    if (!isPublicStatus(notice.status)) continue;
+    if (!isPublicNotice(notice)) continue;
     const type: SearchType =
       notice.kind === "gram-sabha" ? "gram-sabha" : notice.kind === "resolution" ? "resolution" : "notice";
     const statusKey = notice.status === "archived" ? "archived" : "";
@@ -134,7 +161,7 @@ export function searchContent(
   }
 
   for (const work of getWorks()) {
-    if (work.status !== "published") continue;
+    if (!isPublicWork(work)) continue;
     hits.push({
       id: work.id,
       type: "work",
@@ -164,7 +191,7 @@ export function searchContent(
   }
 
   for (const document of getDocuments()) {
-    if (document.status !== "published") continue;
+    if (!isPublicDocument(document)) continue;
     const size = document.filePath ? fileSizeLabel(document.filePath) : undefined;
     hits.push({
       id: document.id,
@@ -199,13 +226,14 @@ export function searchContent(
         : section.id === "specialities"
           ? [village.specialities.mr, village.specialities.en]
           : [];
-    const text = hay([section.mr, section.en, ...aboutBits]);
+    const directoryBits = section.id === "directory" ? [directoryBlock.body.mr, directoryBlock.body.en] : [];
+    const text = hay([section.mr, section.en, ...aboutBits, ...directoryBits]);
     if (!hitMatches(text, q)) continue;
     hits.push({
       id: `village-${section.id}`,
       type: "village",
       title: locale === "en" ? section.en : section.mr,
-      snippet: snippet(locale === "en" ? section.en : section.mr),
+      snippet: snippet(section.id === "directory" ? tx(directoryBlock.body, locale) : locale === "en" ? section.en : section.mr),
       date: village.updatedAt,
       href: localeHref(locale, `/village#${section.id}`),
     });
@@ -239,6 +267,39 @@ export function searchContent(
     });
   }
 
+  const boardNames = [...SARPANCH_BOARD, ...GRAM_SEVAK_BOARD].flatMap((row) => [
+    row.name.mr,
+    row.name.en,
+    row.note?.mr,
+    row.note?.en,
+  ]);
+  const boardText = hay([
+    OFFICE_BOARD.title.mr,
+    OFFICE_BOARD.title.en,
+    OFFICE_BOARD.body.mr,
+    OFFICE_BOARD.body.en,
+    "सरपंच कालवधी",
+    "ग्रामसेवक कालावधी",
+    "sarpanch terms",
+    "gram sevak terms",
+    "शिंदे",
+    "रायकर",
+    "आहिर",
+    "shinde",
+    "raykar",
+    "ahir",
+    ...boardNames,
+  ]);
+  if (hitMatches(boardText, q)) {
+    hits.push({
+      id: "office-boards",
+      type: "village",
+      title: tx(OFFICE_BOARD.title, locale),
+      snippet: snippet(tx(OFFICE_BOARD.body, locale)),
+      href: localeHref(locale, OFFICE_BOARD.href),
+    });
+  }
+
   for (const block of [...PROFILE_BLOCKS, ...DATED_RECORDS]) {
     const text = hay([block.title.mr, block.title.en, block.body.mr, block.body.en]);
     if (!hitMatches(text, q)) continue;
@@ -252,18 +313,112 @@ export function searchContent(
     });
   }
 
-  const schemeText = hay([
+  const schemeOverview = hay([
     SCHEME_INTRO.mr,
     SCHEME_INTRO.en,
-    ...SCHEME_GROUPS.flatMap((group) => [group.title.mr, group.title.en, ...group.items.flatMap((item) => [item.mr, item.en])]),
+    ...SCHEME_GROUPS.flatMap((group) => [group.title.mr, group.title.en]),
   ]);
-  if (hitMatches(schemeText, q)) {
+  if (hitMatches(schemeOverview, q)) {
     hits.push({
       id: "schemes-profile",
-      type: "service",
+      type: "scheme",
       title: locale === "en" ? "Government schemes" : "शासकीय योजना",
       snippet: snippet(locale === "en" ? SCHEME_INTRO.en : SCHEME_INTRO.mr),
       href: localeHref(locale, "/services/schemes"),
+    });
+  }
+  const samruddhaText = hay([
+    SAMRUDDHA_SCHEME.title.mr,
+    SAMRUDDHA_SCHEME.title.en,
+    SAMRUDDHA_SCHEME.resolution.mr,
+    SAMRUDDHA_SCHEME.resolution.en,
+    SAMRUDDHA_SCHEME.until.mr,
+    SAMRUDDHA_SCHEME.until.en,
+    SAMRUDDHA_SCHEME.bands.mr,
+    SAMRUDDHA_SCHEME.bands.en,
+    SAMRUDDHA_SCHEME.item.mr,
+    SAMRUDDHA_SCHEME.item.en,
+    SAMRUDDHA_SCHEME.score.mr,
+    SAMRUDDHA_SCHEME.score.en,
+    "समृद्ध",
+    "samruddha",
+  ]);
+  if (hitMatches(samruddhaText, q)) {
+    hits.push({
+      id: "samruddha",
+      type: "scheme",
+      title: tx(SAMRUDDHA_SCHEME.title, locale),
+      snippet: snippet(`${tx(SAMRUDDHA_SCHEME.score, locale)} ${tx(SAMRUDDHA_SCHEME.resolution, locale)}`),
+      href: localeHref(locale, SAMRUDDHA_SCHEME.href),
+    });
+  }
+  SCHEME_GROUPS.forEach((group, groupIndex) => {
+    group.items.forEach((item, itemIndex) => {
+      const text = hay([group.title.mr, group.title.en, item.mr, item.en]);
+      if (!hitMatches(text, q)) return;
+      hits.push({
+        id: `scheme-${groupIndex}-${itemIndex}`,
+        type: "scheme",
+        title: tx(group.title, locale),
+        snippet: snippet(tx(item, locale)),
+        href: localeHref(locale, "/services/schemes"),
+      });
+    });
+  });
+
+  for (const card of STORY_CARDS) {
+    const text = hay([
+      card.title.mr,
+      card.title.en,
+      card.body.mr,
+      card.body.en,
+      card.source.mr,
+      card.source.en,
+      ...card.terms,
+    ]);
+    if (!hitMatches(text, q)) continue;
+    hits.push({
+      id: card.id,
+      type: "story",
+      title: tx(card.title, locale),
+      snippet: snippet(tx(card.body, locale)),
+      date: card.date,
+      href: localeHref(locale, card.href),
+    });
+  }
+
+  for (const frame of STORY_FRAMES) {
+    const text = hay([frame.alt.mr, frame.alt.en, frame.caption.mr, frame.caption.en]);
+    if (!hitMatches(text, q)) continue;
+    hits.push({
+      id: frame.id,
+      type: "story",
+      title: locale === "en" ? "Frame from a village film" : "गाव चित्रपटाचा फ्रेम",
+      snippet: snippet(tx(frame.caption, locale)),
+      href: localeHref(locale, "/village/story#story-frames"),
+    });
+  }
+
+  for (const entry of TOURISM_ENTRIES) {
+    const text = hay([
+      entry.title.mr,
+      entry.title.en,
+      entry.body.mr,
+      entry.body.en,
+      entry.source.mr,
+      entry.source.en,
+      entry.note.mr,
+      entry.note.en,
+      ...entry.terms,
+    ]);
+    if (!hitMatches(text, q)) continue;
+    hits.push({
+      id: entry.id,
+      type: "tourism",
+      title: tx(entry.title, locale),
+      snippet: snippet(tx(entry.body, locale)),
+      date: entry.date || undefined,
+      href: localeHref(locale, entry.href),
     });
   }
 
