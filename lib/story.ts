@@ -147,8 +147,8 @@ export const STORY_FRAMES: StoryFrame[] = [
       "Five students in blue check uniforms planting a sapling in the soil. On-screen text: ग्रामपंचायत नळवणे SB Production Pvt. Ltd.",
     ),
     caption: text(
-      "युट्यूबवरील चित्रपट दुष्काळग्रस्त नळवणे ते जलयुक्त नळवणे (तुषार देशमुख, १२ ऑक्टोबर २०१७) चे छोटे चित्र. हे अधिकृत व्यक्तिचित्र नाही आणि ग्रामपंचायतीचे अधिकृत छायाचित्र नाही.",
-      "A thumbnail from the YouTube film Dushkalgrasta Nalawane te Jalyukta Nalawane (Tushar Deshmukh, 12 October 2017). This is not an official portrait and not an official Gram Panchayat photograph.",
+      "निळ्या चोकडी गणवेशातील पाच विद्यार्थीनी मातीत एक रोप लावत आहेत. चित्रपट दुष्काळग्रस्त नळवणे ते जलयुक्त नळवणे (तुषार देशमुख, १२ ऑक्टोबर २०१७). पडद्यावर मजकूर: ग्रामपंचायत नळवणे SB Production Pvt. Ltd. हे ग्रामपंचायतीचे अधिकृत छायाचित्र नाही.",
+      "Five students in blue check uniforms planting a sapling. A frame from the film Dushkalgrasta Nalawane te Jalyukta Nalawane (Tushar Deshmukh, 12 October 2017). On-screen text: ग्रामपंचायत नळवणे SB Production Pvt. Ltd. This is not an official Gram Panchayat photograph.",
     ),
   },
   {
@@ -211,8 +211,8 @@ export const PRESS_PHOTOS: PressPhoto[] = [
     id: "press-photo-morshet",
     cardId: "press-morshet",
     src: "/story/press/morshet.jpg",
-    width: 888,
-    height: 326,
+    width: 938,
+    height: 488,
     alt: text(
       "खोदलेला कोरडा तलाव. समोर दगडांचे ढीग, मातीचे रस्ते आणि दुरून एक पिवळे यंत्र. भोवती टेकड्या.",
       "An excavated dry tank bed, with piles of stone in front, dirt tracks, and a yellow machine in the distance. Hills surround the bed.",
@@ -226,8 +226,8 @@ export const PRESS_PHOTOS: PressPhoto[] = [
     id: "press-photo-palasthika",
     cardId: "press-palasthika",
     src: "/story/press/palasthika.jpg",
-    width: 594,
-    height: 318,
+    width: 1267,
+    height: 680,
     alt: text(
       "पिवळी जेसीबी यंत्र आणि अनेक ट्रक खोदलेल्या खड्ड्याजवळ. मागे कोरड्या टेकड्या.",
       "A yellow JCB machine and several trucks beside a dug pit, with dry hills behind.",
@@ -241,18 +241,35 @@ export const PRESS_PHOTOS: PressPhoto[] = [
     id: "press-photo-drip",
     cardId: "press-drip",
     src: "/story/press/drip.jpg",
-    width: 458,
-    height: 182,
+    width: 730,
+    height: 268,
     alt: text(
-      "शेतात रांगेने ठेवलेले राखाडी नळ आणि त्यामागे उभी असलेली माणसे. मध्ये एक हिरवा फलक आहे.",
-      "Grey pipes laid in rows in a field, with people standing behind them and a green board in the middle.",
+      "शेतात रांगेने ठेवलेले राखाडी नळ आणि त्यामागे उभी असलेली माणसे. मध्ये पांढरा फलक आहे. हिरव्या अक्षरात नळवणे ग्रामपंचायत आणि ठिबक सिंचन संच वाटप वाचता येते.",
+      "Grey pipes laid in rows in a field, with people standing behind them. A white board in green lettering reads नळवणे ग्रामपंचायत and ठिबक सिंचन संच वाटप.",
     ),
     caption: text(
-      "पुण्यनगरी, २१ नोव्हेंबर २०२६, पान २, या बातमीसोबतचे छायाचित्र. नळ आणि माणसे दिसतात. हे ग्रामपंचायतीचे अधिकृत छायाचित्र नाही आणि लाभार्थी यादी नाही.",
-      "Photograph printed with the Punya Nagari report of 21 November 2026, page 2. It shows pipes and people. This is not an official Gram Panchayat photograph and not a beneficiary list.",
+      "पुण्यनगरी, २१ नोव्हेंबर २०२६, पान २, या बातमीसोबतचे छायाचित्र. फलकावर नळवणे ग्रामपंचायत आणि ठिबक सिंचन संच वाटप वाचता येते. हे ग्रामपंचायतीचे अधिकृत छायाचित्र नाही आणि लाभार्थी यादी नाही. तपशील गाव पाणी कहाणीवरील ठिबक कार्डावर आहे.",
+      "Photograph printed with the Punya Nagari report of 21 November 2026, page 2. The board reads नळवणे ग्रामपंचायत and ठिबक सिंचन संच वाटप. This is not an official Gram Panchayat photograph and not a beneficiary list. The report is on the drip card of the village water story.",
     ),
   },
 ];
+
+/** Champashashthi clipping. Not part of PRESS_PHOTOS, so it stays off the works list and the Khandoba card. */
+export const CHAMPASHASHTHI_PHOTO: PressPhoto = {
+  id: "press-photo-champashashthi",
+  cardId: "temple-event",
+  src: "/story/press/champashashthi.jpg",
+  width: 474,
+  height: 468,
+  alt: text(
+    "पुण्यनगरीच्या कात्रणाचा मथळा नळवणेत चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम. छायाचित्रात श्रीकांत महाराज दुरफे आळंदी देवाच्या वेशात. हे गावातील मूर्तीचे किंवा मंदिराच्या इमारतीचे छायाचित्र नाही.",
+    "Punya Nagari clipping with the headline नळवणेत चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम. The photograph shows Shrikant Maharaj Durfe dressed as the Alandi deity. This is not the village idol or the temple building.",
+  ),
+  caption: text(
+    "हे चित्र कीर्तनासाठी असलेले श्रीकांत महाराज दुरफे यांचे आहे. पुण्यनगरी, १२ डिसेंबर २०२६, पान ३. हे वर्तमानपत्राचे छायाचित्र आहे. गावातील मूर्तीचे नाही आणि मंदिराच्या इमारतीचे नाही.",
+    "The picture is Shrikant Maharaj Durfe for the kirtan, from Punya Nagari, 12 December 2026, page 3. It is a press photograph, not the village idol and not the temple building.",
+  ),
+};
 
 export const TOURISM_ENTRIES: TourismEntry[] = [
   {
@@ -278,8 +295,8 @@ export const TOURISM_ENTRIES: TourismEntry[] = [
     group: "village",
     title: text("श्री कुलस्वामी खंडेराय मंदिर", "Shri Kulsami Khanderay temple"),
     body: text(
-      "गाव पानावरील नोंद: हे गावदैवत आहे आणि यात्रा चैत्र पौर्णिमेला असते. इतिहास, ट्रस्ट पदाधिकारी आणि जुनी कागदपत्रे येथे प्रमाणित केलेली नाहीत. देवस्थान ट्रस्टकडून तपशील बाकी आहे. शिंदेवाडी परिसरातील साई मंदिर शेजारी गावाच्या नोंदीत आहे. ते येथे पर्यटन स्थळ म्हणून दिलेले नाही.",
-      "The village page records this as the village deity, with the yatra on Chaitra Purnima. History, trust office-bearers, and old records are not certified here. Detail from the temple trust is still pending. A Sai temple in the Shindewadi area is a neighbouring-village note. It is not listed here as a tourist site.",
+      "सोबतचे छायाचित्र खंडोबाची मूर्ती आहे. छायाचित्रकाराने ते नळवणे असे वर्णन केले आहे. गाव पान देवतेचे नाव श्री कुलस्वामी खंडेराय नोंदवते. हे मंदिराच्या इमारतीचे छायाचित्र नाही आणि डिसेंबर २०२६ च्या कार्यक्रमाचे छायाचित्र नाही. यात्रा चैत्र पौर्णिमेला असल्याची नोंद गाव पानावर आहे. इतिहास, ट्रस्ट पदाधिकारी आणि जुनी कागदपत्रे येथे प्रमाणित केलेली नाहीत. देवस्थान ट्रस्टकडून तपशील बाकी आहे. शिंदेवाडी परिसरातील साई मंदिर शेजारी गावाच्या नोंदीत आहे. ते येथे पर्यटन स्थळ म्हणून दिलेले नाही.",
+      "The photograph beside this card is the idol of Khandoba, which the photographer called Nalawane. The village page names the deity Shri Kulsami Khanderay. It is not a photograph of the temple building or of the December 2026 programme. The village page records the yatra on Chaitra Purnima. History, trust office-bearers, and old records are not certified here. Detail from the temple trust is still pending. A Sai temple in the Shindewadi area is a neighbouring-village note. It is not listed here as a tourist site.",
     ),
     source: text("गाव पान, गावाची वैशिष्ट्ये", "Village page, village character"),
     date: "",

@@ -294,6 +294,103 @@ textarea,
 
 .home-hero { display: grid; gap: 0.75rem; }
 
+.type-hero {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1.15rem 1.1rem 1.2rem;
+  background: var(--page);
+  border: 1px solid var(--amber-line);
+  border-top: 6px solid var(--green);
+  border-radius: var(--radius);
+}
+
+.type-hero h1 { color: var(--green-dark); }
+
+.type-hero .lede { max-width: 42rem; }
+
+.impact-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.impact-chip {
+  margin: 0;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--amber-line);
+  border-top: 4px solid var(--amber);
+  border-radius: var(--radius);
+}
+
+.impact-chip strong {
+  display: block;
+  color: var(--green-dark);
+  line-height: 1.35;
+}
+
+.impact-chip span {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.timeline li {
+  margin: 0;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  background: var(--card);
+  border-left: 4px solid var(--green);
+  border-radius: 0 8px 8px 0;
+}
+
+.timeline-event { border-left-color: var(--amber-line); }
+
+.source-status {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.75rem 0.45rem;
+  background: var(--page);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.source-status summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--green-dark);
+  padding: 0.4rem 0;
+}
+
+.source-status p { margin: 0.15rem 0 0.35rem; }
+
+.footer-status { margin: 0.35rem 0 0; }
+
+.loading-block {
+  min-height: 16rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
 .home-hero h1,
 .page h1 {
   font-size: clamp(1.55rem, 2.5vw, 2.15rem);
@@ -467,8 +564,9 @@ textarea,
   min-height: 8.5rem;
   padding: 0.75rem;
   border-radius: 8px;
-  background: var(--green-dark);
-  color: #faf8f2;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--green);
   container-type: inline-size;
 }
 
@@ -478,7 +576,7 @@ textarea,
   flex-wrap: wrap;
   gap: 0.45rem;
   margin: 0 0 0.55rem;
-  color: #ffe08a;
+  color: var(--text);
   font-weight: 700;
   line-height: 1.25;
   min-width: 0;
@@ -514,7 +612,7 @@ textarea,
 }
 
 .explainer-facts strong {
-  color: #ffe08a;
+  color: var(--green);
   font-size: clamp(1.05rem, 2.5vw, 1.4rem);
   line-height: 1.15;
   text-align: right;
@@ -885,6 +983,11 @@ label.check {
   border-radius: 8px;
   border: 1px solid var(--line);
   background: #e7eee9;
+}
+
+.shot.shot-cutout {
+  object-fit: contain;
+  object-position: center;
 }
 
 .essay-grid {

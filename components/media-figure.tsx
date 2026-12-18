@@ -14,6 +14,7 @@ export function MediaFigure({
   source,
   sizes,
   preload = false,
+  cutout = false,
 }: {
   src: string;
   width: number;
@@ -23,11 +24,12 @@ export function MediaFigure({
   source?: ReactNode;
   sizes?: string;
   preload?: boolean;
+  cutout?: boolean;
 }) {
   return (
     <figure className="media-block" style={{ maxWidth: `min(100%, ${width}px)` }}>
       <Image
-        className="shot"
+        className={cutout ? "shot shot-cutout" : "shot"}
         src={src}
         alt={alt}
         width={width}

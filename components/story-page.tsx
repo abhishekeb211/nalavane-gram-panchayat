@@ -3,7 +3,7 @@ import { getLocale } from "@/lib/locale";
 import { PRESS_NOTE, PRESS_PHOTOS, STORY_CARDS, STORY_FRAMES, type StoryCard } from "@/lib/story";
 import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
-import { Breadcrumbs, ExternalAnchor, UpdatedLine } from "./bits";
+import { Breadcrumbs, ExternalAnchor, SourceStatus, UpdatedLine } from "./bits";
 import { MediaFigure } from "./media-figure";
 
 function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
@@ -19,6 +19,7 @@ function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
           alt={tx(photo.alt, locale)}
           caption={tx(photo.caption, locale)}
           sizes="(min-width: 800px) 720px, 100vw"
+          cutout
         />
       ))}
       {card.embedUrl ? (
@@ -42,7 +43,9 @@ function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
         {locale === "en" ? "Source" : "स्रोत"}: {tx(card.source, locale)}
         {card.date ? ` · ${formatDate(card.date, locale)}` : ""}
       </p>
-      <p className="pending-note">{tx(PRESS_NOTE, locale)}</p>
+      <SourceStatus locale={locale}>
+        <p>{tx(PRESS_NOTE, locale)}</p>
+      </SourceStatus>
       {card.watchUrl ? (
         <p>
           <ExternalAnchor href={card.watchUrl}>
@@ -85,21 +88,58 @@ export async function StoryPage() {
         <p>
           <a href={localeHref(locale, "/tourism")}>{locale === "en" ? "Tourism" : "पर्यटन"}</a>
         </p>
+        <section className="stack" aria-labelledby="story-timeline">
+          <h2 id="story-timeline">{locale === "en" ? "Recorded dates" : "नोंदलेल्या तारखा"}</h2>
+          <ol className="timeline">
+            <li>
+              <a href={localeHref(locale, "/village/story#film-jalyukta")}>
+                {locale === "en"
+                  ? "12 October 2017 — the water film."
+                  : "१२ ऑक्टोबर २०१७ — पाणी चित्रपट."}
+              </a>
+            </li>
+            <li>
+              {locale === "en" ? "28 June 2026 — " : "२८ जून २०२६ — "}
+              <a href={localeHref(locale, "/village/story#press-morshet")}>
+                {locale === "en" ? "Morshet" : "मोरशेत"}
+              </a>
+              {locale === "en" ? " and " : " आणि "}
+              <a href={localeHref(locale, "/village/story#press-palasthika")}>
+                {locale === "en" ? "Palasthika" : "पळसठिका"}
+              </a>
+              {locale === "en" ? " articles." : " बातम्या."}
+            </li>
+            <li>
+              <a href={localeHref(locale, "/village/story#press-drip")}>
+                {locale === "en"
+                  ? "21 November 2026 — drip and sprinkler sets."
+                  : "२१ नोव्हेंबर २०२६ — ठिबक आणि तुषार संच."}
+              </a>
+            </li>
+            <li className="timeline-event">
+              <a href={localeHref(locale, "/tourism#temple-event")}>
+                {locale === "en"
+                  ? "12 December 2026 — Champashashthi, a temple event, not a water work."
+                  : "१२ डिसेंबर २०२६ — चंपाषष्ठी, मंदिरातील कार्यक्रम, पाणी काम नाही."}
+              </a>
+            </li>
+          </ol>
+        </section>
         <section className="stack" aria-labelledby="story-films">
           <h2 id="story-films">{locale === "en" ? "Films" : "चित्रपट"}</h2>
           {films.map((card) => (
             <RecordCard key={card.id} card={card} locale={locale} />
           ))}
         </section>
-        <section className="stack" aria-labelledby="story-frames">
-          <h2 id="story-frames">{locale === "en" ? "Frames from the films" : "चित्रपटांचे फ्रेम"}</h2>
+        <section className="stack" aria-labelledby="story-frames-water">
+          <h2 id="story-frames-water">{locale === "en" ? "Frames from the water film" : "पाणी चित्रपटाचे फ्रेम"}</h2>
           <p>
             {locale === "en"
-              ? "The wide picture and the planting still are from the jalyukta film. The stage pictures are from Lokmat Sarpanch of the Year. These are film records, not official Gram Panchayat photographs."
-              : "रुंद चित्र आणि रोप लावतानाचे चित्र जलयुक्त नळवणे या चित्रपटातील आहेत. मंचाची चित्रे लोकमत सरपंच ऑफ द इयर मधील आहेत. ही चित्रपट नोंद आहे, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
+              ? "The tank and the students planting a sapling are from Dushkalgrasta Nalawane te Jalyukta Nalawane, 12 October 2017. These are film records, not official Gram Panchayat photographs."
+              : "तलाव आणि रोप लावणाऱ्या विद्यार्थीनी चित्रपट दुष्काळग्रस्त नळवणे ते जलयुक्त नळवणे, १२ ऑक्टोबर २०१७ मधील आहेत. ही चित्रपट नोंद आहे, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
           </p>
           <ul className="essay-grid">
-            {STORY_FRAMES.map((frame) => (
+            {STORY_FRAMES.filter((frame) => frame.id === "glimpse-tank" || frame.id === "glimpse-planting").map((frame) => (
               <li key={frame.id}>
                 <MediaFigure
                   src={frame.src}
@@ -108,6 +148,28 @@ export async function StoryPage() {
                   alt={tx(frame.alt, locale)}
                   caption={tx(frame.caption, locale)}
                   sizes={frame.id === "glimpse-tank" ? "(min-width: 800px) 960px, 100vw" : "(min-width: 800px) 50vw, 100vw"}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="stack" aria-labelledby="story-frames-award">
+          <h2 id="story-frames-award">{locale === "en" ? "Frames from the award film" : "पुरस्कार चित्रपटाचे फ्रेम"}</h2>
+          <p>
+            {locale === "en"
+              ? "The stage pictures are from Lokmat Sarpanch of the Year, 17 January 2018. They are not photographs of the tank work."
+              : "मंचाची चित्रे लोकमत सरपंच ऑफ द इयर, १७ जानेवारी २०१८ मधील आहेत. ती तलावाच्या कामाची छायाचित्रे नाहीत."}
+          </p>
+          <ul className="essay-grid">
+            {STORY_FRAMES.filter((frame) => frame.id !== "glimpse-tank" && frame.id !== "glimpse-planting").map((frame) => (
+              <li key={frame.id}>
+                <MediaFigure
+                  src={frame.src}
+                  width={frame.width}
+                  height={frame.height}
+                  alt={tx(frame.alt, locale)}
+                  caption={tx(frame.caption, locale)}
+                  sizes="(min-width: 800px) 50vw, 100vw"
                 />
               </li>
             ))}

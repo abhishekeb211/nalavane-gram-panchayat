@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { formatDate, paragraphs, tx } from "@/lib/format";
 import { GALLERY_CELLS } from "@/lib/gallery";
 import { getLocale } from "@/lib/locale";
-import { OUTSIDE_NOTE, STORY_FRAMES, TOURISM_ENTRIES, type TourismEntry } from "@/lib/story";
+import { CHAMPASHASHTHI_PHOTO, OUTSIDE_NOTE, STORY_FRAMES, TOURISM_ENTRIES, type TourismEntry } from "@/lib/story";
 import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
-import { Breadcrumbs, UpdatedLine } from "./bits";
+import { Breadcrumbs, SourceStatus, UpdatedLine } from "./bits";
 import { LicensedFigure, MediaFigure } from "./media-figure";
 
 function PlaceCard({
@@ -28,7 +28,13 @@ function PlaceCard({
         {locale === "en" ? "Source" : "स्रोत"}: {tx(entry.source, locale)}
         {entry.date ? ` · ${formatDate(entry.date, locale)}` : ""}
       </p>
-      <p className="pending-note">{tx(entry.note, locale)}</p>
+      {entry.note === OUTSIDE_NOTE ? (
+        <p className="pending-note">{tx(entry.note, locale)}</p>
+      ) : (
+        <SourceStatus locale={locale}>
+          <p>{tx(entry.note, locale)}</p>
+        </SourceStatus>
+      )}
       {entry.href.startsWith("/village/") ? (
         <p>
           <a href={localeHref(locale, entry.href)}>{locale === "en" ? "Village water story" : "गावाची पाणी कहाणी"}</a>
@@ -50,6 +56,19 @@ export async function TourismPage() {
   const figureFor = (entry: TourismEntry) => {
     if (entry.id === "khanderay" && khandoba) {
       return <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 720px, 100vw" />;
+    }
+    if (entry.id === "temple-event") {
+      return (
+        <MediaFigure
+          src={CHAMPASHASHTHI_PHOTO.src}
+          width={CHAMPASHASHTHI_PHOTO.width}
+          height={CHAMPASHASHTHI_PHOTO.height}
+          alt={tx(CHAMPASHASHTHI_PHOTO.alt, locale)}
+          caption={tx(CHAMPASHASHTHI_PHOTO.caption, locale)}
+          sizes="(min-width: 800px) 720px, 100vw"
+          cutout
+        />
+      );
     }
     if (entry.id === "water-story" && tank) {
       return (
@@ -96,6 +115,11 @@ export async function TourismPage() {
               : "जुन्नर तालुक्यातील किल्ले, घाट आणि अष्टविनायक मंदिरे. ती नळवणे गावात नाहीत आणि नळवणे ग्रामपंचायत ती चालवत नाही."}
           </p>
           <p className="pending-note">{tx(OUTSIDE_NOTE, locale)}</p>
+          <p>
+            {locale === "en"
+              ? "The pictures below are Junnar town and a 2010 taluka map. They do not show the forts or temples listed under them. Nalavane is not marked on that map."
+              : "खालील चित्रे जुन्नर शहर आणि २०१० चा तालुका नकाशा आहेत. त्यांत खाली दिलेले किल्ले किंवा मंदिरे दिसत नाहीत. त्या नकाशावर नळवणे चिन्हांकित नाही."}
+          </p>
           <div className="band two">
             {junnarTown ? <LicensedFigure locale={locale} photo={junnarTown} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
             {junnarMap ? <LicensedFigure locale={locale} photo={junnarMap} sizes="(min-width: 800px) 40vw, 100vw" /> : null}

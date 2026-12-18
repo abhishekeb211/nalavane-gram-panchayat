@@ -56,18 +56,18 @@ const graphic = (
 export const GALLERY_CELLS: GalleryCell[] = [
   {
     id: "gramdaivat",
-    caption: { mr: "ग्रामदैवत खंडोबा", en: "Village deity, Khandoba" },
+    caption: { mr: "खंडोबाची मूर्ती", en: "Idol of Khandoba" },
     photo: {
       src: "/images/khandoba-nalawane.jpg",
       width: 1280,
       height: 1024,
       alt: {
-        mr: "खंडोबा. छायाचित्रकाराच्या वर्णनानुसार नळवणे",
-        en: "Khandoba, described by the photographer as Nalawane",
+        mr: "खंडोबाची मूर्ती. छायाचित्रकाराने हे नळवणे असे वर्णन केले आहे. हे मंदिराच्या इमारतीचे छायाचित्र नाही.",
+        en: "Idol of Khandoba. The photographer described this as Nalawane. This is not a photograph of the temple building.",
       },
       note: {
-        mr: "छायाचित्रकाराने हे नळवणे (Nalawane) असे वर्णन केले आहे. हे गावाचे सर्वसाधारण छायाचित्र नाही आणि ग्रामपंचायत कार्यालयाचा फोटो नाही.",
-        en: "The photographer described this as Nalawane. This is not a general photograph of the village and not a photograph of the Gram Panchayat office.",
+        mr: "खंडोबाची मूर्ती. छायाचित्रकाराने हे नळवणे (Nalawane) असे वर्णन केले आहे. गाव पान देवतेचे नाव श्री कुलस्वामी खंडेराय नोंदवते. हे मंदिराच्या इमारतीचे छायाचित्र नाही आणि डिसेंबर २०२६ च्या कार्यक्रमाचे छायाचित्र नाही.",
+        en: "Idol of Khandoba, which the photographer called Nalawane. The village page names the deity Shri Kulsami Khanderay. This is not a photograph of the temple building or of the December 2026 programme.",
       },
       photographer: "Dr.sachin23",
       photographerHref: "https://commons.wikimedia.org/wiki/User:Dr.sachin23",

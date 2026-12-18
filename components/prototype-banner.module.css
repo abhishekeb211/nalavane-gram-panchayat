@@ -1,8 +1,9 @@
 .banner {
   margin: 0;
   padding: 0.85rem 1rem;
-  background: #1b1406;
-  color: #fff8e6;
+  background: var(--amber);
+  color: var(--text);
+  border-bottom: 1px solid var(--amber-line);
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.45;

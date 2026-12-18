@@ -32,6 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s · ${name}`,
     },
     description,
+    openGraph: {
+      title: SITE.name.mr,
+      description,
+    },
   };
 }
 

@@ -432,6 +432,11 @@ export async function WorksPage({ status }: { status: string }) {
         <p>{copy.worksIntro}</p>
         <section className="stack" aria-labelledby="press-works">
           <h2 id="press-works">{locale === "en" ? "Photographs from the newspapers" : "वर्तमानपत्रातील छायाचित्रे"}</h2>
+          <p>
+            {locale === "en"
+              ? "These pictures are press records. They are not rows in the works list below."
+              : "ही छायाचित्रे वर्तमानपत्र नोंदी आहेत. खालील कामांच्या यादीतील नोंदी नाहीत."}
+          </p>
           <div className="band two">
             {PRESS_PHOTOS.filter((photo) => photo.cardId !== "press-drip").map((photo) => (
               <MediaFigure
@@ -442,6 +447,7 @@ export async function WorksPage({ status }: { status: string }) {
                 alt={tx(photo.alt, locale)}
                 caption={tx(photo.caption, locale)}
                 sizes="(min-width: 800px) 40vw, 100vw"
+                cutout
               />
             ))}
           </div>

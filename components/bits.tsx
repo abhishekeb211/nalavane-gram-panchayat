@@ -81,6 +81,15 @@ export function UpdatedLine({ locale, iso }: { locale: Locale; iso: string }) {
   );
 }
 
+export function SourceStatus({ locale, children }: { locale: Locale; children: ReactNode }) {
+  return (
+    <details className="source-status">
+      <summary>{locale === "en" ? "Source and status" : "स्रोत व स्थिती"}</summary>
+      {children}
+    </details>
+  );
+}
+
 export function Related({
   locale,
   links,
@@ -205,6 +214,17 @@ export async function Footer() {
           <p lang="mr"><strong>{SITE.name.mr}</strong></p>
           <p lang="mr" className="meta">{SITE.place.mr}</p>
           <p>{copy.footerNote}</p>
+          <p className="footer-status" lang={locale === "en" ? "en" : "mr"}>
+            {locale === "en"
+              ? "This website is not yet an official communication of Nalavane Gram Panchayat."
+              : "हे संकेतस्थळ अद्याप नळवणे ग्रामपंचायतीचे अधिकृत संप्रेषण नाही."}
+          </p>
+          <p>
+            <a href={localeHref(locale, "/contact")}>
+              {locale === "en" ? "Report an error on this page" : "या पानातील चूक नोंदवा"}
+            </a>
+          </p>
+          <UpdatedLine locale={locale} iso={SITE.lastUpdated} />
         </div>
         <nav aria-label={copy.mainNav}>
           <ul className="footer-links">

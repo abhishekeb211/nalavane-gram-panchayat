@@ -6,6 +6,11 @@ export const OFFICE_MAP_QUERY = "Gram Panchayat Office, Nalavane, Junnar, Pune 4
 export const SITE = {
   name: { mr: "नळवणे ग्रामपंचायत", en: "Nalavane Gram Panchayat" },
   place: { mr: "ता. जुन्नर, जि. पुणे", en: "Taluka Junnar, District Pune" },
+  address: {
+    mr: "ग्रामपंचायत कार्यालय, नळवणे, ता. जुन्नर, जि. पुणे - ४१२४१०, महाराष्ट्र",
+    en: "Gram Panchayat office, Nalavane, Taluka Junnar, District Pune - 412410, Maharashtra",
+  },
+  lastUpdated: "2026-12-18",
   portal:
     "https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
   aapleSarkar: "https://aaplesarkar.mahaonline.gov.in/",

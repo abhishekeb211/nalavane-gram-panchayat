@@ -118,7 +118,7 @@ export async function VillagePage() {
           ) : null}
           {khandoba ? (
             <article className="band-card">
-              <h2>{locale === "en" ? "Village deity, Khandoba" : "ग्रामदैवत खंडोबा"}</h2>
+              <h2>{locale === "en" ? "Idol of Khandoba" : "खंडोबाची मूर्ती"}</h2>
               <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 40vw, 100vw" />
               <p className="actions">
                 <a className="btn secondary" href={localeHref(locale, "/tourism#khanderay")}>

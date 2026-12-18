@@ -4,7 +4,7 @@ import { GALLERY_CELLS } from "@/lib/gallery";
 import { ui, workStatusLabel } from "@/lib/i18n";
 import { PROFILE_BLOCKS } from "@/lib/profile";
 import { getLocale } from "@/lib/locale";
-import { PRESS_PHOTOS, STORY_FRAMES } from "@/lib/story";
+import { PRESS_PHOTOS } from "@/lib/story";
 import { localeHref } from "@/lib/site";
 import { Breadcrumbs, OfficePanel } from "./bits";
 import { IconBell, IconDownload, IconFile, IconPhone } from "./icons";
@@ -20,8 +20,20 @@ export async function HomePage() {
   const notices = currentNotices().slice(0, 3);
   const works = publicWorks().slice(0, 3);
   const places = mapPlaceChoices();
-  const tank = STORY_FRAMES.find((frame) => frame.id === "glimpse-tank");
   const palasthika = PRESS_PHOTOS.find((photo) => photo.id === "press-photo-palasthika");
+  const chips = locale === "en"
+    ? [
+        { figure: "2 percolation tanks", source: "Pudhari, 28 June 2026" },
+        { figure: "33 drip and sprinkler sets", source: "Punya Nagari, 21 November 2026" },
+        { figure: "About 1,900 trucks of silt and soil at Palasthika", source: "Pudhari, 28 June 2026" },
+        { figure: "1,755 people", source: "Census 2011" },
+      ]
+    : [
+        { figure: "२ पाझर तलाव", source: "पुढारी, २८ जून २०२६" },
+        { figure: "३३ ठिबक आणि तुषार संच", source: "पुण्यनगरी, २१ नोव्हेंबर २०२६" },
+        { figure: "पळसठिका येथे सुमारे १,९०० ट्रक गाळ व माती", source: "पुढारी, २८ जून २०२६" },
+        { figure: "१,७५५ लोक", source: "जनगणना २०११" },
+      ];
   const khandoba = GALLERY_CELLS.find((cell) => cell.id === "gramdaivat")?.photo;
 
   return (
@@ -45,36 +57,32 @@ export async function HomePage() {
         </section>
       ) : null}
       <div className="wrap stack">
-        <section className="visual-lead" aria-labelledby="home-title">
-          {tank ? (
-            <MediaFigure
-              src={tank.src}
-              width={tank.width}
-              height={tank.height}
-              alt={tx(tank.alt, locale)}
-              caption={tx(tank.caption, locale)}
-              sizes="(min-width: 800px) 60vw, 100vw"
-              preload
-            />
-          ) : null}
+        <section className="type-hero" aria-labelledby="home-title">
           <div className="hero-copy">
-            <h1 id="home-title" lang="mr">नळवणे ग्रामपंचायत</h1>
-            <p className="lede">{copy.tagline}</p>
-            <p>
+            <h1 id="home-title" lang="mr">पाण्याने बदललेलं नळवणे</h1>
+            <p className="lede">
               {locale === "en"
-                ? "The Ane plateau is described as drought-prone. This picture is a frame from a film. The water story is in that film and in the newspaper records."
-                : "आणे पठार दुष्काळी भागात गणले जाते. हे चित्र एका चित्रपटातील फ्रेम आहे. पाणी कहाणी त्या चित्रपटात आणि वर्तमानपत्र नोंदीत आहे."}
+                ? "On the Ane plateau, water conservation is Nalavane’s story."
+                : "आणे पठारावरील नळवणेमध्ये पाणी संधारण ही गावाची कहाणी आहे."}
             </p>
             <p className="actions">
-              <a className="btn" href={localeHref(locale, "/village/story")}>
-                {locale === "en" ? "Water story" : "पाणी कहाणी"}
+              <a className="btn" href={localeHref(locale, "/works")}>
+                {locale === "en" ? "Development works" : "विकास कामे"}
               </a>
-              <a className="btn secondary" href={localeHref(locale, "/tourism")}>
-                {locale === "en" ? "Tourism" : "पर्यटन"}
+              <a className="btn secondary" href={localeHref(locale, "/village/story")}>
+                {locale === "en" ? "Water story" : "पाणी कहाणी"}
               </a>
             </p>
           </div>
         </section>
+        <ul className="impact-row" aria-label={locale === "en" ? "Sourced figures" : "स्रोत असलेले आकडे"}>
+          {chips.map((chip) => (
+            <li className="impact-chip" key={chip.figure}>
+              <strong>{chip.figure}</strong>
+              <span>{locale === "en" ? "Source" : "स्रोत"}: {chip.source}</span>
+            </li>
+          ))}
+        </ul>
         <div className="quick">
             <a href={localeHref(locale, "/services/birth-certificate")}>
               <IconFile />
@@ -96,12 +104,12 @@ export async function HomePage() {
         <section className="band two" aria-label={locale === "en" ? "Village character and water work" : "गावाचे वैशिष्ट्य आणि पाणी काम"}>
           {khandoba ? (
             <article className="band-card">
-              <h2>{locale === "en" ? "Village deity, Khandoba" : "ग्रामदैवत खंडोबा"}</h2>
+              <h2>{locale === "en" ? "Idol of Khandoba" : "खंडोबाची मूर्ती"}</h2>
               <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 40vw, 100vw" />
               <p>
                 {locale === "en"
-                  ? "The village page records Shri Kulsami Khanderay as the village deity, with the yatra on Chaitra Purnima."
-                  : "गाव पान श्री कुलस्वामी खंडेराय हे ग्रामदैवत नोंदवते. यात्रा चैत्र पौर्णिमेला असते."}
+                  ? "The photographer called this Nalawane. The village page names the deity Shri Kulsami Khanderay, with the yatra on Chaitra Purnima. This is the idol, not a photograph of the temple building."
+                  : "छायाचित्रकाराने हे नळवणे असे वर्णन केले आहे. गाव पान देवतेचे नाव श्री कुलस्वामी खंडेराय नोंदवते. यात्रा चैत्र पौर्णिमेला असते. हे मूर्तीचे छायाचित्र आहे, मंदिराच्या इमारतीचे नाही."}
               </p>
               <p className="actions">
                 <a className="btn secondary" href={localeHref(locale, "/tourism#khanderay")}>
@@ -120,6 +128,7 @@ export async function HomePage() {
                 alt={tx(palasthika.alt, locale)}
                 caption={tx(palasthika.caption, locale)}
                 sizes="(min-width: 800px) 40vw, 100vw"
+                cutout
               />
               <p>
                 {locale === "en"
