@@ -152,14 +152,19 @@ function WaterScene({
         en: "An illustration of the water idea. It is not a measured result.",
       });
 
+  const stageName = teaser
+    ? pick(locale, { mr: "पाझर तलाव", en: "Percolation tank" })
+    : pick(locale, STEPS[Math.min(stage, STEPS.length - 1)].title);
+
   return (
     <svg
       viewBox="0 0 640 360"
       width="100%"
       role={teaser ? undefined : "group"}
       aria-hidden={teaser ? true : undefined}
-      aria-label={teaser ? undefined : label}
+      aria-label={teaser ? undefined : `${label} ${stageName}`}
       focusable={teaser ? "false" : undefined}
+      data-stage={teaser ? "tank" : STEPS[Math.min(stage, STEPS.length - 1)].id}
     >
       <defs>
         <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
@@ -170,6 +175,9 @@ function WaterScene({
       <rect width="640" height="360" fill={`url(#${uid}-sky)`} />
       <text x="20" y="32" fill="#172b24" fontSize="16">
         {pick(locale, { mr: "कल्पनेचे चित्रण", en: "Illustration of an idea" })}
+      </text>
+      <text x="20" y="54" fill="#064e3b" fontSize="15" fontWeight="700">
+        {stageName}
       </text>
       {showRain ? (
         <g>
@@ -187,15 +195,15 @@ function WaterScene({
       )}
       <path
         d="M0 168C70 118 130 154 190 132c70-24 110 22 176-4 62-24 110 20 168-6 28-12 62 4 106 0V360H0Z"
-        fill="#0e3d31"
+        fill={stage >= 5 ? "#0e3d31" : "#8a6232"}
       />
       <path
         d="M0 206c86-48 150-8 224-28 78-22 120 28 196 4 70-22 130 10 220-8v186H0Z"
-        fill="#175a49"
+        fill={stage >= 5 ? "#175a49" : stage >= 2 ? "#6f8f4e" : "#a67c45"}
       />
       <path
         d="M0 236c90-28 150 22 236 4 86-18 130 30 214 8 78-20 120 16 190-2v114H0Z"
-        fill="#c6a56a"
+        fill={stage >= 1 ? "#c6a56a" : "#d2b48a"}
       />
       <path d="M0 308c120-16 220 10 320-4 100-14 200 12 320-6v62H0Z" fill="#a88455" />
       <g fill="none" stroke="#8a5a32" strokeWidth="1.6" strokeLinecap="round">
@@ -297,7 +305,7 @@ function WaterJourneySteps({ locale }: { locale: Locale }) {
         const index = steps.indexOf(visible[0].target as HTMLLIElement);
         if (index >= 0) setActive((current) => (current === index ? current : index));
       },
-      { root: null, rootMargin: "-30% 0px -35% 0px", threshold: [0.01, 0.25, 0.5, 0.75] },
+      { root: null, rootMargin: "-45% 0px -20% 0px", threshold: [0.01, 0.25, 0.5, 0.75] },
     );
     steps.forEach((step) => observer.observe(step));
     return () => observer.disconnect();
@@ -307,7 +315,10 @@ function WaterJourneySteps({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <WaterScene stage={stage} locale={locale} />
+      <div className="water-scene">
+        <WaterScene stage={stage} locale={locale} />
+      </div>
+      <p className="water-idea">{pick(locale, IDEA)}</p>
       <ol className="plain-list stack" ref={listRef}>
         {STEPS.map((step, index) => {
           const on = reduced || index === active;
@@ -317,14 +328,13 @@ function WaterJourneySteps({ locale }: { locale: Locale }) {
               className={on ? "water-step is-active" : "water-step"}
               aria-current={!reduced && index === active ? "step" : undefined}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
-                <span aria-hidden="true" style={{ flex: "none", lineHeight: 0, color: "var(--green-dark)" }}>
+              <div className="water-step-title">
+                <span aria-hidden="true">
                   <WaterStepIcon id={STEP_ICON_ID[step.id]} />
                 </span>
                 <h3>{pick(locale, step.title)}</h3>
               </div>
               <p>{pick(locale, step.body)}</p>
-              <p>{pick(locale, IDEA)}</p>
               <StepLinks locale={locale} links={step.links} />
             </li>
           );

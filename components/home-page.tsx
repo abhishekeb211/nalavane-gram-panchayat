@@ -5,7 +5,7 @@ import { ui, workStatusLabel } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { SITE, localeHref } from "@/lib/site";
 import { EmptyStateArt, HeroLandscape, HomeSymbol, StatIcon, WaveSeparator } from "@/components/village-art";
-import { OfficePanel, SourceStatus } from "./bits";
+import { ExternalAnchor, OfficePanel, SourceStatus } from "./bits";
 import { MapFrame } from "./map-frame";
 import { LicensedFigure } from "./media-figure";
 import { PhotoGrid } from "./photo-grid";
@@ -136,32 +136,32 @@ export async function HomePage() {
               <span>{en ? "Published notices." : "प्रसिद्ध सूचना."}</span>
             </span>
           </a>
-          <a
-            className="service-card"
-            href={localeHref(locale, hasPublishedForm ? "/documents?category=form" : "/services")}
-          >
-            <span className="service-icon symbol-lg">
-              <HomeSymbol id="portal" />
-            </span>
-            <span className="service-copy">
-              <strong>
-                {hasPublishedForm
-                  ? copy.actionDownload
-                  : en
-                    ? "Official applications"
-                    : "अधिकृत अर्ज"}
-              </strong>
-              <span>
-                {hasPublishedForm
-                  ? en
-                    ? "Application forms."
-                    : "अर्जाचे नमुने."
-                  : en
+          {hasPublishedForm ? (
+            <a className="service-card" href={localeHref(locale, "/documents?category=form")}>
+              <span className="service-icon symbol-lg">
+                <HomeSymbol id="portal" />
+              </span>
+              <span className="service-copy">
+                <strong>{copy.actionDownload}</strong>
+                <span>{en ? "Application forms." : "अर्जाचे नमुने."}</span>
+              </span>
+            </a>
+          ) : (
+            <ExternalAnchor className="service-card" href={SITE.portal}>
+              <span className="service-icon symbol-lg">
+                <HomeSymbol id="portal" />
+              </span>
+              <span className="service-copy">
+                <strong>{en ? "Official applications" : "अधिकृत अर्ज"}</strong>
+                <span>
+                  {en
                     ? "Official applications are on the state portal."
                     : "अधिकृत अर्ज राज्य पोर्टलवर आहेत."}
+                  <span className="visually-hidden"> ({copy.external})</span>
+                </span>
               </span>
-            </span>
-          </a>
+            </ExternalAnchor>
+          )}
           <a className="service-card" href={localeHref(locale, "/contact#call-office")}>
             <span className="service-icon symbol-lg">
               <HomeSymbol id="office" />

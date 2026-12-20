@@ -1667,6 +1667,36 @@ img.hero-art,
   list-style: none;
 }
 
+.water-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.water-idea {
+  margin: 0;
+  font-weight: 700;
+}
+
+.water-step-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.water-step-title span {
+  flex: none;
+  line-height: 0;
+  color: var(--green-dark);
+}
+
+.water-step-title svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
 .water-step {
   margin: 0;
   min-width: 0;
