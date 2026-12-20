@@ -1,7 +1,7 @@
 # Phase log
 
 Last passed phase: 90
-Last local commit before this cycle: `fd3664a`
+Last local commits: `90490d5`, `8f949b0`
 Local URL: `http://localhost:3000`
 Live URL: `https://nalavane-gram-panchayat.vercel.app`
 
@@ -379,7 +379,8 @@ Live URL: `https://nalavane-gram-panchayat.vercel.app`
 
 ### Phase 85 — Commit CI and documentation
 - Tasks: commit CI, smoke, lint repairs, and documentation.
-- Gate: recorded after the commit.
+- Commit: `8f949b0`
+- Gate: passed.
 
 ## Phases 86–90
 
@@ -402,4 +403,7 @@ Live URL: `https://nalavane-gram-panchayat.vercel.app`
 
 ### Phase 90 — Handoff
 - Tasks: updated the documentation list, phase log, reasoning log, and audit log.
+- Last passed phase: 90
+- Last commits: `90490d5`, `8f949b0`
+- Open gates: live deploy, approved village photograph, unpublished phone, hours, notices, forms, and works.
 - Gate: passed.
