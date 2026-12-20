@@ -96,7 +96,7 @@ export async function TourismPage() {
         />
         <h1>{locale === "en" ? "Tourism" : "पर्यटन"}</h1>
         {intro ? <p>{tx(intro.body, locale)}</p> : null}
-        <section className="stack" aria-labelledby="tourism-village">
+        <section className="stack band-mint" aria-labelledby="tourism-village">
           <h2 id="tourism-village">{locale === "en" ? "In the village" : "गावात"}</h2>
           <p>
             {locale === "en"

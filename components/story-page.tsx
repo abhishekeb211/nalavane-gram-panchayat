@@ -5,6 +5,7 @@ import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
 import { Breadcrumbs, ExternalAnchor, SourceStatus, UpdatedLine } from "./bits";
 import { MediaFigure } from "./media-figure";
+import { WaterJourney } from "./water-journey";
 
 function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
   return (
@@ -85,6 +86,7 @@ export async function StoryPage() {
             ? "The village page already records the Ane plateau as drought-prone. The films and newspapers below tell a water story for Nalavane Gram Panchayat, Junnar, Pune. Each card is a press or video record, not a Gram Panchayat resolution. A newspaper figure stays with that paper."
             : "गाव पान आणे पठार दुष्काळी भागात गणले जात असल्याचे आधीच नोंदवते. खालील चित्रपट आणि वर्तमानपत्रे नळवणे ग्रामपंचायत, जुन्नर, पुणे येथील पाणी कहाणी सांगतात. प्रत्येक कार्ड बातमी किंवा व्हिडिओ नोंद आहे, ग्रामपंचायत ठराव नाही. वर्तमानपत्राचा आकडा त्या पत्राचा राहतो."}
         </p>
+        <WaterJourney locale={locale} />
         <p>
           <a href={localeHref(locale, "/tourism")}>{locale === "en" ? "Tourism" : "पर्यटन"}</a>
         </p>

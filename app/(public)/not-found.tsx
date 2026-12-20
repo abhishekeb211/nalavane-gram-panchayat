@@ -7,10 +7,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return notFoundMetadata(await getLocale());
 }
 
-export default function NotFound() {
+export default async function NotFound() {
+  const locale = await getLocale();
   return (
     <div className="page">
-      <NotFoundView />
+      <NotFoundView locale={locale} />
     </div>
   );
 }

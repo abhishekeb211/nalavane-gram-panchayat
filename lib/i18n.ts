@@ -152,11 +152,17 @@ const mr = {
   mapChoose: "नकाशावर ठिकाण निवडा",
   mapSelected: "निवडलेले ठिकाण",
   mapNalavane: "ग्रामपंचायत कार्यालय, नळवणे",
+  textSize: "अक्षराचा आकार",
+  textSmall: "लहान",
+  textDefault: "सामान्य",
+  textLarge: "मोठा",
+  contrast: "जास्त कॉन्ट्रास्ट",
+  contrastOn: "जास्त कॉन्ट्रास्ट सुरू",
 };
 
 const en: typeof mr = {
   skip: "Skip to content",
-  menu: "मेनू",
+  menu: "Menu",
   searchLabel: "Search",
   searchPlaceholder: "Search: services, notices, documents, works, schemes, tourism",
   searchButton: "Search",
@@ -306,6 +312,12 @@ const en: typeof mr = {
   mapChoose: "Choose a place on the map",
   mapSelected: "Selected place",
   mapNalavane: "Gram Panchayat Office, Nalavane",
+  textSize: "Text size",
+  textSmall: "Small",
+  textDefault: "Default",
+  textLarge: "Large",
+  contrast: "High contrast",
+  contrastOn: "High contrast on",
 };
 
 export type Copy = typeof mr;
@@ -329,6 +341,20 @@ export const FOOTER_HREFS = ["/services", "/notices", "/documents", "/contact"] 
 
 export function navLabel(item: (typeof NAV)[number], locale: Locale): string {
   return locale === "en" ? item.en : item.mr;
+}
+
+const EXTRA_CRUMBS: Record<string, string> = {
+  "पाणी कहाणी": "Village water story",
+  "जुनी सूचना संग्रह": "Older notices",
+  "शोध निकाल": "Search results",
+  "शासकीय योजना": "Government schemes",
+};
+
+export function crumbLabel(label: string, locale: Locale): string {
+  if (locale !== "en") return label;
+  const fromNav = NAV.find((item) => item.mr === label);
+  if (fromNav) return fromNav.en;
+  return EXTRA_CRUMBS[label] ?? label;
 }
 
 export function workStatusLabel(status: WorkStatus, locale: Locale): string {

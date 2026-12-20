@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getFacilities, getPlaces, getVillage, mapPlaceChoices } from "@/lib/content";
 import { tx } from "@/lib/format";
 import { GALLERY_CELLS } from "@/lib/gallery";
@@ -18,10 +19,20 @@ import {
 import type { Locale } from "@/lib/types";
 import { STORY_FRAMES } from "@/lib/story";
 import { localeHref } from "@/lib/site";
+import { EmptyStateArt } from "@/components/village-art";
 import { Breadcrumbs, ExternalAnchor, UpdatedLine } from "./bits";
 import { MapFrame } from "./map-frame";
 import { LicensedFigure, MediaFigure } from "./media-figure";
 import { PhotoGrid } from "./photo-grid";
+
+function EmptyNote({ children }: { children: ReactNode }) {
+  return (
+    <div className="pending-note empty-state">
+      <EmptyStateArt className="empty-art" />
+      {children}
+    </div>
+  );
+}
 
 function devanagariDigits(value: string): string {
   const digits = "०१२३४५६७८९";
@@ -30,6 +41,20 @@ function devanagariDigits(value: string): string {
 
 function unread(locale: Locale): string {
   return locale === "en" ? "Not clear" : "स्पष्ट नाही";
+}
+
+function placeDistance(distance: string | null, locale: Locale): string {
+  if (!distance) return locale === "en" ? "Distance not stated" : "अंतर दिलेले नाही";
+  if (locale !== "en") return distance;
+  return distance
+    .replaceAll("नैऋत्य", "southwest")
+    .replaceAll("आग्नेय", "southeast")
+    .replaceAll("वायव्य", "northwest")
+    .replaceAll("ईशान्य", "northeast")
+    .replaceAll("पूर्व", "east")
+    .replaceAll("पश्चिम", "west")
+    .replaceAll("उत्तर", "north")
+    .replaceAll("दक्षिण", "south");
 }
 
 function boardCell(value: string | null, locale: Locale): string {
@@ -97,7 +122,7 @@ export async function VillagePage() {
       <div className="wrap stack">
         <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "गाव व पंचायत" }]} />
         <h1>{locale === "en" ? "Village and Panchayat" : "गाव व पंचायत"}</h1>
-        <section className="band two" aria-label={locale === "en" ? "Water and the village deity" : "पाणी आणि ग्रामदैवत"}>
+        <section className="band two band-water" aria-label={locale === "en" ? "Water and the village deity" : "पाणी आणि ग्रामदैवत"}>
           {tank ? (
             <article className="band-card">
               <h2>{locale === "en" ? "A frame from the water film" : "पाणी चित्रपटातील फ्रेम"}</h2>
@@ -183,11 +208,11 @@ export async function VillagePage() {
         </section>
         <section className="card" id="wards">
           <h2>{copy.wards}</h2>
-          <p className="pending-note">{copy.wardsEmpty} {tx(VERIFY, locale)}.</p>
+          <EmptyNote>{copy.wardsEmpty} {tx(VERIFY, locale)}.</EmptyNote>
         </section>
         <section className="card" id="committees">
           <h2>{copy.committees}</h2>
-          <p className="pending-note">{copy.committeesEmpty} {tx(VERIFY, locale)}.</p>
+          <EmptyNote>{copy.committeesEmpty} {tx(VERIFY, locale)}.</EmptyNote>
         </section>
         <section className="card" id="facilities">
           <h2>{copy.facilities}</h2>
@@ -214,7 +239,7 @@ export async function VillagePage() {
             {getPlaces().filter((place) => place.status === "published").map((place) => (
               <li className="card" key={place.id}>
                 <h3>{tx(place.name, locale)}</h3>
-                <p>{place.distance || (locale === "en" ? "Distance not stated" : "अंतर दिलेले नाही")}</p>
+                <p>{placeDistance(place.distance, locale)}</p>
                 {place.accessibilityNote ? <p className="meta">{tx(place.accessibilityNote, locale)}</p> : null}
                 {place.directionsUrl ? (
                   <p><ExternalAnchor href={place.directionsUrl}>{copy.directions}</ExternalAnchor></p>

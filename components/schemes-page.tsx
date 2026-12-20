@@ -76,7 +76,7 @@ export async function SchemesPage() {
             <SchemeItems locale={locale} items={group.items} />
           </section>
         ))}
-        <section className="card" id="drip-press">
+        <section className="card band-water" id="drip-press">
           <h2>{locale === "en" ? "Drip and sprinkler sets" : "ठिबक आणि तुषार संच"}</h2>
           {PRESS_PHOTOS.filter((photo) => photo.id === "press-photo-drip").map((photo) => (
             <MediaFigure

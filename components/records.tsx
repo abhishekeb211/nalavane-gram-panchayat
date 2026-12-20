@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { PORTAL_NOTES } from "@/lib/service-catalog";
 import { PROFILE_BLOCKS } from "@/lib/profile";
 import {
@@ -25,8 +26,102 @@ import { SITE, localeHref } from "@/lib/site";
 import type { DocCategory, DocRecord, Locale, Notice, Service, Work, WorkStatus } from "@/lib/types";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { EmptyStateArt, ServiceIcon, StepIcon } from "@/components/village-art";
 import { Breadcrumbs, ExternalAnchor, Related, UpdatedLine } from "./bits";
 import { MediaFigure } from "./media-figure";
+
+const ILLUSTRATED_SERVICES = [
+  "birth-certificate",
+  "death-certificate",
+  "marriage-registration",
+  "no-dues",
+  "namuna-8",
+  "niradhar",
+  "bpl",
+  "local-certificates",
+  "schemes",
+] as const;
+
+type IllustratedServiceId = (typeof ILLUSTRATED_SERVICES)[number];
+
+function illustratedServiceId(id: string): id is IllustratedServiceId {
+  return (ILLUSTRATED_SERVICES as readonly string[]).includes(id);
+}
+
+function workStatusClass(work: { workStatus?: string }): string | undefined {
+  const status = work.workStatus;
+  if (status !== "planned" && status !== "ongoing" && status !== "complete") return undefined;
+  return `status-${status}`;
+}
+
+function EmptyNote({
+  children,
+  kind = "generic",
+}: {
+  children: ReactNode;
+  kind?: "generic" | "notice" | "work";
+}) {
+  return (
+    <div className="pending-note empty-state">
+      <EmptyStateArt className="empty-art" kind={kind} />
+      {children}
+    </div>
+  );
+}
+
+function documentStepFact(service: Service, locale: Locale): string {
+  const names = service.documents.map((item) => tx(item, locale)).filter(Boolean);
+  if (!names.length) return "";
+  const count = names.length;
+  const countLabel =
+    locale === "en"
+      ? `${count} ${count === 1 ? "document" : "documents"}`
+      : `${count.toLocaleString("mr-IN")} ${count === 1 ? "कागदपत्र" : "कागदपत्रे"}`;
+  return `${countLabel}: ${names.join(locale === "en" ? "; " : "; ")}`;
+}
+
+function applyStepFact(service: Service, locale: Locale): string {
+  const where = service.charter ? tx(service.charter.where, locale) : "";
+  if (!service.showPortal) return where;
+  const portal =
+    locale === "en"
+      ? "You can also apply on the official portal."
+      : "अधिकृत पोर्टलवरही अर्ज करता येतो.";
+  return where ? `${where}. ${portal}` : portal;
+}
+
+function ServiceSteps({ service, locale }: { service: Service; locale: Locale }) {
+  const documents = documentStepFact(service, locale);
+  const charter = service.charter;
+  if (!documents && !charter) return null;
+  return (
+    <ol className="step-row">
+      {documents ? (
+        <li className="step-card">
+          <StepIcon id="documents" />
+          <strong>{locale === "en" ? "Documents" : "कागदपत्रे"}</strong>
+          <p>{documents}</p>
+        </li>
+      ) : null}
+      {charter ? (
+        <li className="step-card">
+          <StepIcon id="fee" />
+          <strong>{locale === "en" ? "Fee and time" : "शुल्क आणि मुदत"}</strong>
+          <p>
+            {tx(charter.fee, locale)} · {tx(charter.time, locale)}
+          </p>
+        </li>
+      ) : null}
+      {charter ? (
+        <li className="step-card">
+          <StepIcon id="apply" />
+          <strong>{locale === "en" ? "Where to apply" : "कुठे अर्ज करावा"}</strong>
+          <p>{applyStepFact(service, locale)}</p>
+        </li>
+      ) : null}
+    </ol>
+  );
+}
 
 function EnglishNote({ locale, missing }: { locale: Locale; missing: boolean }) {
   if (locale !== "en" || !missing) return null;
@@ -47,18 +142,25 @@ export async function ServicesPage() {
         <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "नागरिक सेवा" }]} />
         <h1>{locale === "en" ? "Citizen Services" : "नागरिक सेवा"}</h1>
         <p className="lede">{copy.servicesIntro}</p>
-        <div className="card-grid three">
-          {services.map((service) => (
-            <article className="card" key={service.id} id={service.id}>
-              {service.charter ? <p className="meta">{locale === "en" ? "State service charter" : "राज्य सेवा सनद"}</p> : null}
-              <h2>{tx(service.title, locale)}</h2>
-              <p>{tx(service.summary, locale)}</p>
-              <p className="actions">
-                <a className="btn" href={localeHref(locale, `/services/${service.id}`)}>{copy.view}</a>
-              </p>
-            </article>
-          ))}
-        </div>
+        <section className="band-mint">
+          <div className="card-grid three">
+            {services.map((service) => (
+              <article className="card" key={service.id} id={service.id}>
+                {illustratedServiceId(service.id) ? (
+                  <span className="service-icon">
+                    <ServiceIcon id={service.id} />
+                  </span>
+                ) : null}
+                {service.charter ? <p className="meta">{locale === "en" ? "State service charter" : "राज्य सेवा सनद"}</p> : null}
+                <h2>{tx(service.title, locale)}</h2>
+                <p>{tx(service.summary, locale)}</p>
+                <p className="actions">
+                  <a className="btn" href={localeHref(locale, `/services/${service.id}`)}>{copy.view}</a>
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="card">
           <h2>{locale === "en" ? "Other government portals" : "इतर शासकीय पोर्टल"}</h2>
           {PORTAL_NOTES.map((note) => (
@@ -90,7 +192,7 @@ export async function ServiceDetail({ slug }: { slug: string }) {
           items={[
             { href: "/", label: "मुखपृष्ठ" },
             { href: "/services", label: "नागरिक सेवा" },
-            { label: service.title.mr },
+            { label: tx(service.title, locale) },
           ]}
         />
         {service.placeholder ? <ServicePlaceholder service={service} locale={locale} /> : <ServiceArticle service={service} locale={locale} />}
@@ -112,14 +214,20 @@ function ServiceArticle({ service, locale }: { service: Service; locale: Locale 
   const copy = ui(locale);
   return (
     <article className="stack">
+      {illustratedServiceId(service.id) ? (
+        <span className="service-icon">
+          <ServiceIcon id={service.id} />
+        </span>
+      ) : null}
       <h1>{tx(service.title, locale)}</h1>
       <EnglishNote locale={locale} missing={englishMissing(service.title)} />
       <p>{tx(service.summary, locale)}</p>
+      <ServiceSteps service={service} locale={locale} />
       <section>
         <h2>{copy.eligibility}</h2>
         <p>{tx(service.eligibility, locale)}</p>
       </section>
-      <section>
+      <section className="band-water">
         <h2>{copy.docsNeeded}</h2>
         <p className="meta">{copy.guidanceNote}</p>
         <ul>
@@ -186,9 +294,9 @@ function CharterTable({ service, locale }: { service: Service; locale: Locale })
 function ServicePlaceholder({ service, locale }: { service: Service; locale: Locale }) {
   const copy = ui(locale);
   return (
-    <article className="stack">
+    <article className="stack band-mint">
       <h1>{tx(service.title, locale)}</h1>
-      <p className="pending-note">{copy.otherIntro}</p>
+      {service.otherItems.length ? <p className="pending-note">{copy.otherIntro}</p> : <EmptyNote kind="generic">{copy.otherIntro}</EmptyNote>}
       <ul className="card-grid">
         {service.otherItems.map((item) => (
           <li className="card" key={item.mr}>
@@ -217,13 +325,13 @@ export async function NoticesPage() {
           <h2>{copy.gramSabha}</h2>
           {meetings.length ? (
             <div className="card-grid">{meetings.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
-          ) : <p className="pending-note">{copy.noMeeting}</p>}
+          ) : <EmptyNote kind="generic">{copy.noMeeting}</EmptyNote>}
         </section>
-        <section>
+        <section className="band-water">
           <h2>{copy.noticesHeading}</h2>
           {notices.length ? (
             <div className="card-grid">{notices.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
-          ) : <p className="pending-note">{copy.noCurrentNotices}</p>}
+          ) : <EmptyNote kind="notice">{copy.noCurrentNotices}</EmptyNote>}
         </section>
         <section id="regional">
           <h2>{locale === "en" ? "Regional records" : "प्रादेशिक नोंदी"}</h2>
@@ -241,18 +349,18 @@ export async function NoticesPage() {
               ))}
             </div>
           ) : (
-            <p className="pending-note">
+            <EmptyNote kind="notice">
               {locale === "en"
                 ? "Approved Gram Panchayat notices appear in the list above. For a current notice, ask at the Gram Panchayat office."
                 : "मंजूर ग्रामपंचायत सूचना वरील यादीत दिसतील. ताजी सूचना ग्रामपंचायत कार्यालयात विचारा."}
-            </p>
+            </EmptyNote>
           )}
         </section>
         <section>
           <h2>{copy.resolutions}</h2>
           {resolutions.length ? (
             <div className="card-grid">{resolutions.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
-          ) : <p className="pending-note">{copy.noResolutions}</p>}
+          ) : <EmptyNote kind="generic">{copy.noResolutions}</EmptyNote>}
         </section>
         <UpdatedLine locale={locale} iso="2026-12-16" />
       </div>
@@ -290,9 +398,11 @@ export async function ArchivePage() {
           ]}
         />
         <h1>{copy.archiveTitle}</h1>
-        {notices.length ? (
-          <div className="card-grid">{notices.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
-        ) : <p className="pending-note">{copy.noCurrentNotices}</p>}
+        <section className="band-mint">
+          {notices.length ? (
+            <div className="card-grid">{notices.map((notice) => <NoticeCard key={notice.id} notice={notice} locale={locale} />)}</div>
+          ) : <EmptyNote kind="notice">{copy.noCurrentNotices}</EmptyNote>}
+        </section>
         <UpdatedLine locale={locale} iso="2026-12-16" />
       </div>
     </div>
@@ -315,10 +425,12 @@ export async function NoticeDetail({ slug }: { slug: string }) {
           items={[
             { href: "/", label: "मुखपृष्ठ" },
             { href: "/notices", label: "सूचना व ग्रामसभा" },
-            { label: notice.title.mr },
+            { label: tx(notice.title, locale) },
           ]}
         />
-        <NoticeArticle notice={notice} locale={locale} />
+        <section className="band-water">
+          <NoticeArticle notice={notice} locale={locale} />
+        </section>
         <Related
           locale={locale}
           links={[
@@ -430,7 +542,7 @@ export async function WorksPage({ status }: { status: string }) {
         <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "विकास कामे" }]} />
         <h1>{copy.worksHeading}</h1>
         <p>{copy.worksIntro}</p>
-        <section className="stack" aria-labelledby="press-works">
+        <section className="stack band-water" aria-labelledby="press-works">
           <h2 id="press-works">{locale === "en" ? "Photographs from the newspapers" : "वर्तमानपत्रातील छायाचित्रे"}</h2>
           <p>
             {locale === "en"
@@ -479,7 +591,7 @@ export async function WorksPage({ status }: { status: string }) {
           <div className="card-grid three">
             {works.map((work) => <WorkCard key={work.id} work={work} locale={locale} />)}
           </div>
-        ) : <p className="pending-note">{copy.noWorks}</p>}
+        ) : <EmptyNote kind="work">{copy.noWorks}</EmptyNote>}
         <UpdatedLine locale={locale} iso="2026-12-16" />
       </div>
     </div>
@@ -492,7 +604,7 @@ function WorkCard({ work, locale }: { work: Work; locale: Locale }) {
     <article className="card">
       <h3>{tx(work.title, locale)}</h3>
       <p>{copy.location}: {tx(work.location, locale)}</p>
-      <p>{work.displayStatus ? tx(work.displayStatus, locale) : workStatusLabel(work.workStatus, locale)}</p>
+      <p className={workStatusClass(work)}>{work.displayStatus ? tx(work.displayStatus, locale) : workStatusLabel(work.workStatus, locale)}</p>
       <p className="meta">{copy.lastUpdate}: {formatDate(work.updatedAt, locale)}</p>
       <p className="actions">
         <a className="btn" href={localeHref(locale, `/works/${work.id}`)}>{copy.view}</a>
@@ -514,10 +626,12 @@ export async function WorkDetail({ slug }: { slug: string }) {
           items={[
             { href: "/", label: "मुखपृष्ठ" },
             { href: "/works", label: "विकास कामे" },
-            { label: work.title.mr },
+            { label: tx(work.title, locale) },
           ]}
         />
-        <WorkArticle work={work} locale={locale} />
+        <section className="band-mint">
+          <WorkArticle work={work} locale={locale} />
+        </section>
         <Related
           locale={locale}
           links={[
@@ -552,7 +666,7 @@ export function WorkArticle({ work, locale }: { work: Work; locale: Locale }) {
         </div>
         <div>
           <dt>{copy.filterStatus}</dt>
-          <dd>{work.displayStatus ? tx(work.displayStatus, locale) : workStatusLabel(work.workStatus, locale)}</dd>
+          <dd className={workStatusClass(work)}>{work.displayStatus ? tx(work.displayStatus, locale) : workStatusLabel(work.workStatus, locale)}</dd>
         </div>
         <div>
           <dt>{copy.progress}</dt>
@@ -600,18 +714,20 @@ export async function DocumentsPage({ category }: { category: string }) {
           ))}
         </nav>
         {selected ? (
-          documents.length ? (
-            <div className="card-grid">{documents.map((document) => <DocumentCard key={document.id} document={document} locale={locale} />)}</div>
-          ) : <p className="pending-note">{copy.emptyCategory}</p>
+          <section className="band-mint" aria-label={docCategoryLabel(selected, locale)}>
+            {documents.length ? (
+              <div className="card-grid">{documents.map((document) => <DocumentCard key={document.id} document={document} locale={locale} />)}</div>
+            ) : <EmptyNote kind="generic">{copy.emptyCategory}</EmptyNote>}
+          </section>
         ) : (
-          DOC_CATEGORIES.map((item) => {
+          DOC_CATEGORIES.map((item, index) => {
             const group = publicDocuments().filter((document) => document.category === item);
             return (
-              <section key={item}>
+              <section key={item} className={index === 1 ? "band-water" : undefined}>
                 <h2>{docCategoryLabel(item, locale)}</h2>
                 {group.length ? (
                   <div className="card-grid">{group.map((document) => <DocumentCard key={document.id} document={document} locale={locale} />)}</div>
-                ) : <p className="pending-note">{copy.emptyCategory}</p>}
+                ) : <EmptyNote kind="generic">{copy.emptyCategory}</EmptyNote>}
               </section>
             );
           })
@@ -653,10 +769,12 @@ export async function DocumentDetail({ slug }: { slug: string }) {
           items={[
             { href: "/", label: "मुखपृष्ठ" },
             { href: "/documents", label: "दस्तऐवज" },
-            { label: document.title.mr },
+            { label: tx(document.title, locale) },
           ]}
         />
-        <DocumentArticle document={document} locale={locale} />
+        <section className="band-water">
+          <DocumentArticle document={document} locale={locale} />
+        </section>
         <Related
           locale={locale}
           links={[

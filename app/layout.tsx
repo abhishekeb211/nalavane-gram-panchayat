@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { PreferenceSync } from "@/components/site-header";
 import { ui } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { SITE } from "@/lib/site";
@@ -45,8 +46,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const copy = ui(locale);
   return (
-    <html lang={locale === "en" ? "en" : "mr"}>
+    <html lang={locale === "en" ? "en" : "mr"} data-text="md" suppressHydrationWarning>
+      <head>
+        {/* Parses before paint. next/script beforeInteractive only queues until hydration. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var r=document.documentElement;var t=localStorage.getItem("nalavane-text");if(t==="xl")t="lg";if(t==="sm"||t==="md"||t==="lg")r.setAttribute("data-text",t);var c=localStorage.getItem("nalavane-contrast");if(c==="high")r.setAttribute("data-contrast","high")}catch(e){}})()',
+          }}
+        />
+      </head>
       <body className={`${noto.variable} ${inter.variable}`}>
+        <PreferenceSync />
         <a className="skip-link" href="#content">{copy.skip}</a>
         {children}
       </body>

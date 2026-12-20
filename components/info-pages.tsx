@@ -1,4 +1,4 @@
-import { SUGGESTED_QUERIES, NAV, ui } from "@/lib/i18n";
+import { SUGGESTED_QUERIES, NAV, navLabel, ui } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { CHECKLIST } from "@/lib/profile";
 import { localeHref } from "@/lib/site";
@@ -6,8 +6,16 @@ import { tx } from "@/lib/format";
 import { searchContent } from "@/lib/search";
 import { describeHit } from "@/lib/search";
 import { formatDate } from "@/lib/format";
+import type { Locale } from "@/lib/types";
+import { EmptyStateArt } from "@/components/village-art";
 import { Breadcrumbs, OfficePanel, SearchFormFallback, UpdatedLine } from "./bits";
 import { POST as logSearch } from "@/app/api/search-log/route";
+
+function workStatusClassName(type: string, statusKey?: string): string | undefined {
+  if (type !== "work") return undefined;
+  if (statusKey !== "planned" && statusKey !== "ongoing" && statusKey !== "complete") return undefined;
+  return `status-${statusKey}`;
+}
 
 export async function ContactPage() {
   const locale = await getLocale();
@@ -19,7 +27,7 @@ export async function ContactPage() {
         <h1>{locale === "en" ? "Contact" : "संपर्क"}</h1>
         <p>{copy.contactIntro}</p>
         <OfficePanel locale={locale} detailed />
-        <section className="card">
+        <section className="card band-mint">
           <h2>{locale === "en" ? "Still to verify at the office" : "कार्यालय पडताळणी बाकी"}</h2>
           <ul>
             {CHECKLIST.map((item) => (
@@ -76,7 +84,7 @@ export async function SearchResults({
         <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "शोध निकाल" }]} />
         <h1>{copy.resultsTitle}</h1>
         <SearchFormFallback locale={locale} labelled defaultValue={q} />
-        <form className="stack" method="get" action={localeHref(locale, "/search")}>
+        <form className="stack band-water" method="get" action={localeHref(locale, "/search")}>
           <input type="hidden" name="q" value={q} />
           <fieldset>
             <legend>{copy.filterType}</legend>
@@ -104,7 +112,8 @@ export async function SearchResults({
         </form>
         {!q ? <p>{copy.searchPrompt}</p> : null}
         {q && results.length === 0 ? (
-          <div className="card">
+          <div className="card empty-state">
+            <EmptyStateArt className="empty-art" />
             <p><strong>{copy.noResults}</strong></p>
             <h2>{copy.suggested}</h2>
             <ul>
@@ -126,7 +135,15 @@ export async function SearchResults({
             <div className="stack">
               {results.map((hit) => (
                 <article className="card" key={`${hit.type}-${hit.id}`}>
-                  <p className="sample-badge">{describeHit(hit, locale)}{hit.statusLabel ? ` · ${hit.statusLabel}` : ""}</p>
+                  <p className="sample-badge">
+                    {describeHit(hit, locale)}
+                    {hit.statusLabel ? (
+                      <>
+                        {" · "}
+                        <span className={workStatusClassName(hit.type, hit.statusKey)}>{hit.statusLabel}</span>
+                      </>
+                    ) : null}
+                  </p>
                   <h2><a href={hit.href}>{hit.title}</a></h2>
                   <p>{hit.snippet}</p>
                   <p className="meta">
@@ -147,17 +164,26 @@ export async function SearchResults({
   );
 }
 
-export function NotFoundView() {
-  const copy = ui("mr");
+export function NotFoundView({ locale }: { locale: Locale }) {
+  const copy = ui(locale);
+  const home = NAV.find((item) => item.href === "/");
   return (
-    <div className="wrap stack">
-      <h1>{copy.notFoundTitle}</h1>
-      <p>{copy.notFoundBody}</p>
-      <SearchFormFallback locale="mr" labelled />
+    <div className="wrap stack band-mint">
+      <section className="empty-state">
+        <EmptyStateArt className="empty-art" />
+        <h1>{copy.notFoundTitle}</h1>
+        <p>{copy.notFoundBody}</p>
+        {home ? (
+          <p className="actions">
+            <a className="btn" href={localeHref(locale, home.href)}>{navLabel(home, locale)}</a>
+          </p>
+        ) : null}
+      </section>
+      <SearchFormFallback locale={locale} labelled />
       <nav aria-label={copy.mainNav}>
         <ul className="plain-list">
           {NAV.map((item) => (
-            <li key={item.href}><a href={item.href}>{item.mr}</a></li>
+            <li key={item.href}><a href={localeHref(locale, item.href)}>{navLabel(item, locale)}</a></li>
           ))}
         </ul>
       </nav>

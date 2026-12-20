@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { formatDate } from "@/lib/format";
-import { FOOTER_HREFS, NAV, navLabel, ui } from "@/lib/i18n";
+import { FOOTER_HREFS, NAV, crumbLabel, navLabel, ui } from "@/lib/i18n";
 import { getLocale, getPathname, getSearchString } from "@/lib/locale";
 import { mapPlaceChoices } from "@/lib/content";
 import { OFFICE_ADDRESS, OFFICE_EMAIL, OFFICE_EMAIL_NOTE, STD_NOTE } from "@/lib/profile";
@@ -45,17 +45,18 @@ export function Breadcrumbs({
   items: { href?: string; label: string }[];
 }) {
   return (
-    <nav className="crumbs" aria-label="ब्रेडक्रंब">
+    <nav className="crumbs" aria-label={locale === "en" ? "Breadcrumb" : "ब्रेडक्रंब"}>
       <ol>
         {items.map((item, index) => {
           const last = index === items.length - 1;
+          const label = crumbLabel(item.label, locale);
           return (
             <li key={`${item.label}-${index}`}>
               {index > 0 ? <span aria-hidden="true"> / </span> : null}
               {item.href && !last ? (
-                <a href={localeHref(locale, item.href)}>{item.label}</a>
+                <a href={localeHref(locale, item.href)}>{label}</a>
               ) : (
-                <span aria-current="page">{item.label}</span>
+                <span aria-current="page">{label}</span>
               )}
             </li>
           );

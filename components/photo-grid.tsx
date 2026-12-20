@@ -38,10 +38,18 @@ function GraphicCredit({ locale, credit }: { locale: Locale; credit: ExplainerCr
   );
 }
 
-export function PhotoGrid({ locale }: { locale: Locale }) {
+export function PhotoGrid({
+  locale,
+  excludeIds,
+}: {
+  locale: Locale;
+  excludeIds?: readonly string[];
+}) {
+  const excluded = excludeIds?.length ? new Set(excludeIds) : null;
+  const cells = excluded ? GALLERY_CELLS.filter((cell) => !excluded.has(cell.id)) : GALLERY_CELLS;
   return (
     <ul className="photo-grid">
-      {GALLERY_CELLS.map((cell) => (
+      {cells.map((cell) => (
         <li key={cell.id}>
           <figure className="photo-cell">
             {cell.photo ? (
