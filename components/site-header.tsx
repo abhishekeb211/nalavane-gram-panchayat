@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { NAV, navLabel, ui } from "@/lib/i18n";
 import { SITE, localeHref, switchHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
@@ -43,6 +43,19 @@ function readText(): TextSize {
     /* storage unavailable */
   }
   return "md";
+}
+
+const preferenceListeners = new Set<() => void>();
+
+function emitPreferences() {
+  preferenceListeners.forEach((listener) => listener());
+}
+
+function subscribePreferences(listener: () => void) {
+  preferenceListeners.add(listener);
+  return () => {
+    preferenceListeners.delete(listener);
+  };
 }
 
 function readContrast(): boolean {
@@ -165,34 +178,29 @@ export function SiteHeader({
   const copy = ui(locale);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [text, setText] = useState<TextSize>("md");
-  const [contrast, setContrast] = useState(false);
+  const text = useSyncExternalStore(subscribePreferences, readText, () => "md" as TextSize);
+  const contrast = useSyncExternalStore(subscribePreferences, readContrast, () => false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const searchToggleRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
-    const storedText = readText();
-    const high = readContrast();
-    setText(storedText);
-    setContrast(high);
-    applyPreferences(storedText, high);
+    applyPreferences(readText(), readContrast());
   }, []);
 
   function chooseText(value: TextSize) {
-    setText(value);
     try {
       localStorage.setItem(TEXT_KEY, value);
     } catch {
       /* storage unavailable */
     }
     document.documentElement.setAttribute("data-text", value);
+    emitPreferences();
   }
 
   function toggleContrast() {
     const next = !contrast;
-    setContrast(next);
     try {
       localStorage.setItem(CONTRAST_KEY, next ? "high" : "");
     } catch {
@@ -200,6 +208,7 @@ export function SiteHeader({
     }
     if (next) document.documentElement.setAttribute("data-contrast", "high");
     else document.documentElement.removeAttribute("data-contrast");
+    emitPreferences();
   }
 
   useEffect(() => {

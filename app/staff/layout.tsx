@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getSession } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
             <button type="submit">बाहेर पडा</button>
           </form>
         ) : (
-          <a href="/">सार्वजनिक स्थळ</a>
+          <Link href="/">सार्वजनिक स्थळ</Link>
         )}
       </header>
       <main id="content" className="wrap staff-main">{children}</main>

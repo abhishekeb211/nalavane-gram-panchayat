@@ -182,7 +182,6 @@ export async function ServiceDetail({ slug }: { slug: string }) {
   const service = getService(slug);
   if (!service) notFound();
   const locale = await getLocale();
-  const copy = ui(locale);
   const others = getServices().filter((item) => item.id !== service.id).slice(0, 3);
   return (
     <div className="page">

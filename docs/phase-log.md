@@ -101,7 +101,8 @@ Live URL: `https://nalavane-gram-panchayat.vercel.app`
 
 ### Phase 19 — Commit the site fixes
 - Tasks: commit the homepage, water-story, and CSS fixes with the wave docs.
-- Gate: recorded after the commit.
+- Commit: `90490d5`
+- Gate: passed.
 
 ### Phase 20 — Wave audit
 - Tasks: re-checked the live URL.
