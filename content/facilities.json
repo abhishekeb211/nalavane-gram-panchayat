@@ -26,8 +26,8 @@
     "distance": null,
     "source": { "mr": "जनगणना गाव निर्देशिका; मतदान केंद्र नोंद; बातमीतील उल्लेख वेगळा", "en": "Census village directory; polling-station record; news mentions kept separate" },
     "detail": {
-      "mr": "शासकीय प्राथमिक २. त्यापैकी एक जिल्हा परिषद प्राथमिक शाळा, नळवणे (मतदान केंद्र ९९, खोली १). शासकीय उच्च प्राथमिक १. खाजगी माध्यमिक १. स्थानिक विद्यार्थी सरदार पटेल हायस्कूलमध्येही जातात. बातमीतील शिक्षक उल्लेख: तुषार आहेर, प्रसाद शिंदे. शाळा व्यवस्थापन समिती अध्यक्ष बंडू आहेर. कार्यालय पडताळणी बाकी.",
-      "en": "2 government primary schools. One is Zilla Parishad Primary School, Nalavane (polling station 99, room 1). 1 government middle school. 1 private secondary school. Local students also attend Sardar Patel High School. News mention of teachers Tushar Aher and Prasad Shinde. SMC chair Bandu Aher. Office verification pending."
+      "mr": "शासकीय प्राथमिक २. त्यापैकी एक जिल्हा परिषद प्राथमिक शाळा, नळवणे (मतदान केंद्र ९९, खोली १). शासकीय उच्च प्राथमिक १. खाजगी माध्यमिक १. स्थानिक विद्यार्थी सरदार पटेल हायस्कूलमध्येही जातात. बातमीतील शिक्षक उल्लेख: तुषार आहेर, प्रसाद शिंदे. शाळा व्यवस्थापन समिती अध्यक्ष बंडू आहेर. पुरवलेल्या गाव माहितीत १ एप्रिल २०२५ रोजी प्राथमिक खोल्या ०७ आणि पान ५ च्या नमुन्यावर प्राथमिक शाळा ०३ आहेत. हे आकडे जनगणना निर्देशिकेपेक्षा वेगळे आहेत. कार्यालय पडताळणी बाकी.",
+      "en": "2 government primary schools. One is Zilla Parishad Primary School, Nalavane (polling station 99, room 1). 1 government middle school. 1 private secondary school. Local students also attend Sardar Patel High School. News mention of teachers Tushar Aher and Prasad Shinde. SMC chair Bandu Aher. The supplied village brief records 7 primary-school rooms on 1 April 2025 and 3 primary schools on the page-5 form. Those figures are separate from the census directory. Office verification pending."
     },
     "status": "published",
     "updatedAt": "2011",
@@ -82,6 +82,57 @@
     },
     "status": "published",
     "updatedAt": "2026-12-16",
+    "approver": ""
+  },
+  {
+    "id": "brief-shops",
+    "name": { "mr": "दुकाने आणि हॉटेल", "en": "Shops and hotels" },
+    "category": "व्यापार",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "गावाची संक्षिप्त माहिती – नळवणे, १ एप्रिल २०२५", "en": "Village brief Nalavane, 1 April 2025" },
+    "detail": {
+      "mr": "व्यापारी आस्थापना: दुकाने ०३, हॉटेल ०२. नावे दिलेली नाहीत. कार्यालय पडताळणी बाकी.",
+      "en": "Commercial establishments: 3 shops and 2 hotels. Names are not given. Office verification pending."
+    },
+    "status": "published",
+    "updatedAt": "2025-04-01",
+    "approver": ""
+  },
+  {
+    "id": "brief-cooperative-dairy",
+    "name": { "mr": "सहकारी संस्था आणि दुग्ध डेअरी", "en": "Cooperative society and milk dairy" },
+    "category": "सहकार",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "गावाची संक्षिप्त माहिती – नळवणे, १ एप्रिल २०२५", "en": "Village brief Nalavane, 1 April 2025" },
+    "detail": {
+      "mr": "सहकारी संस्था ०१. दुग्ध डेअरी ०१. पतसंस्था ००. नावे दिलेली नाहीत. कार्यालय पडताळणी बाकी.",
+      "en": "Cooperative societies 1. Milk dairies 1. Credit societies 0. Names are not given. Office verification pending."
+    },
+    "status": "published",
+    "updatedAt": "2025-04-01",
+    "approver": ""
+  },
+  {
+    "id": "brief-handpumps",
+    "name": { "mr": "हातपंप", "en": "Handpumps" },
+    "category": "पाणी",
+    "landmark": { "mr": "", "en": "" },
+    "coordinates": null,
+    "contact": null,
+    "distance": null,
+    "source": { "mr": "गावाची संक्षिप्त माहिती – नळवणे", "en": "Village brief Nalavane" },
+    "detail": {
+      "mr": "हातपंप संख्या ११, यांपैकी ७ बंद आहेत. पाण्याची पातळी खोल गेल्याने बंद आहेत. देशमुखवस्ती, मोलदरा, नवलेवाडी येथे नळ बंद आहेत आणि गावठाण हि हातपंप चालू आहेत, असे या नोंदीत आहे. काही वाड्यांवर पाईपलाईन असली तरी कनेक्शन नसल्यामुळे पाणी वापरण्यास अडचणी येत आहेत. ही चालू नळ योजना म्हणून वाचू नये. कार्यालय पडताळणी बाकी.",
+      "en": "Handpumps: 11, of which 7 are closed because the water table has fallen. The brief also says taps are closed at Deshmukh vasti, Moldara, and Navlewadi, and that Gaothan handpumps are working. Some hamlet pipelines are laid, but missing connections obstruct use. This is not to be read as a working tap scheme. Office verification pending."
+    },
+    "status": "published",
+    "updatedAt": "2026-12-25",
     "approver": ""
   }
 ]

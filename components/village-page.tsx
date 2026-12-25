@@ -16,6 +16,7 @@ import {
   VERIFY,
   type PaintedTerm,
 } from "@/lib/profile";
+import { BRIEF_SOURCE, BRIEF_WATER, VILLAGE_BRIEF } from "@/lib/village-brief";
 import type { Locale } from "@/lib/types";
 import { STORY_FRAMES } from "@/lib/story";
 import { localeHref } from "@/lib/site";
@@ -159,6 +160,24 @@ export async function VillagePage() {
             <p>{tx(block.body, locale)}</p>
           </section>
         ))}
+        <section className="card" id="village-brief">
+          <h2>{tx(VILLAGE_BRIEF.title, locale)}</h2>
+          <p>{tx(VILLAGE_BRIEF.intro, locale)}</p>
+          <ul>
+            {VILLAGE_BRIEF.facts.map((fact) => (
+              <li key={fact.mr}>{tx(fact, locale)}</li>
+            ))}
+          </ul>
+          <p>{tx(VILLAGE_BRIEF.conflicts, locale)}</p>
+          <p>{tx(VILLAGE_BRIEF.page5, locale)}</p>
+          <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(BRIEF_SOURCE, locale)}</p>
+        </section>
+        <section className="card" id="brief-water">
+          <h2>{tx(BRIEF_WATER.title, locale)}</h2>
+          <p>{tx(BRIEF_WATER.body, locale)}</p>
+          <p>{tx(BRIEF_WATER.hamlets, locale)}</p>
+          <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(BRIEF_SOURCE, locale)}</p>
+        </section>
         <section className="card" id="officials">
           <h2>{copy.officials}</h2>
           <p><strong>{locale === "en" ? "Public records — current status after office verification" : "सार्वजनिक नोंदी — सद्य पदस्थिती कार्यालय पडताळणीनंतर"}</strong></p>
@@ -227,8 +246,8 @@ export async function VillagePage() {
           </div>
           <p className="pending-note">
             {locale === "en"
-              ? "Cooperative society / dairy: not found online. Information awaiting update."
-              : "सहकारी संस्था / दुग्ध संस्था: ऑनलाइन नोंद सापडली नाही. माहिती अद्ययावत करणे बाकी."}
+              ? "The supplied village brief names 1 cooperative society and 1 milk dairy as of 1 April 2025. Names and current office confirmation are still pending."
+              : "पुरवलेल्या गाव माहितीत १ एप्रिल २०२५ रोजी सहकारी संस्था ०१ आणि दुग्ध डेअरी ०१ आहेत. नावे आणि सद्य कार्यालय पुष्टी बाकी."}
           </p>
         </section>
         <section className="card" id="places">

@@ -74,12 +74,13 @@ const STEPS: WaterStep[] = [
     id: "tank",
     title: { mr: "पाझर तलाव", en: "Percolation tank" },
     body: {
-      mr: "वर्तमानपत्रांनी पाझर तलाव नोंदवले. हे त्या बातमीचे चित्रण आहे.",
-      en: "Newspapers reported percolation tanks. This draws that report.",
+      mr: "वर्तमानपत्रांनी मोरशेत आणि पळसठिका पाझर तलाव नोंदवले. पुरवलेल्या गाव माहितीत सुरकुलवाडी पाझर तलावही आहे. हे त्या नोंदींचे चित्रण आहे.",
+      en: "Newspapers reported the Morshet and Palasthika percolation tanks. The supplied village brief also names Surkulwadi percolation tank. This draws those records.",
     },
     links: [
       { id: "press-morshet", mr: "मोरशेत पाझर तलाव", en: "Morshet percolation tank" },
       { id: "press-palasthika", mr: "पळसठिका पाझर तलाव", en: "Palasthika percolation tank" },
+      { id: "brief-tanks", mr: "सुरकुलवाडी पाझर तलाव", en: "Surkulwadi percolation tank" },
     ],
   },
   {

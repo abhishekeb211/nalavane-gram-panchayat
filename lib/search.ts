@@ -12,6 +12,7 @@ import {
   SCHEME_GROUPS,
   SCHEME_INTRO,
 } from "./profile";
+import { BRIEF_WATER, BRIEF_WORKS, VILLAGE_BRIEF } from "./village-brief";
 import { STORY_CARDS, STORY_FRAMES, TOURISM_ENTRIES } from "./story";
 import { localeHref } from "./site";
 import type { Locale, SearchHit, SearchType } from "./types";
@@ -300,6 +301,23 @@ export function searchContent(
     });
   }
 
+  const briefHits = [
+    { id: "village-brief", title: VILLAGE_BRIEF.title, body: VILLAGE_BRIEF.intro, href: VILLAGE_BRIEF.href },
+    { id: "brief-water", title: BRIEF_WATER.title, body: BRIEF_WATER.body, href: BRIEF_WATER.href },
+    { id: "brief-works", title: BRIEF_WORKS.title, body: BRIEF_WORKS.body, href: BRIEF_WORKS.href },
+  ];
+  for (const block of briefHits) {
+    const text = hay([block.title.mr, block.title.en, block.body.mr, block.body.en, "सुरकुलवाडी", "surkulwadi"]);
+    if (!hitMatches(text, q)) continue;
+    hits.push({
+      id: block.id,
+      type: block.href.startsWith("/works") ? "work" : "village",
+      title: tx(block.title, locale),
+      snippet: snippet(tx(block.body, locale)),
+      href: localeHref(locale, block.href),
+    });
+  }
+
   for (const block of [...PROFILE_BLOCKS, ...DATED_RECORDS]) {
     const text = hay([block.title.mr, block.title.en, block.body.mr, block.body.en]);
     if (!hitMatches(text, q)) continue;
@@ -338,6 +356,8 @@ export function searchContent(
     SAMRUDDHA_SCHEME.bands.en,
     SAMRUDDHA_SCHEME.item.mr,
     SAMRUDDHA_SCHEME.item.en,
+    SAMRUDDHA_SCHEME.marks.mr,
+    SAMRUDDHA_SCHEME.marks.en,
     SAMRUDDHA_SCHEME.score.mr,
     SAMRUDDHA_SCHEME.score.en,
     "समृद्ध",

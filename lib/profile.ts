@@ -93,8 +93,8 @@ export const PROFILE_BLOCKS: ProfileBlock[] = [
     href: "/village#water",
     title: text("पाणी आणि स्वच्छता", "Water and sanitation"),
     body: text(
-      "जनगणना २०११ मध्ये प्रक्रिया केलेले नळाचे पाणी उपलब्ध म्हणून नोंदले आहे. जल जीवन मिशनची घरगुती नळ जोडणी टक्केवारी आणि स्वच्छ भारत शौचालयांची गाव आकडेवारी सार्वजनिक शोधात सापडली नाही. सद्य आकडे अप्रकाशित आहेत. माहिती अद्ययावत करणे बाकी. दुष्काळातील टँकर ही बातमीची नोंद आहे, योजना आकडा नाही. कार्यालय पडताळणी बाकी.",
-      "Census 2011 recorded treated tap water as available. The Jal Jeevan Mission household tap percentage and Swachh Bharat toilet counts for the village were not found. Current figures are unpublished. Information awaiting update. Tankers during drought are a news note, not a scheme statistic. Office verification is pending.",
+      "जनगणना २०११ मध्ये प्रक्रिया केलेले नळाचे पाणी उपलब्ध म्हणून नोंदले आहे. जल जीवन मिशनची घरगुती नळ जोडणी टक्केवारी आणि स्वच्छ भारत शौचालयांची गाव आकडेवारी सार्वजनिक शोधात सापडली नाही. पुरवलेल्या गाव माहितीतील सद्य पाणी स्थिती खाली स्वतंत्र नोंद म्हणून आहे. दुष्काळातील टँकर ही बातमीची नोंद आहे, योजना आकडा नाही. कार्यालय पडताळणी बाकी.",
+      "Census 2011 recorded treated tap water as available. The Jal Jeevan Mission household tap percentage and Swachh Bharat toilet counts for the village were not found. The current water status from the supplied village brief is in a separate note below. Tankers during drought are a news note, not a scheme statistic. Office verification is pending.",
     ),
   },
   {
@@ -210,6 +210,19 @@ export const SCHEME_GROUPS: { title: LocalText; items: LocalText[] }[] = [
       text("महाराष्ट्र शिष्यवृत्ती योजना. स्थानिक देय रक्कम दिलेली नाही.", "Maharashtra scholarship schemes. No local payment figure is stated."),
     ],
   },
+  {
+    title: text("गाव माहितीतील योजनांची नावे", "Scheme names in the village brief"),
+    items: [
+      text("सलग समतल चर करणे. नाव गाव माहिती नोंदीतील आहे. लाभार्थी संख्या दिलेली नाही.", "Continuous contour trenches. The name is from the village brief. No beneficiary count is stated."),
+      text("नवीन सिमेंट काँक्रीट रस्ते. नाव गाव माहिती नोंदीतील आहे. रक्कम दिलेली नाही.", "New cement-concrete roads. The name is from the village brief. No amount is stated."),
+      text("जुने मातीनाल्यांचे दुरुस्ती करणे व खोलीकरण करणे.", "Repair and deepening of old earthen nalas."),
+      text("सामूहिक शेततळे खोदणे.", "Digging community farm ponds."),
+      text("शेतीसाठी ठिबक सिंचन योजना आणि तुषार सिंचन योजना. स्थानिक लाभार्थी संख्या या नोंदीत नाही.", "Drip and sprinkler irrigation schemes. This brief does not give a local beneficiary count."),
+      text("पशुपालन योजना आणि कुक्कुट पालन योजना.", "Animal-husbandry and poultry schemes."),
+      text("पाणी अडवा पाणी जिरवा योजना.", "Pani Adva Pani Jirva scheme."),
+      text("वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन योजना. काही वाड्यांवर लाईन असली तरी कनेक्शन नसल्याची नोंद आहे.", "A drinking-water pipeline scheme for hamlets. The brief also records missing connections on some hamlet lines."),
+    ],
+  },
 ];
 
 export const SCHEME_INTRO = text(
@@ -308,8 +321,12 @@ export const SAMRUDDHA_SCHEME = {
     "The resolution sets three population bands. One of those bands is 0–2,000. Census 2011 records Nalavane’s population as 1,755, and that figure is already on the village page. This page does not say the department has placed this Gram Panchayat in the 0–2,000 band.",
   ),
   item: text(
-    "अ.क्र. ९.४ प्रत्येक ग्रामपंचायतीला वेबसाइट तयार करून आपली माहिती, ऑनलाइन सेवा, अनुदान, कामे, योजना आणि लाभार्थी प्रसिद्ध करण्यास सांगते.",
-    "Item 9.4 asks each Gram Panchayat to prepare a website and publish its information, online services, grants, works, schemes, and beneficiaries.",
+    "२०२६-२७ च्या प्रश्नपत्रिकेत अ.क्र. १.४ ग्रामपंचायत वेबसाईट आहे. ग्रामपंचायतीने वेबसाईट ठेवावी, सर्वसाधारण माहिती, सेवा-सुविधा, जमा-खर्च, अनुदान, कामे, योजना, लाभार्थी, माहिती अधिकाराने प्रसिद्ध करावयाची माहिती आणि नागरिकांची सनद प्रसिद्ध करावी, आणि ती दरमहा अद्ययावत करावी. या ओळीचे गुण १ आहेत. जुनी छायाचित्र नोंद अ.क्र. ९.४ होती. दोन्ही ओळी या गावाने मिळवलेले गुण नाहीत.",
+    "In the 2026–27 questionnaire, item 1.4 is the Gram Panchayat website. The Gram Panchayat is to keep a website and publish general information, services, receipts and expenditure, grants, works, schemes, beneficiaries, RTI disclosures, and the citizen charter, and to update that information every month. The marks printed for this row are 1. The older photograph used item 9.4. Neither row is a score this village has earned.",
+  ),
+  marks: text(
+    "अभियानाचे एकूण गुण १०० आहेत: सुशासन १५.५, सक्षम पंचायत १०.५, जल समृद्ध स्वच्छ हरितगाव २२.५, रोजगार आजीविका ६, संस्था सक्षमीकरण १५, उपजीविका व सामाजिक न्याय २०, लोकसहभाग ५.५, नाविन्यपूर्ण उपक्रम ५. परिशिष्ट ब मधील बक्षीस रक्कम ठरावातील तक्ता आहे. नळवणेला ती रक्कम मिळाली आहे, असे येथे म्हटलेले नाही.",
+    "The campaign total is 100 marks: good governance 15.5, capable panchayat 10.5, water-rich clean green village 22.5, employment and livelihood 6, institution strengthening 15, livelihood and social justice 20, public participation 5.5, and innovative work 5. The prize amounts in Annexure B are the resolution’s prize table. This page does not say Nalavane has received those amounts.",
   ),
   score: text(
     "या अभियानाखाली या नमुना संकेतस्थळाला गुण दिलेले नाहीत.",

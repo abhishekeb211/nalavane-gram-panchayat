@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PORTAL_NOTES } from "@/lib/service-catalog";
 import { PROFILE_BLOCKS } from "@/lib/profile";
+import { BRIEF_SOURCE, BRIEF_WORKS } from "@/lib/village-brief";
 import {
   archivedNotices,
   currentNotices,
@@ -586,12 +587,17 @@ export async function WorksPage({ status }: { status: string }) {
           <h2>{tx(PROFILE_BLOCKS.find((block) => block.id === "mgnrega")!.title, locale)}</h2>
           <p>{tx(PROFILE_BLOCKS.find((block) => block.id === "mgnrega")!.body, locale)}</p>
         </section>
+        <section className="card" id="brief-works">
+          <h2>{tx(BRIEF_WORKS.title, locale)}</h2>
+          <p>{tx(BRIEF_WORKS.body, locale)}</p>
+          <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(BRIEF_SOURCE, locale)}</p>
+        </section>
         {works.length ? (
           <div className="card-grid three">
             {works.map((work) => <WorkCard key={work.id} work={work} locale={locale} />)}
           </div>
         ) : <EmptyNote kind="work">{copy.noWorks}</EmptyNote>}
-        <UpdatedLine locale={locale} iso="2026-12-16" />
+        <UpdatedLine locale={locale} iso="2026-12-25" />
       </div>
     </div>
   );

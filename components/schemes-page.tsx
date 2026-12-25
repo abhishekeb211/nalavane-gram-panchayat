@@ -65,6 +65,7 @@ export async function SchemesPage() {
           <p>{tx(SAMRUDDHA_SCHEME.until, locale)}</p>
           <p>{tx(SAMRUDDHA_SCHEME.bands, locale)}</p>
           <p>{tx(SAMRUDDHA_SCHEME.item, locale)}</p>
+          <p>{tx(SAMRUDDHA_SCHEME.marks, locale)}</p>
           <p><strong>{tx(SAMRUDDHA_SCHEME.score, locale)}</strong></p>
           <p>
             <ExternalAnchor href={SAMRUDDHA_SCHEME.link}>{SAMRUDDHA_SCHEME.link}</ExternalAnchor>
@@ -103,7 +104,7 @@ export async function SchemesPage() {
           </ExternalAnchor>
         </p>
         <p><a href={localeHref(locale, "/services")}>{locale === "en" ? "Back to services" : "सेवांकडे परत"}</a></p>
-        <UpdatedLine locale={locale} iso="2026-12-18" />
+        <UpdatedLine locale={locale} iso="2026-12-25" />
       </div>
     </div>
   );

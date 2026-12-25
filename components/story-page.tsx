@@ -5,6 +5,7 @@ import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
 import { Breadcrumbs, ExternalAnchor, SourceStatus, UpdatedLine } from "./bits";
 import { MediaFigure } from "./media-figure";
+import { BRIEF_SOURCE, BRIEF_WATER } from "@/lib/village-brief";
 import { WaterJourney } from "./water-journey";
 
 function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
@@ -87,6 +88,11 @@ export async function StoryPage() {
             : "गाव पान आणे पठार दुष्काळी भागात गणले जात असल्याचे आधीच नोंदवते. खालील चित्रपट आणि वर्तमानपत्रे नळवणे ग्रामपंचायत, जुन्नर, पुणे येथील पाणी कहाणी सांगतात. प्रत्येक कार्ड बातमी किंवा व्हिडिओ नोंद आहे, ग्रामपंचायत ठराव नाही. वर्तमानपत्राचा आकडा त्या पत्राचा राहतो."}
         </p>
         <WaterJourney locale={locale} />
+        <section className="card" id="brief-tanks">
+          <h2>{tx(BRIEF_WATER.title, locale)}</h2>
+          <p>{tx(BRIEF_WATER.body, locale)}</p>
+          <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(BRIEF_SOURCE, locale)}</p>
+        </section>
         <p>
           <a href={localeHref(locale, "/tourism")}>{locale === "en" ? "Tourism" : "पर्यटन"}</a>
         </p>
