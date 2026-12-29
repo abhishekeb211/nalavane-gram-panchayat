@@ -1,4 +1,5 @@
 import type { LocalText } from "./types";
+import { BRIEF_SCHEME_ITEMS } from "./village-brief";
 
 const text = (mr: string, en: string): LocalText => ({ mr, en });
 
@@ -212,16 +213,7 @@ export const SCHEME_GROUPS: { title: LocalText; items: LocalText[] }[] = [
   },
   {
     title: text("गाव माहितीतील योजनांची नावे", "Scheme names in the village brief"),
-    items: [
-      text("सलग समतल चर करणे. नाव गाव माहिती नोंदीतील आहे. लाभार्थी संख्या दिलेली नाही.", "Continuous contour trenches. The name is from the village brief. No beneficiary count is stated."),
-      text("नवीन सिमेंट काँक्रीट रस्ते. नाव गाव माहिती नोंदीतील आहे. रक्कम दिलेली नाही.", "New cement-concrete roads. The name is from the village brief. No amount is stated."),
-      text("जुने मातीनाल्यांचे दुरुस्ती करणे व खोलीकरण करणे.", "Repair and deepening of old earthen nalas."),
-      text("सामूहिक शेततळे खोदणे.", "Digging community farm ponds."),
-      text("शेतीसाठी ठिबक सिंचन योजना आणि तुषार सिंचन योजना. स्थानिक लाभार्थी संख्या या नोंदीत नाही.", "Drip and sprinkler irrigation schemes. This brief does not give a local beneficiary count."),
-      text("पशुपालन योजना आणि कुक्कुट पालन योजना.", "Animal-husbandry and poultry schemes."),
-      text("पाणी अडवा पाणी जिरवा योजना.", "Pani Adva Pani Jirva scheme."),
-      text("वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन योजना. काही वाड्यांवर लाईन असली तरी कनेक्शन नसल्याची नोंद आहे.", "A drinking-water pipeline scheme for hamlets. The brief also records missing connections on some hamlet lines."),
-    ],
+    items: BRIEF_SCHEME_ITEMS,
   },
 ];
 

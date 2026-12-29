@@ -1,7 +1,7 @@
 [
   {
     "id": "painted-office-boards-sarpanch-gramsevak",
-    "file": "45.jpeg",
+    "file": "photos/45.jpeg",
     "kind": "office-board",
     "whatItIs": "Photograph of two painted boards hanging in the Gram Panchayat office at Nalavane. One is titled सरपंच कालावधी and the other ग्रामसेवक कालावधी. This is a photograph of the painted office board. It is not a certified current list and it is not the December 2026 office-bearer list.",
     "whatIsVisible": "Two green-framed boards on a wall. Both are headed ग्रामपंचायत कार्यालय नळवणे and ता. जुन्नर जि. पुणे. The left board is सरपंच कालावधी, with columns क्र., नाव and वर्ष, and twelve rows. The year heading sits over two columns, read here as from and to. Rows 2 to 11 use a ditto mark where the first row has श्री. Row 12 begins with सौ. A dash is painted in the last end-year cell. The right board is ग्रामसेवक कालावधी, with columns क्र., ग्रामसेवकाचे नाव, पासून and पर्यंत, and nineteen rows. स्थापना and २४-३-१९६६ are painted in the top corners. Rows 2 to 19 use a ditto mark. The last पर्यंत cell is a dash. Names and years that could not be read are stored as empty strings. The gram sevak day-month-year glyphs are small; only the first from-date and the last from-date were clear.",
@@ -60,7 +60,7 @@
   },
   {
     "id": "samruddha-questionnaire-row-9-4-photo",
-    "file": "WhatsApp Image 2026-12-18 at 12.04.56.jpeg",
+    "file": "photos/WhatsApp Image 2026-12-18 at 12.04.56.jpeg",
     "kind": "resolution",
     "whatItIs": "Photograph of one printed questionnaire row, serial ९.४, headed ग्रामपंचायत वेबसाईट. It states what a gram panchayat website is to contain. It is not a score this village has earned.",
     "whatIsVisible": "A table with columns अ.क्र., अभियान कालावधीपर्यंत करावयाच्या कामाचा तपशील, उद्दिष्ट्ये, साध्य, कार्यवाहीचे स्वरूप and गुण. The full row is ९.४. The top edge shows only the end of the previous row, about complaints on CP GRAM, the PG portal and the Meri Panchayat app; that fragment is not a complete row. The गुण cell prints १ as the marks for this questionnaire row. Nothing on the photograph says Nalavane has earned that mark.",
@@ -80,7 +80,7 @@
   },
   {
     "id": "gr-musampa-2026-399",
-    "file": ".मुख्यमंत्री समृद्ध अभियान 202627 gr.pdf",
+    "file": "pdfs/मुख्यमंत्री समृद्ध अभियान 202627 gr.pdf",
     "kind": "resolution",
     "whatItIs": "Maharashtra government resolution of the Rural Development Department on the Mukhyamantri Samruddha Panchayat Raj Abhiyan for 2026–27. The file is 26 pages. Only the opening decision and the digital signature are clear enough to record. The annexure text is not transcribed from this file.",
     "whatIsVisible": "The opening pages identify the Rural Development Department, resolution मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, dated 11 October 2026. The campaign for 2026–27 runs from the date of the resolution through 31 March 2027. Participating gram panchayats are grouped as population 0–2000, 2001–5000, and above 5000. The digital signature block reads PRASHANT VINAYAKRAO PATIL, Rural Development Department, signed 2026-10-11 12:00:51 +05:30. The resolution code is 202610111015251820. Two earlier resolutions are cited with readable numbers: मुसपंअ-२०२५/प्र.क्र.152, E-1123057/यो-11, 06.08.2025, and मुसपंअ-२०२५/प्र.क्र.152, E-1266333/यो-11, 13 May 2026. Text extraction of the later pages is garbled, so no annexure wording is taken from those pages.",
@@ -103,14 +103,14 @@
         "signedAt": "2026-10-11 12:00:51 +05:30"
       },
       "code": "202610111015251820",
-      "annexure": "Not transcribed from this PDF. Questionnaire row ९.४ is recorded from the photograph WhatsApp Image 2026-12-18 at 12.04.56.jpeg."
+      "annexure": "Not transcribed from this PDF. Questionnaire row ९.४ is recorded from the photograph photos/WhatsApp Image 2026-12-18 at 12.04.56.jpeg."
     },
     "source": "Government resolution PDF, Rural Development Department, Maharashtra",
     "date": "2026-10-11"
   },
   {
     "id": "junnar-taluka-road-map-punediary",
-    "file": "WhatsApp Image 2026-12-18 at 09.22.16.jpeg",
+    "file": "photos/WhatsApp Image 2026-12-18 at 09.22.16.jpeg",
     "kind": "map",
     "whatItIs": "A printed road map of Junnar taluka, photographed or scanned with a large watermark.",
     "whatIsVisible": "An orange taluka outline with roads and a few blue water bodies. जुन्नर is lettered near the centre. Malsej Ghat is labelled in English on the western side. A pale watermark www.punediary.com runs across the middle. Village names are printed on the map and are not copied out here. The image was not copied anywhere else.",

@@ -104,7 +104,7 @@ export async function SchemesPage() {
           </ExternalAnchor>
         </p>
         <p><a href={localeHref(locale, "/services")}>{locale === "en" ? "Back to services" : "सेवांकडे परत"}</a></p>
-        <UpdatedLine locale={locale} iso="2026-12-25" />
+        <UpdatedLine locale={locale} iso="2026-12-29" />
       </div>
     </div>
   );

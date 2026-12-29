@@ -1,20 +1,20 @@
 # Image & Glimpse Catalog for Nalavane Gram Panchayat Website
 
-Records for every clipping, frame, thumbnail, and transcript are in `records/media.json`. Transcript text is also in `transcripts/` and `records/transcripts.json`.
+Records for every clipping, frame, thumbnail, and transcript are in `records/media.json`. Transcript text is also in `transcripts/`.
 
 ## 1. Newspaper Clippings (Existing Workspace Assets)
 
 | File | Publication & Date | Headline / Subject | Suggested Website Section |
 | :--- | :--- | :--- | :--- |
-| `WhatsApp Image 2026-12-17 at 10.49.08 (1).jpeg` | Punyanagari (12/12/2026, page 3, Pimpri Chinchwad) | नळवणेत चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम — Shri Kulswami Khanderaya temple, 20th renovation anniversary and gold kalash on Champashashthi, 15 Dec 2026 | Culture & Temples / Events |
-| `WhatsApp Image 2026-12-17 at 10.49.08.jpeg` | Punyanagari (21/11/2026, page 2, Pimpri Chinchwad) | नळवणेतील शेतकऱ्यांना ठिबक सिंचन संचांचे वाटप — drip and sprinkler sets for 33 farmers through Lupin Foundation | Agriculture & Development |
-| `WhatsApp Image 2026-12-17 at 10.49.09 (1).jpeg` | Pudhari, Pune Gramin (28/06/2026, page 3) | मोरशेत पाझर तलावाचे खोलीकरण — see corrected storage figures below | Water Conservation / Jalyukta |
-| `WhatsApp Image 2026-12-17 at 10.49.09.jpeg` | Newspaper clipping; masthead not read. Dateline begins बेल्हे, ता. २० | नळवण्यातील शेतकऱ्यांना ठिबक, तुषार सिंचन संच — Lupin Foundation and Whirlpool of India, 80% CSR / 20% farmer, 33 farmers | Agriculture & CSR Partnerships |
-| `WhatsApp Image 2026-12-17 at 10.49.10.jpeg` | Pudhari, Pune Gramin (28/06/2026, page 3) | पळसठिका तलावाची क्षमता वाढणार — about 6.5 acres, average 5 feet deeper, about 2.25 crore litres, about 1,900 truckloads of silt and soil | Water Conservation / Jalyukta |
+| `clippings/WhatsApp Image 2026-12-17 at 10.49.08 (1).jpeg` | Punyanagari (12/12/2026, page 3, Pimpri Chinchwad) | नळवणेत चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम — Shri Kulswami Khanderaya temple, 20th renovation anniversary and gold kalash on Champashashthi, 15 Dec 2026 | Culture & Temples / Events |
+| `clippings/WhatsApp Image 2026-12-17 at 10.49.08.jpeg` | Punyanagari (21/11/2026, page 2, Pimpri Chinchwad) | नळवणेतील शेतकऱ्यांना ठिबक सिंचन संचांचे वाटप — drip and sprinkler sets for 33 farmers through Lupin Foundation | Agriculture & Development |
+| `clippings/WhatsApp Image 2026-12-17 at 10.49.09 (1).jpeg` | Pudhari, Pune Gramin (28/06/2026, page 3) | मोरशेत पाझर तलावाचे खोलीकरण — see corrected storage figures below | Water Conservation / Jalyukta |
+| `clippings/WhatsApp Image 2026-12-17 at 10.49.09.jpeg` | Newspaper clipping; masthead not read. Dateline begins बेल्हे, ता. २० | नळवण्यातील शेतकऱ्यांना ठिबक, तुषार सिंचन संच — Lupin Foundation and Whirlpool of India, 80% CSR / 20% farmer, 33 farmers | Agriculture & CSR Partnerships |
+| `clippings/WhatsApp Image 2026-12-17 at 10.49.10.jpeg` | Pudhari, Pune Gramin (28/06/2026, page 3) | पळसठिका तलावाची क्षमता वाढणार — about 6.5 acres, average 5 feet deeper, about 2.25 crore litres, about 1,900 truckloads of silt and soil | Water Conservation / Jalyukta |
 
 ### Morshet storage — corrected from the Pudhari clipping
 
-The older catalog line said the Morshet tank stores 11 crore litres. That is not what the lead of `WhatsApp Image 2026-12-17 at 10.49.09 (1).jpeg` says.
+The older catalog line said the Morshet tank stores 11 crore litres. That is not what the lead of `clippings/WhatsApp Image 2026-12-17 at 10.49.09 (1).jpeg` says.
 
 Read from that clipping:
 
@@ -29,10 +29,10 @@ Read from that clipping:
 
 - **Video 1 (`x8NpiIChmvg` — Jalyukta Nalavane):**
   - Thumbnail: `media/x8NpiIChmvg.webp` — five schoolgirls in blue check uniforms planting a sapling; credit line ग्रामपंचायत नळवणे SB Production Pvt. Ltd.
-  - Glimpses: `media/video-1-glimpses/`. Only two different pictures are in the folder. `glimpse_01_0s.jpg` is a black frame. `glimpse_02_149s.jpg` through `glimpse_08_1046s.jpg` are the same JPEG: a misty tank, trees standing in the water, a stone embankment, and green hills, with the same credit line.
+  - Glimpses: `media/video-1-glimpses/`. Only two unique pictures were extracted: `glimpse_01_0s.jpg` (black frame) and `glimpse_02_149s.jpg` (a misty tank, trees standing in the water, a stone embankment, and green hills, with the same credit line). Byte-identical duplicate copies `glimpse_03_299s.jpg` through `glimpse_08_1046s.jpg` were removed.
 - **Video 2 (`ihWR7TjF5JQ` — Lokmat Sarpanch of the Year):**
   - Thumbnail: `media/ihWR7TjF5JQ.webp` — wide view of the लोकमत सरपंच stage.
-  - Glimpses: `media/video-2-glimpses/`. `glimpse_08_56s.jpg` is the same JPEG as `glimpse_07_48s.jpg`.
+  - Glimpses: `media/video-2-glimpses/` (`glimpse_01_0s.jpg` through `glimpse_07_48s.jpg`). Byte-identical duplicate `glimpse_08_56s.jpg` (same as `glimpse_07_48s.jpg`) was removed.
 
 ### What each glimpse shows
 
@@ -40,12 +40,7 @@ Video 1, `x8NpiIChmvg`:
 
 - `glimpse_01_0s.jpg` — a black frame; no scene and no writing.
 - `glimpse_02_149s.jpg` — misty percolation tank in green hills, trees in the water, stone-faced bund, credit ग्रामपंचायत नळवणे SB Production Pvt. Ltd.
-- `glimpse_03_299s.jpg` — same picture as `glimpse_02_149s.jpg` (identical file bytes).
-- `glimpse_04_448s.jpg` — same picture as `glimpse_02_149s.jpg`.
-- `glimpse_05_598s.jpg` — same picture as `glimpse_02_149s.jpg`.
-- `glimpse_06_747s.jpg` — same picture as `glimpse_02_149s.jpg`.
-- `glimpse_07_897s.jpg` — same picture as `glimpse_02_149s.jpg`.
-- `glimpse_08_1046s.jpg` — same picture as `glimpse_02_149s.jpg`.
+- `glimpse_03_299s.jpg` through `glimpse_08_1046s.jpg` — removed; were byte-identical duplicates of `glimpse_02_149s.jpg`.
 
 Video 2, `ihWR7TjF5JQ`. The frames do not print a person’s name. The YouTube title names Tushar Deshmukh of Nalavane.
 
@@ -56,4 +51,4 @@ Video 2, `ihWR7TjF5JQ`. The frames do not print a person’s name. The YouTube t
 - `glimpse_05_32s.jpg` — the man in pink walks up carrying an orange shawl while others clap.
 - `glimpse_06_40s.jpg` — the orange shawl is placed over his shoulders as the certificate is exchanged.
 - `glimpse_07_48s.jpg` — he stands in the shawl, holding the certificate and a trophy, facing a man in white.
-- `glimpse_08_56s.jpg` — same picture as `glimpse_07_48s.jpg`.
+- `glimpse_08_56s.jpg` — removed; was a byte-identical duplicate of `glimpse_07_48s.jpg`.

@@ -302,12 +302,36 @@ export function searchContent(
   }
 
   const briefHits = [
-    { id: "village-brief", title: VILLAGE_BRIEF.title, body: VILLAGE_BRIEF.intro, href: VILLAGE_BRIEF.href },
-    { id: "brief-water", title: BRIEF_WATER.title, body: BRIEF_WATER.body, href: BRIEF_WATER.href },
-    { id: "brief-works", title: BRIEF_WORKS.title, body: BRIEF_WORKS.body, href: BRIEF_WORKS.href },
+    {
+      id: "village-brief",
+      title: VILLAGE_BRIEF.title,
+      body: VILLAGE_BRIEF.intro,
+      extra: [
+        ...VILLAGE_BRIEF.facts.flatMap((fact) => [fact.mr, fact.en]),
+        VILLAGE_BRIEF.conflicts.mr,
+        VILLAGE_BRIEF.conflicts.en,
+        VILLAGE_BRIEF.page5.mr,
+        VILLAGE_BRIEF.page5.en,
+      ],
+      href: VILLAGE_BRIEF.href,
+    },
+    {
+      id: "brief-water",
+      title: BRIEF_WATER.title,
+      body: BRIEF_WATER.body,
+      extra: [BRIEF_WATER.hamlets.mr, BRIEF_WATER.hamlets.en],
+      href: BRIEF_WATER.href,
+    },
+    {
+      id: "brief-works",
+      title: BRIEF_WORKS.title,
+      body: BRIEF_WORKS.body,
+      extra: [],
+      href: BRIEF_WORKS.href,
+    },
   ];
   for (const block of briefHits) {
-    const text = hay([block.title.mr, block.title.en, block.body.mr, block.body.en, "सुरकुलवाडी", "surkulwadi"]);
+    const text = hay([block.title.mr, block.title.en, block.body.mr, block.body.en, ...block.extra, "सुरकुलवाडी", "surkulwadi"]);
     if (!hitMatches(text, q)) continue;
     hits.push({
       id: block.id,

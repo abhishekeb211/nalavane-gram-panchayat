@@ -43,8 +43,8 @@
     "distance": null,
     "source": { "mr": "जनगणना / सार्वजनिक निर्देशिका", "en": "Census / public directories" },
     "detail": {
-      "mr": "गावात प्राथमिक आरोग्य केंद्र नाही. जवळचे केंद्र १० कि.मी. पेक्षा दूर. ऑनलाइन उपकेंद्र नोंद सापडली नाही, म्हणून उपकेंद्र गृहीत धरलेले नाही. आरोग्य शिबिरे होतात.",
-      "en": "No primary health centre in the village. The nearest centre is more than 10 km away. No online sub-centre record was found, so a sub-centre is not assumed. Health camps are held."
+      "mr": "गावात प्राथमिक आरोग्य केंद्र नाही. जवळचे केंद्र १० कि.मी. पेक्षा दूर. ऑनलाइन उपकेंद्र नोंद सापडली नाही, म्हणून उपकेंद्र गृहीत धरलेले नाही. आरोग्य शिबिरे होतात. पुरवलेल्या गाव माहितीतल्या पान ५ च्या छायाचित्रित नमुन्यावर आरोग्यकेंद्र 'आहे' असे छापले आहे; हा फरक कार्यालय पडताळणीत तपासावा.",
+      "en": "No primary health centre in the village. The nearest centre is more than 10 km away. No online sub-centre record was found, so a sub-centre is not assumed. Health camps are held. The photographed page-5 form in the supplied village brief marks आरोग्यकेंद्र present; office verification should resolve this difference."
     },
     "status": "published",
     "updatedAt": "2011",
@@ -111,8 +111,8 @@
     "distance": null,
     "source": { "mr": "गावाची संक्षिप्त माहिती – नळवणे, १ एप्रिल २०२५", "en": "Village brief Nalavane, 1 April 2025" },
     "detail": {
-      "mr": "सहकारी संस्था ०१. दुग्ध डेअरी ०१. पतसंस्था ००. नावे दिलेली नाहीत. कार्यालय पडताळणी बाकी.",
-      "en": "Cooperative societies 1. Milk dairies 1. Credit societies 0. Names are not given. Office verification pending."
+      "mr": "सहकारी संस्था ०१. दुग्ध डेअरी ०१. पतसंस्था ००. नावे दिलेली नाहीत. पान ५ च्या छायाचित्रित नमुन्यावर दुध संस्था 'नाही' असे छापले आहे. कार्यालय पडताळणी बाकी.",
+      "en": "Cooperative societies 1. Milk dairies 1. Credit societies 0. Names are not given. The photographed page-5 form marks milk society as no. Office verification pending."
     },
     "status": "published",
     "updatedAt": "2025-04-01",
@@ -128,11 +128,11 @@
     "distance": null,
     "source": { "mr": "गावाची संक्षिप्त माहिती – नळवणे", "en": "Village brief Nalavane" },
     "detail": {
-      "mr": "हातपंप संख्या ११, यांपैकी ७ बंद आहेत. पाण्याची पातळी खोल गेल्याने बंद आहेत. देशमुखवस्ती, मोलदरा, नवलेवाडी येथे नळ बंद आहेत आणि गावठाण हि हातपंप चालू आहेत, असे या नोंदीत आहे. काही वाड्यांवर पाईपलाईन असली तरी कनेक्शन नसल्यामुळे पाणी वापरण्यास अडचणी येत आहेत. ही चालू नळ योजना म्हणून वाचू नये. कार्यालय पडताळणी बाकी.",
-      "en": "Handpumps: 11, of which 7 are closed because the water table has fallen. The brief also says taps are closed at Deshmukh vasti, Moldara, and Navlewadi, and that Gaothan handpumps are working. Some hamlet pipelines are laid, but missing connections obstruct use. This is not to be read as a working tap scheme. Office verification pending."
+      "mr": "हातपंप संख्या ११, यांपैकी ७ पाण्याची पातळी खोल गेल्याने बंद आहेत. देशमुखवस्ती, मोलदरा, नवलेवाडी आणि गावठाण येथील हातपंप चालू आहेत, असे या नोंदीत आहे. काही वाड्यांवर नवीन HDP पाईपलाईन असली तरी अंतर्गत पाईपलाईन व नळ कनेक्शन नसल्यामुळे पाणी वापरण्यास अडचणी येत आहेत. ही चालू नळ योजना म्हणून वाचू नये. कार्यालय पडताळणी बाकी.",
+      "en": "Handpumps: 11, of which 7 are closed because the water table has fallen. The brief says handpumps at Deshmukh vasti, Moldara, Navlewadi, and Gaothan are working. Some hamlets have new HDPE pipeline laid, but missing internal pipeline and tap connections obstruct use. This is not to be read as a working tap scheme. Office verification pending."
     },
     "status": "published",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-29",
     "approver": ""
   }
 ]
