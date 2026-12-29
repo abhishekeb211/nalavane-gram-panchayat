@@ -12,22 +12,26 @@ export type VillagePhoto = {
   alt: string;
 };
 
-const ink = {
+const stroke24 = {
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.8,
+  strokeWidth: 1.75,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
 
-const sahyadri = {
-  deep: "#064E3B",
-  green: "#047857",
-  teal: "#14B8A6",
-  water: "#0369A1",
-  amber: "#F59E0B",
-  earth: "#B45309",
-  paper: "#F8FAF9",
+const stroke64 = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2.25,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+const accent = {
+  fill: "var(--teal)",
+  fillOpacity: 0.28,
+  stroke: "none",
 } as const;
 
 function IconFrame({ className, children }: { className?: string; children: ReactNode }) {
@@ -150,7 +154,7 @@ export function HeroLandscape({
 }
 
 function DocumentSheet() {
-  return <rect {...ink} x="6" y="3" width="12" height="18" rx="1.5" />;
+  return <rect {...stroke24} x="6" y="3" width="12" height="18" rx="1.5" />;
 }
 
 function Sprout({ at }: { at: "page" | "folder" }) {
@@ -159,9 +163,9 @@ function Sprout({ at }: { at: "page" | "folder" }) {
   const right = at === "page" ? "M12 14 14.8 11.1" : "M12 13.5 14.4 11.2";
   return (
     <>
-      <path {...ink} d={stem} />
-      <path {...ink} d={left} />
-      <path {...ink} d={right} />
+      <path {...stroke24} d={stem} />
+      <path {...stroke24} d={left} />
+      <path {...stroke24} d={right} />
     </>
   );
 }
@@ -171,83 +175,94 @@ export function ServiceIcon({ id, className }: { id: string; className?: string 
     case "birth-certificate":
       return (
         <IconFrame className={className}>
+          <path {...accent} d="M12 14.8c-1.8-.2-2.8-1.2-2.9-2.4 1.4.3 2.2 1 2.9 1.9.7-.9 1.5-1.6 2.9-1.9-.1 1.2-1.1 2.2-2.9 2.4z" />
           <DocumentSheet />
-          <path {...ink} d="M14 3.4V8h4.4" />
+          <path {...stroke24} d="M14 3.4V8h4.4" />
           <Sprout at="page" />
         </IconFrame>
       );
     case "death-certificate":
       return (
         <IconFrame className={className}>
+          <circle {...accent} cx="12" cy="13.5" r="2.15" />
           <DocumentSheet />
-          <path {...ink} d="M14 3.4V8h4.4" />
-          <circle {...ink} cx="12" cy="13.5" r="2.15" />
-          <path {...ink} d="M9.2 17.5h5.6" />
+          <path {...stroke24} d="M14 3.4V8h4.4" />
+          <circle {...stroke24} cx="12" cy="13.5" r="2.15" />
+          <path {...stroke24} d="M9.2 17.5h5.6" />
         </IconFrame>
       );
     case "marriage-registration":
       return (
         <IconFrame className={className}>
-          <circle {...ink} cx="8" cy="6.6" r="1.85" />
-          <circle {...ink} cx="16" cy="6.6" r="1.85" />
-          <path {...ink} d="M5 19.2c.3-6 1.35-9.2 2.55-9.2s2.2 3.2 2.55 9.2" />
-          <path {...ink} d="M13.9 19.2c.3-6 1.35-9.2 2.55-9.2s2.2 3.2 2.55 9.2" />
+          <circle {...accent} cx="12" cy="12.4" r="2.1" />
+          <circle {...stroke24} cx="8" cy="6.6" r="1.85" />
+          <circle {...stroke24} cx="16" cy="6.6" r="1.85" />
+          <path {...stroke24} d="M5 19.2c.3-6 1.35-9.2 2.55-9.2s2.2 3.2 2.55 9.2" />
+          <path {...stroke24} d="M13.9 19.2c.3-6 1.35-9.2 2.55-9.2s2.2 3.2 2.55 9.2" />
+          <path {...stroke24} d="M10.4 12.2c.6.8 1.1 1.2 1.6 1.2s1-.4 1.6-1.2" />
         </IconFrame>
       );
     case "no-dues":
       return (
         <IconFrame className={className}>
-          <rect {...ink} x="6" y="5.4" width="12" height="14.4" rx="1.4" />
-          <path {...ink} d="M9.2 5.5V4.2a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1v1.3" />
-          <path {...ink} d="M8.8 12.5 11 14.7 15.5 9.8" />
+          <path {...accent} d="M9.1 12.6 11 14.5 15.2 10.1 16.2 11.1 11 16.4 8.1 13.6z" />
+          <rect {...stroke24} x="6" y="5.4" width="12" height="14.4" rx="1.4" />
+          <path {...stroke24} d="M9.2 5.5V4.2a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1v1.3" />
+          <path {...stroke24} d="M8.8 12.5 11 14.7 15.5 9.8" />
         </IconFrame>
       );
     case "namuna-8":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M3.8 11.2 12 4.2l8.2 7" />
-          <path {...ink} d="M6.4 10.5V19.6h11.2V10.5" />
-          <path {...ink} d="M10.7 19.6v-4.5h2.6v4.5" />
+          <path {...accent} d="M10.7 15.1h2.6v4.5h-2.6z" />
+          <path {...stroke24} d="M3.8 11.2 12 4.2l8.2 7" />
+          <path {...stroke24} d="M6.4 10.5V19.6h11.2V10.5" />
+          <path {...stroke24} d="M10.7 19.6v-4.5h2.6v4.5" />
         </IconFrame>
       );
     case "niradhar":
       return (
         <IconFrame className={className}>
-          <circle {...ink} cx="12" cy="6.3" r="2.05" />
-          <path {...ink} d="M12 8.7v5.2" />
-          <path {...ink} d="M8.2 12.2h7.6" />
-          <path {...ink} d="M12 13.9 9.3 19.5" />
-          <path {...ink} d="M12 13.9 14.7 19.5" />
+          <circle {...accent} cx="12" cy="6.3" r="2.05" />
+          <circle {...stroke24} cx="12" cy="6.3" r="2.05" />
+          <path {...stroke24} d="M12 8.7v5.2" />
+          <path {...stroke24} d="M8.2 12.2h7.6" />
+          <path {...stroke24} d="M12 13.9 9.3 19.5" />
+          <path {...stroke24} d="M12 13.9 14.7 19.5" />
         </IconFrame>
       );
     case "bpl":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M12 19.2V10.4" />
-          <path {...ink} d="M12 15.4c-2.8-.1-4.4-1.5-4.6-3.3 2.2.5 3.6 1.5 4.6 2.7" />
-          <path {...ink} d="M12 12.8c2.6-.2 4.2-1.6 4.4-3.4-2 .5-3.4 1.5-4.4 2.8" />
-          <path {...ink} d="M7.6 19.5h8.8" />
+          <path {...accent} d="M12 15.4c-2.8-.1-4.4-1.5-4.6-3.3 2.2.5 3.6 1.5 4.6 2.7z" />
+          <path {...stroke24} d="M12 19.2V10.4" />
+          <path {...stroke24} d="M12 15.4c-2.8-.1-4.4-1.5-4.6-3.3 2.2.5 3.6 1.5 4.6 2.7" />
+          <path {...stroke24} d="M12 12.8c2.6-.2 4.2-1.6 4.4-3.4-2 .5-3.4 1.5-4.4 2.8" />
+          <path {...stroke24} d="M7.6 19.5h8.8" />
         </IconFrame>
       );
     case "local-certificates":
       return (
         <IconFrame className={className}>
-          <rect {...ink} x="4.2" y="3.2" width="11.2" height="13.4" rx="1.2" />
-          <rect {...ink} x="8.4" y="7.2" width="11.2" height="13.4" rx="1.2" />
+          <rect {...accent} x="8.4" y="7.2" width="11.2" height="13.4" rx="1.2" />
+          <rect {...stroke24} x="4.2" y="3.2" width="11.2" height="13.4" rx="1.2" />
+          <rect {...stroke24} x="8.4" y="7.2" width="11.2" height="13.4" rx="1.2" />
         </IconFrame>
       );
     case "schemes":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M4 8.6h5.1l1.4-2.3h8.6a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.6z" />
+          <path {...accent} d="M12 14.2c-1.6-.2-2.5-1.1-2.6-2.2 1.2.2 2 .9 2.6 1.7.6-.8 1.4-1.5 2.6-1.7-.1 1.1-1 2-2.6 2.2z" />
+          <path {...stroke24} d="M4 8.6h5.1l1.4-2.3h8.6a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.6z" />
           <Sprout at="folder" />
         </IconFrame>
       );
     default:
       return (
         <IconFrame className={className}>
+          <path {...accent} d="M14 3.4 18.4 8H14z" />
           <DocumentSheet />
-          <path {...ink} d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" />
+          <path {...stroke24} d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" />
         </IconFrame>
       );
   }
@@ -264,56 +279,62 @@ export function StatIcon({
     case "people":
       return (
         <IconFrame className={className}>
-          <circle {...ink} cx="12" cy="6.2" r="1.9" />
-          <path {...ink} d="M9.4 19.2c.35-5.4 1.25-9.2 2.6-9.2s2.25 3.8 2.6 9.2" />
-          <circle {...ink} cx="6.4" cy="9.6" r="1.35" />
-          <path {...ink} d="M4.2 19.2c.25-4.6 1-6.6 2.05-6.6s1.8 2 2.05 6.6" />
-          <circle {...ink} cx="17.6" cy="9.6" r="1.35" />
-          <path {...ink} d="M15.5 19.2c.25-4.6 1-6.6 2.05-6.6s1.8 2 2.05 6.6" />
+          <circle {...accent} cx="12" cy="6.2" r="1.9" />
+          <circle {...stroke24} cx="12" cy="6.2" r="1.9" />
+          <path {...stroke24} d="M9.4 19.2c.35-5.4 1.25-9.2 2.6-9.2s2.25 3.8 2.6 9.2" />
+          <circle {...stroke24} cx="6.4" cy="9.6" r="1.35" />
+          <path {...stroke24} d="M4.2 19.2c.25-4.6 1-6.6 2.05-6.6s1.8 2 2.05 6.6" />
+          <circle {...stroke24} cx="17.6" cy="9.6" r="1.35" />
+          <path {...stroke24} d="M15.5 19.2c.25-4.6 1-6.6 2.05-6.6s1.8 2 2.05 6.6" />
         </IconFrame>
       );
     case "tanks":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M6.2 14.2C7.5 10.6 9.3 8.8 12 8.8s4.5 1.8 5.8 5.4" />
-          <path {...ink} d="M3.8 14.2h16.4" />
-          <path {...ink} d="M5.2 14.4c.7 2.8 3 4.4 6.8 4.4s6.1-1.6 6.8-4.4" />
+          <ellipse {...accent} cx="12" cy="15.6" rx="5.4" ry="2.2" />
+          <path {...stroke24} d="M6.2 14.2C7.5 10.6 9.3 8.8 12 8.8s4.5 1.8 5.8 5.4" />
+          <path {...stroke24} d="M3.8 14.2h16.4" />
+          <path {...stroke24} d="M5.2 14.4c.7 2.8 3 4.4 6.8 4.4s6.1-1.6 6.8-4.4" />
         </IconFrame>
       );
     case "irrigation":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M3.5 7.4h17" />
-          <path {...ink} d="M8 7.4v3" />
-          <path {...ink} d="M16 7.4v3" />
-          <path fill="currentColor" d="M8 12.3c.9 0 1.55.8 1.55 1.65 0 1.2-1.55 2.6-1.55 2.6S6.45 15.15 6.45 13.95c0-.85.65-1.65 1.55-1.65z" />
-          <path fill="currentColor" d="M16 12.3c.9 0 1.55.8 1.55 1.65 0 1.2-1.55 2.6-1.55 2.6s-1.55-1.4-1.55-2.6c0-.85.65-1.65 1.55-1.65z" />
+          <path {...accent} d="M8 12.4c.85 0 1.45.75 1.45 1.55 0 1.1-1.45 2.45-1.45 2.45S6.55 15.05 6.55 13.95c0-.8.6-1.55 1.45-1.55z" />
+          <path {...stroke24} d="M3.5 7.4h17" />
+          <path {...stroke24} d="M8 7.4v3" />
+          <path {...stroke24} d="M16 7.4v3" />
+          <path {...stroke24} d="M8 12.3c.9 0 1.55.8 1.55 1.65 0 1.2-1.55 2.6-1.55 2.6S6.45 15.15 6.45 13.95c0-.85.65-1.65 1.55-1.65z" />
+          <path {...stroke24} d="M16 12.3c.9 0 1.55.8 1.55 1.65 0 1.2-1.55 2.6-1.55 2.6s-1.55-1.4-1.55-2.6c0-.85.65-1.65 1.55-1.65z" />
         </IconFrame>
       );
     case "soil":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M4.5 5.8h15v13.2h-15z" />
-          <path {...ink} d="M4.5 10.2c2.6 1 4.4-.6 7 .4 2.4.9 4.2-.7 5.6.2 1.2.7 1.8.8 2.4.3" />
-          <path {...ink} d="M4.5 14.6c2.4.8 4.6-.7 7.2.3 2.4.9 4.3-.5 5.8.2.8.4 1.4.5 2 .2" />
+          <path {...accent} d="M4.7 10.4c2.5.9 4.3-.5 6.8.4 2.3.8 4.1-.6 5.5.2 1.1.6 1.7.7 2.3.3v3.1c-2.4.8-4.6-.7-7.2.3-2.4.9-4.3-.5-5.8.2-.8.4-1.4.5-1.6.2z" />
+          <path {...stroke24} d="M4.5 5.8h15v13.2h-15z" />
+          <path {...stroke24} d="M4.5 10.2c2.6 1 4.4-.6 7 .4 2.4.9 4.2-.7 5.6.2 1.2.7 1.8.8 2.4.3" />
+          <path {...stroke24} d="M4.5 14.6c2.4.8 4.6-.7 7.2.3 2.4.9 4.3-.5 5.8.2.8.4 1.4.5 2 .2" />
         </IconFrame>
       );
     case "crop":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M6.6 18.6V12" />
-          <path {...ink} d="M12 18.6V8.6" />
-          <path {...ink} d="M17.4 18.6V11.4" />
-          <path {...ink} d="M12 13c-2.2-.2-3.4-1.4-3.5-2.8 1.6.3 2.6 1.2 3.5 2.2" />
-          <path {...ink} d="M12 11.4c2-.3 3.2-1.4 3.3-2.8-1.5.4-2.5 1.2-3.3 2.2" />
-          <path {...ink} d="M4.6 18.8h14.8" />
+          <path {...accent} d="M12 13c-2.2-.2-3.4-1.4-3.5-2.8 1.6.3 2.6 1.2 3.5 2.2z" />
+          <path {...stroke24} d="M6.6 18.6V12" />
+          <path {...stroke24} d="M12 18.6V8.6" />
+          <path {...stroke24} d="M17.4 18.6V11.4" />
+          <path {...stroke24} d="M12 13c-2.2-.2-3.4-1.4-3.5-2.8 1.6.3 2.6 1.2 3.5 2.2" />
+          <path {...stroke24} d="M12 11.4c2-.3 3.2-1.4 3.3-2.8-1.5.4-2.5 1.2-3.3 2.2" />
+          <path {...stroke24} d="M4.6 18.8h14.8" />
         </IconFrame>
       );
     case "pin":
       return (
         <IconFrame className={className}>
-          <path {...ink} d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
-          <circle {...ink} cx="12" cy="11" r="2" />
+          <circle {...accent} cx="12" cy="11" r="2" />
+          <path {...stroke24} d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+          <circle {...stroke24} cx="12" cy="11" r="2" />
         </IconFrame>
       );
   }
@@ -340,14 +361,6 @@ export function WaveSeparator({ className }: { className?: string }) {
   );
 }
 
-const emptyInk = {
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.7,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-} as const;
-
 export function EmptyStateArt({
   className,
   kind = "generic",
@@ -358,43 +371,47 @@ export function EmptyStateArt({
   return (
     <svg
       className={className}
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
       aria-hidden="true"
       focusable="false"
     >
       {kind === "sabha" ? (
         <>
-          <rect {...emptyInk} x="7" y="9.2" width="26" height="23.6" rx="2.2" />
-          <path {...emptyInk} d="M7 16.4h26" />
-          <path {...emptyInk} d="M14 6.2v6.4M26 6.2v6.4" />
-          <circle cx="14.2" cy="22.4" r="1.2" fill="currentColor" />
-          <circle cx="20" cy="22.4" r="1.2" fill="currentColor" />
-          <circle cx="25.8" cy="22.4" r="1.2" fill="currentColor" />
-          <circle cx="14.2" cy="27.8" r="1.2" fill="currentColor" />
-          <circle cx="20" cy="27.8" r="1.2" fill="currentColor" />
+          <path {...accent} d="M5.2 6.4h13.6v3.2H5.2z" />
+          <rect {...stroke24} x="4.4" y="5.6" width="15.2" height="14.2" rx="1.6" />
+          <path {...stroke24} d="M4.4 9.8h15.2" />
+          <path {...stroke24} d="M8.4 3.8v3.6M15.6 3.8v3.6" />
+          <circle {...stroke24} cx="8.6" cy="13.4" r="0.85" />
+          <circle {...stroke24} cx="12" cy="13.4" r="0.85" />
+          <circle {...stroke24} cx="15.4" cy="13.4" r="0.85" />
+          <circle {...stroke24} cx="8.6" cy="16.8" r="0.85" />
+          <circle {...stroke24} cx="12" cy="16.8" r="0.85" />
         </>
       ) : kind === "notice" ? (
         <>
+          <path {...accent} d="M10.4 16.6c.3 1.3 1 2 1.6 2s1.3-.7 1.6-2z" />
           <path
-            {...emptyInk}
-            d="M20 8.4c-5.3 0-8.5 3.7-8.5 9v5.2L8.6 26.4h22.8l-2.9-3.8v-5.2c0-5.3-3.2-9-8.5-9z"
+            {...stroke24}
+            d="M12 5.2c-3.2 0-5.1 2.2-5.1 5.4v3.1L5.2 16.2h13.6l-1.7-2.5v-3.1c0-3.2-1.9-5.4-5.1-5.4z"
           />
-          <path {...emptyInk} d="M17.1 26.4c.45 2.15 1.65 3.3 2.9 3.3s2.45-1.15 2.9-3.3" />
-          <path {...emptyInk} d="M20 8.4V6.1" />
+          <path {...stroke24} d="M10.4 16.2c.3 1.3 1 2 1.6 2s1.3-.7 1.6-2" />
+          <path {...stroke24} d="M12 5.2V3.8" />
         </>
       ) : kind === "work" ? (
         <>
-          <path {...emptyInk} d="M6.4 31.6 16.4 10.6h7.2L33.6 31.6" />
-          <path {...emptyInk} d="M20 13.4v3.1M20 19.6v3.1M20 25.8v3.2" />
-          <path {...emptyInk} d="M4.6 32h30.8" />
+          <path {...accent} d="M10.4 11.2h3.2l.7 2.2h-4.6z" />
+          <path {...stroke24} d="M4.2 19.2 10.2 6.6h3.6L19.8 19.2" />
+          <path {...stroke24} d="M12 8.4v1.8M12 12.2v1.8M12 16v1.8" />
+          <path {...stroke24} d="M3.2 19.4h17.6" />
         </>
       ) : (
         <>
-          <path {...emptyInk} d="M11 6.6h12.4L29 12.4v21H11z" />
-          <path {...emptyInk} d="M23.4 6.6v5.8H29" />
-          <path {...emptyInk} d="M15.2 18.4h9.6M15.2 22.8h9.6M15.2 27.2h6.2" />
+          <path {...accent} d="M14.2 4.2 17.6 7.6h-3.4z" />
+          <path {...stroke24} d="M6.6 4.2h7.6L17.6 7.6v12.2H6.6z" />
+          <path {...stroke24} d="M14.2 4.2v3.4h3.4" />
+          <path {...stroke24} d="M9.2 11.2h5.6M9.2 14h5.6M9.2 16.8h3.6" />
         </>
       )}
     </svg>
@@ -412,55 +429,56 @@ export function HomeSymbol({
     case "certificates":
       return (
         <SymbolFrame className={className}>
-          <rect x="12" y="8" width="34" height="46" rx="3" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="2.2" />
-          <path d="M38 8v10h10" fill={sahyadri.teal} />
-          <path d="M38 8v10h10" fill="none" stroke={sahyadri.deep} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M18 24h22M18 30h22M18 36h14" stroke={sahyadri.green} strokeWidth="2.2" strokeLinecap="round" />
-          <circle cx="40" cy="46" r="7.2" fill={sahyadri.amber} stroke={sahyadri.earth} strokeWidth="1.8" />
-          <path d="M37.2 46.2 39.2 48.2 43.2 43.6" fill="none" stroke={sahyadri.deep} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M36.4 52.4 34 58.5l6-2.4 6 2.4-2.4-6.1" fill={sahyadri.earth} />
+          <circle {...accent} cx="42" cy="44" r="8" />
+          <rect {...stroke64} x="12" y="8" width="34" height="46" rx="3" />
+          <path {...stroke64} d="M38 8v10h10" />
+          <path {...stroke64} d="M18 24h22M18 30h22M18 36h14" />
+          <circle {...stroke64} cx="42" cy="44" r="8" />
+          <path {...stroke64} d="M38.6 44.2 41 46.6 46 41.2" />
+          <path {...stroke64} d="M38.2 51.2 36 57.4l6-2.4 6 2.4-2.2-6.2" />
         </SymbolFrame>
       );
     case "notices":
       return (
         <SymbolFrame className={className}>
+          <path {...accent} d="M26.2 43.4c.8 3.4 2.8 5.2 5.8 5.2s5-1.8 5.8-5.2z" />
           <path
+            {...stroke64}
             d="M32 12c-8.4 0-13.4 5.8-13.4 14.2v8.2L13 42.6h38l-5.6-8.2v-8.2C45.4 17.8 40.4 12 32 12z"
-            fill={sahyadri.green}
           />
-          <path d="M32 12V8.4" stroke={sahyadri.deep} strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="32" cy="7.2" r="2.2" fill={sahyadri.deep} />
-          <path d="M26.4 42.6c.7 3.6 2.7 5.6 5.6 5.6s4.9-2 5.6-5.6" fill={sahyadri.amber} />
-          <path d="M22 28.5h20" stroke={sahyadri.paper} strokeWidth="2.2" strokeLinecap="round" />
-          <rect x="40" y="18" width="14" height="18" rx="1.6" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="1.8" />
-          <path d="M43 24h8M43 28.5h8M43 33h5" stroke={sahyadri.water} strokeWidth="1.6" strokeLinecap="round" />
+          <path {...stroke64} d="M32 12V8.2" />
+          <circle {...stroke64} cx="32" cy="6.6" r="1.8" />
+          <path {...stroke64} d="M26.4 42.6c.7 3.6 2.7 5.6 5.6 5.6s4.9-2 5.6-5.6" />
+          <rect {...stroke64} x="40" y="18" width="14" height="18" rx="1.6" />
+          <path {...stroke64} d="M43 24h8M43 28.5h8M43 33h5" />
         </SymbolFrame>
       );
     case "portal":
       return (
         <SymbolFrame className={className}>
-          <rect x="8" y="12" width="48" height="40" rx="4" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="2.2" />
-          <path d="M8 16a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v8H8z" fill={sahyadri.green} />
-          <circle cx="15" cy="18" r="1.7" fill={sahyadri.paper} />
-          <circle cx="21" cy="18" r="1.7" fill={sahyadri.teal} />
-          <circle cx="27" cy="18" r="1.7" fill={sahyadri.amber} />
-          <rect x="14" y="30" width="22" height="3.2" rx="1.4" fill={sahyadri.teal} />
-          <rect x="14" y="36.5" width="16" height="3.2" rx="1.4" fill={sahyadri.water} />
-          <rect x="36" y="34" width="14" height="10" rx="2" fill={sahyadri.amber} />
-          <path d="M40 39h6M43.2 36.4 46.2 39 43.2 41.6" fill="none" stroke={sahyadri.deep} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          <path {...accent} d="M10 16.2A3.2 3.2 0 0 1 13.2 13h37.6A3.2 3.2 0 0 1 54 16.2V24H10z" />
+          <rect {...stroke64} x="8" y="12" width="48" height="40" rx="4" />
+          <path {...stroke64} d="M8 24h48" />
+          <circle {...stroke64} cx="15" cy="18" r="1.6" />
+          <circle {...stroke64} cx="21" cy="18" r="1.6" />
+          <circle {...stroke64} cx="27" cy="18" r="1.6" />
+          <path {...stroke64} d="M14 32h22M14 38h16" />
+          <rect {...stroke64} x="36" y="32" width="14" height="12" rx="2" />
+          <path {...stroke64} d="M40 38h6M43.2 35.4 46.2 38 43.2 40.6" />
         </SymbolFrame>
       );
     case "office":
       return (
         <SymbolFrame className={className}>
-          <path d="M8 30 32 12l24 18" fill={sahyadri.green} />
-          <path d="M12 29.5h40V54H12z" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="2.2" />
-          <rect x="27" y="38" width="10" height="16" fill={sahyadri.earth} />
-          <rect x="16.5" y="35" width="8" height="8" rx="1" fill={sahyadri.water} />
-          <rect x="39.5" y="35" width="8" height="8" rx="1" fill={sahyadri.water} />
-          <path d="M32 12v-5.5" stroke={sahyadri.deep} strokeWidth="2" strokeLinecap="round" />
-          <path d="M32 6.5h8l-2.2 3.2L40 13h-8z" fill={sahyadri.amber} />
-          <path d="M8 54h48" stroke={sahyadri.deep} strokeWidth="2.2" strokeLinecap="round" />
+          <path {...accent} d="M32 6.6h8.4l-2.2 3.2 2.2 3.2H32z" />
+          <path {...stroke64} d="M8 30 32 12l24 18" />
+          <path {...stroke64} d="M12 29.5h40V54H12z" />
+          <path {...stroke64} d="M27 54V38h10v16" />
+          <rect {...stroke64} x="16.5" y="35" width="8" height="8" rx="1" />
+          <rect {...stroke64} x="39.5" y="35" width="8" height="8" rx="1" />
+          <path {...stroke64} d="M32 12V6.6" />
+          <path {...stroke64} d="M32 6.6h8.4l-2.2 3.2 2.2 3.2H32" />
+          <path {...stroke64} d="M8 54h48" />
         </SymbolFrame>
       );
   }
@@ -477,41 +495,36 @@ export function StepIcon({
     case "documents":
       return (
         <SymbolFrame className={className}>
-          <rect x="10" y="12" width="30" height="40" rx="2.4" fill={sahyadri.teal} />
-          <rect x="18" y="8" width="32" height="42" rx="2.6" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="2.2" />
-          <path d="M42 8v9h8" fill={sahyadri.amber} />
-          <path d="M42 8v9h8" fill="none" stroke={sahyadri.deep} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M24 24h20M24 30.5h20M24 37h13" stroke={sahyadri.green} strokeWidth="2.2" strokeLinecap="round" />
+          <rect {...accent} x="10" y="14" width="28" height="38" rx="2.4" />
+          <rect {...stroke64} x="10" y="14" width="28" height="38" rx="2.4" />
+          <rect {...stroke64} x="18" y="8" width="32" height="42" rx="2.6" />
+          <path {...stroke64} d="M42 8v9h8" />
+          <path {...stroke64} d="M24 24h20M24 30.5h20M24 37h13" />
         </SymbolFrame>
       );
     case "fee":
       return (
         <SymbolFrame className={className}>
-          <circle cx="24" cy="36" r="16" fill={sahyadri.amber} stroke={sahyadri.earth} strokeWidth="2.2" />
-          <circle cx="24" cy="36" r="11.5" fill="none" stroke={sahyadri.earth} strokeWidth="1.5" />
-          <path
-            d="M18.4 30.2h11.2M18.4 34.2h11.2M20.2 30.2c0 5.4 8.4 5.4 8.4 0M22.4 36.4 28.6 44"
-            fill="none"
-            stroke={sahyadri.deep}
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="44" cy="22" r="12" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="2.2" />
-          <path d="M44 16.2v6.2l4.4 2.6" fill="none" stroke={sahyadri.water} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="44" cy="22" r="1.5" fill={sahyadri.green} />
+          <circle {...accent} cx="24" cy="36" r="16" />
+          <circle {...stroke64} cx="24" cy="36" r="16" />
+          <circle {...stroke64} cx="24" cy="36" r="11.5" />
+          <path {...stroke64} d="M18.4 30.2h11.2M18.4 34.2h11.2M20.2 30.2c0 5.4 8.4 5.4 8.4 0M22.4 36.4 28.6 44" />
+          <circle {...stroke64} cx="44" cy="22" r="12" />
+          <path {...stroke64} d="M44 16.2v6.2l4.4 2.6" />
+          <circle {...stroke64} cx="44" cy="22" r="1.4" />
         </SymbolFrame>
       );
     case "apply":
       return (
         <SymbolFrame className={className}>
-          <rect x="6" y="14" width="22" height="30" rx="2.2" fill={sahyadri.paper} stroke={sahyadri.deep} strokeWidth="2.2" />
-          <path d="M11 22h12M11 28h12M11 34h8" stroke={sahyadri.green} strokeWidth="2" strokeLinecap="round" />
-          <path d="M30 29h11" stroke={sahyadri.amber} strokeWidth="3.2" strokeLinecap="round" />
-          <path d="M37.5 24.2 44.2 29 37.5 33.8" fill="none" stroke={sahyadri.amber} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M42 26 53 16l9 10v26H42z" fill={sahyadri.green} />
-          <rect x="48" y="34" width="8" height="18" fill={sahyadri.earth} />
-          <path d="M40 52h22" stroke={sahyadri.deep} strokeWidth="2.2" strokeLinecap="round" />
+          <path {...accent} d="M42 26.2 53 16.4l8.6 9.6v8.4H42z" />
+          <rect {...stroke64} x="6" y="14" width="22" height="30" rx="2.2" />
+          <path {...stroke64} d="M11 22h12M11 28h12M11 34h8" />
+          <path {...stroke64} d="M30 29h11" />
+          <path {...stroke64} d="M37.5 24.2 44.2 29 37.5 33.8" />
+          <path {...stroke64} d="M42 26 53 16l9 10v26H42z" />
+          <path {...stroke64} d="M48 52V34h8v18" />
+          <path {...stroke64} d="M40 52h22" />
         </SymbolFrame>
       );
   }
@@ -528,69 +541,73 @@ export function WaterStepIcon({
     case "plateau":
       return (
         <SymbolFrame className={className}>
-          <rect width="64" height="64" rx="8" fill={sahyadri.paper} />
-          <circle cx="48" cy="14" r="6" fill={sahyadri.amber} />
-          <path d="M4 34h18l8-10h16l8 10h6v22H4z" fill={sahyadri.earth} />
-          <path d="M4 42h56v14H4z" fill={sahyadri.amber} opacity="0.35" />
-          <path d="M12 46h10M28 50h12M44 45h8" stroke={sahyadri.deep} strokeWidth="1.6" strokeLinecap="round" opacity="0.45" />
-          <path d="M18 38c2 4 1 8-1 12M36 36c1.5 5 0 9-2 13" fill="none" stroke={sahyadri.deep} strokeWidth="1.4" opacity="0.4" />
+          <circle {...accent} cx="48" cy="16" r="6" />
+          <circle {...stroke64} cx="48" cy="16" r="6" />
+          <path {...stroke64} d="M6 40h16l8-12h14l8 12h6" />
+          <path {...stroke64} d="M6 40v12h52V40" />
+          <path {...stroke64} d="M12 46h10M28 50h12M44 46h8" />
+          <path {...stroke64} d="M18 42c1.6 3.2.8 6.4-.6 9.2M36 41c1.2 3.6.2 7-1.4 10" />
         </SymbolFrame>
       );
     case "rain":
       return (
         <SymbolFrame className={className}>
-          <rect width="64" height="64" rx="8" fill={sahyadri.paper} />
-          <path d="M18 24c0-6 5-10 11-10 2.2-4.4 8.4-6.2 12.6-3.4 2.2-3.6 8-3.4 10.2.4 4.2.2 7.2 3.6 7.2 7.6 0 4.2-3.4 7.4-7.6 7.4H22.4C19.4 26 18 24.4 18 24z" fill={sahyadri.water} />
-          <path d="M22 34.5v8M30 33v10M38 34.5v8M46 33v10" stroke={sahyadri.teal} strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M6 50h20l6-8h14l6 8h6v8H6z" fill={sahyadri.earth} />
+          <path
+            {...accent}
+            d="M18 26c0-5.4 4.6-9.2 10.2-9.2 2-4 7.8-5.6 11.6-3.1 2-3.3 7.4-3.1 9.4.4 3.8.2 6.6 3.3 6.6 7 0 3.8-3.1 6.7-7 6.7H22.6C19.6 27.8 18 26.4 18 26z"
+          />
+          <path
+            {...stroke64}
+            d="M18 26c0-5.4 4.6-9.2 10.2-9.2 2-4 7.8-5.6 11.6-3.1 2-3.3 7.4-3.1 9.4.4 3.8.2 6.6 3.3 6.6 7 0 3.8-3.1 6.7-7 6.7H22.6C19.6 27.8 18 26.4 18 26z"
+          />
+          <path {...stroke64} d="M22 36v8M30 34.5v10M38 36v8M46 34.5v10" />
+          <path {...stroke64} d="M8 52h18l6-8h12l6 8h6" />
         </SymbolFrame>
       );
     case "collection":
       return (
         <SymbolFrame className={className}>
-          <rect width="64" height="64" rx="8" fill={sahyadri.paper} />
-          <path d="M4 22 28 14l32 16v26H4z" fill={sahyadri.green} />
-          <path d="M8 28c8 6 10 12 8 20M20 24c7 8 8 16 4 24M32 22c6 8 6 16 2 24" fill="none" stroke={sahyadri.teal} strokeWidth="2.6" strokeLinecap="round" />
-          <ellipse cx="47" cy="47" rx="13" ry="7" fill={sahyadri.water} />
-          <path d="M38 45c5-2.4 16-2.4 20 1" fill="none" stroke={sahyadri.paper} strokeWidth="1.8" strokeLinecap="round" />
+          <ellipse {...accent} cx="46" cy="46" rx="12" ry="6.2" />
+          <path {...stroke64} d="M6 24 28 14l30 16" />
+          <path {...stroke64} d="M10 30c7 6 9 12 7 18M22 26c6 7 7 14 4 20M34 24c5 7 5 14 2 20" />
+          <ellipse {...stroke64} cx="46" cy="46" rx="12" ry="6.2" />
+          <path {...stroke64} d="M38 44.4c4.4-2.2 14.4-2.2 18 .8" />
         </SymbolFrame>
       );
     case "tank":
       return (
         <SymbolFrame className={className}>
-          <rect width="64" height="64" rx="8" fill={sahyadri.paper} />
-          <path d="M4 28h56v8H4z" fill={sahyadri.green} />
-          <ellipse cx="32" cy="36" rx="22" ry="10" fill={sahyadri.water} />
-          <path d="M16 34c8-4 24-4 32 1" fill="none" stroke={sahyadri.teal} strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M8 40c10 8 38 8 48 0l4 10c-12 8-44 8-56 0z" fill={sahyadri.earth} />
+          <ellipse {...accent} cx="32" cy="34" rx="20" ry="8.5" />
+          <path {...stroke64} d="M6 28h52" />
+          <ellipse {...stroke64} cx="32" cy="34" rx="20" ry="8.5" />
+          <path {...stroke64} d="M16 32.4c7-3.4 22-3.4 30 .8" />
+          <path {...stroke64} d="M10 38c9 8 35 8 44 0l3 10c-11 7-39 7-50 0z" />
         </SymbolFrame>
       );
     case "groundwater":
       return (
         <SymbolFrame className={className}>
-          <rect width="64" height="64" rx="8" fill={sahyadri.paper} />
-          <ellipse cx="32" cy="16" rx="16" ry="6" fill={sahyadri.water} />
-          <path d="M16 18c8 4 24 4 32 0" fill="none" stroke={sahyadri.teal} strokeWidth="1.8" />
-          <path d="M24 24v8M32 23v10M40 24v8" stroke={sahyadri.teal} strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M22 34.5 24 38l2-3.5M30 35.5 32 39l2-3.5M38 34.5 40 38l2-3.5" fill={sahyadri.water} />
-          <path d="M6 40h52v8H6z" fill={sahyadri.earth} />
-          <path d="M6 48h52v10H6z" fill={sahyadri.green} />
-          <path d="M10 53h44" stroke={sahyadri.water} strokeWidth="3" strokeLinecap="round" />
+          <path {...accent} d="M10 50h44v6H10z" />
+          <ellipse {...stroke64} cx="32" cy="16" rx="16" ry="6" />
+          <path {...stroke64} d="M16 18c8 4 24 4 32 0" />
+          <path {...stroke64} d="M24 24v8M32 23v10M40 24v8" />
+          <path {...stroke64} d="M22 34.5 24 38l2-3.5M30 35.5 32 39l2-3.5M38 34.5 40 38l2-3.5" />
+          <path {...stroke64} d="M8 42h48M8 50h48M8 56h48" />
         </SymbolFrame>
       );
     case "benefit":
       return (
         <SymbolFrame className={className}>
-          <rect width="64" height="64" rx="8" fill={sahyadri.paper} />
-          <path d="M6 42h52v14H6z" fill={sahyadri.green} />
-          <path d="M10 48h44" stroke={sahyadri.water} strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M16 42V28M32 42V22M48 42V30" stroke={sahyadri.deep} strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M16 32c-5-.4-7.4-3.2-7.6-6.2 3.6.6 5.8 2.6 7.6 5" fill={sahyadri.teal} />
-          <path d="M16 30c4.6-.6 7.2-3.2 7.4-6.2-3.4.8-5.6 2.6-7.4 5" fill={sahyadri.green} />
-          <path d="M32 26c-5.4-.4-8-3.4-8.2-6.6 3.8.7 6.2 2.8 8.2 5.4" fill={sahyadri.teal} />
-          <path d="M32 24c5-.6 7.8-3.4 8-6.6-3.6.8-6 2.8-8 5.2" fill={sahyadri.green} />
-          <path d="M48 34c-4.6-.4-6.8-3-7-5.8 3.2.6 5.2 2.4 7 4.6" fill={sahyadri.teal} />
-          <path d="M48 32c4.2-.6 6.6-3 6.8-5.8-3 .8-5.2 2.4-6.8 4.6" fill={sahyadri.green} />
+          <path {...accent} d="M32 26c-5.2-.4-7.6-3.2-7.8-6.2 3.6.6 5.8 2.6 7.8 5.2z" />
+          <path {...stroke64} d="M8 44h48" />
+          <path {...stroke64} d="M16 44V30M32 44V22M48 44V32" />
+          <path {...stroke64} d="M16 34c-4.6-.4-6.8-3-7-5.8 3.2.6 5.2 2.4 7 4.6" />
+          <path {...stroke64} d="M16 32c4.2-.6 6.6-3 6.8-5.8-3 .8-5.2 2.4-6.8 4.6" />
+          <path {...stroke64} d="M32 26c-5.2-.4-7.6-3.2-7.8-6.2 3.6.6 5.8 2.6 7.8 5.2" />
+          <path {...stroke64} d="M32 24c4.8-.6 7.4-3.2 7.6-6.2-3.4.8-5.6 2.6-7.6 5" />
+          <path {...stroke64} d="M48 36c-4.2-.4-6.2-2.8-6.4-5.2 3 .5 4.8 2.2 6.4 4.2" />
+          <path {...stroke64} d="M48 34c3.8-.5 6-2.6 6.2-5.2-2.8.7-4.8 2.2-6.2 4.2" />
+          <path {...stroke64} d="M10 50h44" />
         </SymbolFrame>
       );
   }

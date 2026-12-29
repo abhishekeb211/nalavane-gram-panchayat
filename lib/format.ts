@@ -57,3 +57,22 @@ export function paragraphs(text: string): string[] {
     .map((part) => part.trim())
     .filter(Boolean);
 }
+
+/** Drops the repeated official-photograph sentence so a section can state that caveat once. */
+export function withoutRepeatedPhotoCaveat(caption: string): string {
+  return caption
+    .replace(/\s*This is a newspaper photograph, not an official Gram Panchayat photograph\./g, "")
+    .replace(
+      /\s*This is not an official Gram Panchayat photograph and not a beneficiary list\./g,
+      " This is not a beneficiary list.",
+    )
+    .replace(/\s*This is not an official Gram Panchayat photograph\./g, "")
+    .replace(/\s*हे वर्तमानपत्राचे छायाचित्र आहे, ग्रामपंचायतीचे अधिकृत छायाचित्र नाही\./g, "")
+    .replace(
+      /\s*हे ग्रामपंचायतीचे अधिकृत छायाचित्र नाही आणि लाभार्थी यादी नाही\./g,
+      " लाभार्थी यादी नाही.",
+    )
+    .replace(/\s*हे ग्रामपंचायतीचे अधिकृत छायाचित्र नाही\./g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}

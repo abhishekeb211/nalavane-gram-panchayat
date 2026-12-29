@@ -152,6 +152,11 @@ const mr = {
   mapChoose: "नकाशावर ठिकाण निवडा",
   mapSelected: "निवडलेले ठिकाण",
   mapNalavane: "ग्रामपंचायत कार्यालय, नळवणे",
+  mapNeighborsNote:
+    "शेजारी गावांची नकाशावरील स्थाने प्रसिद्ध नाहीत, म्हणून प्रत्येक नाव दिशा उघडते.",
+  sectionIndex: "या पानावरील विभाग",
+  keyFacts: "मुख्य आकडे",
+  noteAppliesEveryCard: "ही नोंद या विभागातील प्रत्येक कार्डाला लागू आहे.",
   textSize: "अक्षराचा आकार",
   textSmall: "लहान",
   textDefault: "सामान्य",
@@ -312,6 +317,11 @@ const en: typeof mr = {
   mapChoose: "Choose a place on the map",
   mapSelected: "Selected place",
   mapNalavane: "Gram Panchayat Office, Nalavane",
+  mapNeighborsNote:
+    "Map positions for the neighbouring villages are not published, so each name opens directions.",
+  sectionIndex: "Sections on this page",
+  keyFacts: "Key facts",
+  noteAppliesEveryCard: "This note applies to every card in this section.",
   textSize: "Text size",
   textSmall: "Small",
   textDefault: "Default",

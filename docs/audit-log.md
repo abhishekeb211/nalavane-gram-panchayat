@@ -1,18 +1,18 @@
 # Audit log
 
-## F1 — Live site is still the old homepage
+## F1 — Live site is not the current local homepage
 
 - Severity: high
 - Status: open
-- Evidence: `https://nalavane-gram-panchayat.vercel.app/` still shows `पाण्याने बदललेलं नळवणे` and the older homepage layout, including Junnar town and the taluka map in the gallery.
+- Evidence: `https://nalavane-gram-panchayat.vercel.app/` no longer shows `पाण्याने बदललेलं नळवणे`. It now shows `आपलं नळवणे, आपला अभिमान`, a labelled drawing hero, the line `या पानावर गावाचे मंजूर छायाचित्र अद्याप नाही.`, four service cards, six figure cards including soybean and PIN, and a gallery of original graphics. Junnar town and the taluka map are not in that homepage gallery. Neighbouring names on the live map are still place buttons. The live page does not show the local film-frame hero, the four-figure row, or the film and press picture strip.
 - Why it stays open: deploy was not approved.
 
 ## F2 — No approved village photograph
 
 - Severity: medium
 - Status: open
-- Evidence: the homepage says an approved village photograph is not yet on the page. The hero uses a labelled drawing.
-- Why it stays open: code cannot create an approved village photograph.
+- Evidence: the local homepage hero uses a frame from the 2017 water film, credited as a film frame and not an official Gram Panchayat photograph. The office has still not supplied an approved village photograph.
+- Why it stays open: code cannot create an approved village photograph. The film frame should have the film owner's permission before it is published.
 
 ## F3 — Phone and office hours unpublished
 

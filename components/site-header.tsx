@@ -135,6 +135,31 @@ function SearchForm({
   );
 }
 
+function BrandMark() {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+        <path
+          d="M5 29.5c5.2-8.4 9.4-12.6 14.2-12.6 3.4 0 5.8 2.2 8.3 5.4 2.2-4.6 5.4-8.8 10.2-8.8 3.6 0 6.6 2.6 10.3 8.2"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M6 36.2c4.2 2.4 8.4 2.4 12.6 0s8.4-2.4 12.6 0 8.4 2.4 12.6 0"
+          fill="none"
+          stroke="var(--teal)"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 function A11yControls({
   locale,
   text,
@@ -151,7 +176,7 @@ function A11yControls({
   const copy = ui(locale);
 
   return (
-    <div className="a11y-controls">
+    <div className="a11y-group a11y-controls">
       <div className="text-size" role="group" aria-label={copy.textSize}>
         {TEXT_STEPS.map((step) => (
           <button key={step.value} type="button" aria-pressed={text === step.value} onClick={() => onText(step.value)}>
@@ -246,9 +271,12 @@ export function SiteHeader({
       <header className="site-header" id="top">
         <div className="wrap header-inner">
           <a className="brand" href={localeHref(locale, "/")}>
-            <span className="brand-name" lang="mr">{SITE.name.mr}</span>
-            <span className="brand-place" lang="mr">{SITE.place.mr}</span>
-            <span className="brand-en" lang="en">{SITE.place.en}</span>
+            <BrandMark />
+            <span className="brand-text">
+              <span className="brand-name" lang="mr">{SITE.name.mr}</span>
+              <span className="brand-place" lang="mr">{SITE.place.mr}</span>
+              <span className="brand-en" lang="en">{SITE.place.en}</span>
+            </span>
           </a>
           <div className="header-tools">
             <div className="header-a11y">

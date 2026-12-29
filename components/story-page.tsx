@@ -1,9 +1,10 @@
-import { formatDate, paragraphs, tx } from "@/lib/format";
+import { formatDate, paragraphs, tx, withoutRepeatedPhotoCaveat } from "@/lib/format";
+import { ui } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { PRESS_NOTE, PRESS_PHOTOS, STORY_CARDS, STORY_FRAMES, type StoryCard } from "@/lib/story";
 import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
-import { Breadcrumbs, ExternalAnchor, SourceStatus, UpdatedLine } from "./bits";
+import { Breadcrumbs, ExternalAnchor, UpdatedLine } from "./bits";
 import { MediaFigure } from "./media-figure";
 import { BRIEF_SOURCE, BRIEF_WATER } from "@/lib/village-brief";
 import { WaterJourney } from "./water-journey";
@@ -19,7 +20,7 @@ function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
           width={photo.width}
           height={photo.height}
           alt={tx(photo.alt, locale)}
-          caption={tx(photo.caption, locale)}
+          caption={withoutRepeatedPhotoCaveat(tx(photo.caption, locale))}
           sizes="(min-width: 800px) 720px, 100vw"
           cutout
         />
@@ -45,9 +46,6 @@ function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
         {locale === "en" ? "Source" : "स्रोत"}: {tx(card.source, locale)}
         {card.date ? ` · ${formatDate(card.date, locale)}` : ""}
       </p>
-      <SourceStatus locale={locale}>
-        <p>{tx(PRESS_NOTE, locale)}</p>
-      </SourceStatus>
       {card.watchUrl ? (
         <p>
           <ExternalAnchor href={card.watchUrl}>
@@ -68,6 +66,7 @@ function RecordCard({ card, locale }: { card: StoryCard; locale: Locale }) {
 
 export async function StoryPage() {
   const locale = await getLocale();
+  const copy = ui(locale);
   const films = STORY_CARDS.filter((card) => card.embedUrl);
   const reports = STORY_CARDS.filter((card) => !card.embedUrl);
   return (
@@ -135,13 +134,16 @@ export async function StoryPage() {
         </section>
         <section className="stack" aria-labelledby="story-films">
           <h2 id="story-films">{locale === "en" ? "Films" : "चित्रपट"}</h2>
+          <p className="section-note">
+            {tx(PRESS_NOTE, locale)} {copy.noteAppliesEveryCard}
+          </p>
           {films.map((card) => (
             <RecordCard key={card.id} card={card} locale={locale} />
           ))}
         </section>
         <section className="stack" aria-labelledby="story-frames-water">
           <h2 id="story-frames-water">{locale === "en" ? "Frames from the water film" : "पाणी चित्रपटाचे फ्रेम"}</h2>
-          <p>
+          <p className="section-note">
             {locale === "en"
               ? "The tank and the students planting a sapling are from Dushkalgrasta Nalawane te Jalyukta Nalawane, 12 October 2017. These are film records, not official Gram Panchayat photographs."
               : "तलाव आणि रोप लावणाऱ्या विद्यार्थीनी चित्रपट दुष्काळग्रस्त नळवणे ते जलयुक्त नळवणे, १२ ऑक्टोबर २०१७ मधील आहेत. ही चित्रपट नोंद आहे, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
@@ -154,7 +156,7 @@ export async function StoryPage() {
                   width={frame.width}
                   height={frame.height}
                   alt={tx(frame.alt, locale)}
-                  caption={tx(frame.caption, locale)}
+                  caption={withoutRepeatedPhotoCaveat(tx(frame.caption, locale))}
                   sizes={frame.id === "glimpse-tank" ? "(min-width: 800px) 960px, 100vw" : "(min-width: 800px) 50vw, 100vw"}
                 />
               </li>
@@ -168,6 +170,11 @@ export async function StoryPage() {
               ? "The stage pictures are from Lokmat Sarpanch of the Year, 17 January 2018. They are not photographs of the tank work."
               : "मंचाची चित्रे लोकमत सरपंच ऑफ द इयर, १७ जानेवारी २०१८ मधील आहेत. ती तलावाच्या कामाची छायाचित्रे नाहीत."}
           </p>
+          <p className="section-note">
+            {locale === "en"
+              ? "This is not an official Gram Panchayat photograph."
+              : "हे ग्रामपंचायतीचे अधिकृत छायाचित्र नाही."}
+          </p>
           <ul className="essay-grid">
             {STORY_FRAMES.filter((frame) => frame.id !== "glimpse-tank" && frame.id !== "glimpse-planting").map((frame) => (
               <li key={frame.id}>
@@ -176,7 +183,7 @@ export async function StoryPage() {
                   width={frame.width}
                   height={frame.height}
                   alt={tx(frame.alt, locale)}
-                  caption={tx(frame.caption, locale)}
+                  caption={withoutRepeatedPhotoCaveat(tx(frame.caption, locale))}
                   sizes="(min-width: 800px) 50vw, 100vw"
                 />
               </li>
@@ -185,11 +192,19 @@ export async function StoryPage() {
         </section>
         <section className="stack" aria-labelledby="story-press">
           <h2 id="story-press">{locale === "en" ? "Newspaper reports" : "वर्तमानपत्र नोंदी"}</h2>
+          <p className="section-note">
+            {tx(PRESS_NOTE, locale)} {copy.noteAppliesEveryCard}
+          </p>
+          <p className="section-note">
+            {locale === "en"
+              ? "These are newspaper photographs, not official Gram Panchayat photographs."
+              : "ही वर्तमानपत्राची छायाचित्रे आहेत, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
+          </p>
           {reports.map((card) => (
             <RecordCard key={card.id} card={card} locale={locale} />
           ))}
         </section>
-        <UpdatedLine locale={locale} iso="2026-12-17" />
+        <UpdatedLine locale={locale} iso="2026-12-29" />
       </div>
     </div>
   );

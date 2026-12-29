@@ -212,7 +212,7 @@ export async function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <p lang="mr"><strong>{SITE.name.mr}</strong></p>
+          <h2 className="footer-heading" lang="mr">{SITE.name.mr}</h2>
           <p lang="mr" className="meta">{SITE.place.mr}</p>
           <p>{copy.footerNote}</p>
           <p className="footer-status" lang={locale === "en" ? "en" : "mr"}>
@@ -228,6 +228,7 @@ export async function Footer() {
           <UpdatedLine locale={locale} iso={SITE.lastUpdated} />
         </div>
         <nav aria-label={copy.mainNav}>
+          <h2 className="footer-heading">{copy.mainNav}</h2>
           <ul className="footer-links">
             {links.map((item) => (
               <li key={item.href}>
@@ -237,6 +238,7 @@ export async function Footer() {
           </ul>
         </nav>
         <div>
+          <h2 className="footer-heading">{copy.publicLinks}</h2>
           <ul className="footer-links">
             <li><ExternalAnchor href={SITE.aapleSarkar}>{copy.aaple}<span className="visually-hidden"> ({copy.external})</span></ExternalAnchor></li>
             <li><ExternalAnchor href={SITE.egram}>{copy.egram}<span className="visually-hidden"> ({copy.external})</span></ExternalAnchor></li>

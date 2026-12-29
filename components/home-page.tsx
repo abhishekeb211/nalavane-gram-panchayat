@@ -1,14 +1,15 @@
+import Image from "next/image";
 import { activeAlert, currentNotices, mapPlaceChoices, publicDocuments, publicWorks, upcomingMeetings } from "@/lib/content";
-import { formatDate, tx } from "@/lib/format";
+import { formatDate, tx, withoutRepeatedPhotoCaveat } from "@/lib/format";
 import { GALLERY_CELLS } from "@/lib/gallery";
 import { ui, workStatusLabel } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { SITE, localeHref } from "@/lib/site";
-import { EmptyStateArt, HeroLandscape, HomeSymbol, StatIcon, WaveSeparator } from "@/components/village-art";
+import { PRESS_PHOTOS, STORY_FRAMES } from "@/lib/story";
+import { EmptyStateArt, HomeSymbol, StatIcon, WaveSeparator } from "@/components/village-art";
 import { ExternalAnchor, OfficePanel, SourceStatus } from "./bits";
 import { MapFrame } from "./map-frame";
 import { LicensedFigure } from "./media-figure";
-import { PhotoGrid } from "./photo-grid";
 import { WaterTeaser } from "./water-journey";
 
 function EmptyNote({
@@ -23,15 +24,6 @@ function EmptyNote({
       <EmptyStateArt kind={kind} />
       <p>{children}</p>
     </div>
-  );
-}
-
-function HeroDrawing({ en, placement }: { en: boolean; placement: "hero" | "after-cards" }) {
-  return (
-    <figure className={`hero-drawing hero-drawing-${placement}`}>
-      <HeroLandscape className="hero-art" />
-      <figcaption>{en ? "Illustration, not a photograph." : "चित्रण, छायाचित्र नाही."}</figcaption>
-    </figure>
   );
 }
 
@@ -63,7 +55,35 @@ export async function HomePage() {
         { id: "crop" as const, value: "सोयाबीन", label: "मुख्य पीक", source: "गाव पान · गावाची वैशिष्ट्ये" },
         { id: "pin" as const, value: "४१२४१०", label: "पिन", source: "इंडिया पोस्ट निर्देशिका, निवडणूक आयोगाची २०२६ मसुदा यादी, महाराष्ट्र राजपत्र" },
       ];
+  const figures = stats.filter((stat) => stat.id !== "crop" && stat.id !== "pin");
+  const facts = stats.filter((stat) => stat.id === "crop" || stat.id === "pin");
   const khandoba = GALLERY_CELLS.find((cell) => cell.id === "gramdaivat")?.photo;
+  const tankFrame = STORY_FRAMES.find((frame) => frame.id === "glimpse-tank");
+  const plantingFrame = STORY_FRAMES.find((frame) => frame.id === "glimpse-planting");
+  const stripItems = [
+    ...(plantingFrame
+      ? [
+          {
+            id: plantingFrame.id,
+            href: "/village/story#film-jalyukta",
+            src: plantingFrame.src,
+            width: plantingFrame.width,
+            height: plantingFrame.height,
+            alt: plantingFrame.alt,
+            caption: plantingFrame.caption,
+          },
+        ]
+      : []),
+    ...PRESS_PHOTOS.map((photo) => ({
+      id: photo.id,
+      href: `/village/story#${photo.cardId}`,
+      src: photo.src,
+      width: photo.width,
+      height: photo.height,
+      alt: photo.alt,
+      caption: photo.caption,
+    })),
+  ];
 
   return (
     <div className="page">
@@ -82,97 +102,102 @@ export async function HomePage() {
           </div>
         </section>
       ) : null}
-      <section className="hero-band" aria-labelledby="home-title">
-        <div className="wrap">
-          <div className="hero-copy">
-            <h1 id="home-title" lang={locale}>
-              {en ? "Our Nalavane, our pride" : "आपलं नळवणे, आपला अभिमान"}
-            </h1>
-            <p className="lede">
-              {en
-                ? "On the Ane plateau, water conservation is Nalavane’s story."
-                : "आणे पठारावरील नळवणेमध्ये पाणी संधारण ही गावाची कहाणी आहे."}
-            </p>
-            <p>
-              {tx(SITE.place, locale)}, {en ? "Maharashtra" : "महाराष्ट्र"}
-            </p>
-            <div className="hero-actions">
-              <a className="btn" href={localeHref(locale, "/services")}>
-                {en ? "View citizen services" : "नागरिक सेवा पाहा"}
-              </a>
-              <a className="btn secondary" href={localeHref(locale, "/village")}>
-                {en ? "Know the village" : "आपले गाव जाणून घ्या"}
-              </a>
-              <a className="btn secondary" href={localeHref(locale, "/notices")}>
-                {en ? "New notices" : "नवीन सूचना"}
-              </a>
-            </div>
-            <p className="hero-note">
-              {en
-                ? "This page does not yet have an approved photograph of the village."
-                : "या पानावर गावाचे मंजूर छायाचित्र अद्याप नाही."}
-            </p>
+      <section className="hero-photo" aria-labelledby="home-title">
+        {tankFrame ? (
+          <Image
+            className="hero-photo-img"
+            src={tankFrame.src}
+            alt={tx(tankFrame.alt, locale)}
+            fill
+            sizes="100vw"
+            preload
+            fetchPriority="high"
+          />
+        ) : null}
+        <div className="hero-photo-inner">
+          <h1 id="home-title" lang={locale}>
+            {en ? "Our Nalavane, our pride" : "आपलं नळवणे, आपला अभिमान"}
+          </h1>
+          <p className="lede">
+            {en
+              ? "On the Ane plateau, water conservation is Nalavane’s story."
+              : "आणे पठारावरील नळवणेमध्ये पाणी संधारण ही गावाची कहाणी आहे."}
+          </p>
+          <p>
+            {tx(SITE.place, locale)}, {en ? "Maharashtra" : "महाराष्ट्र"}
+          </p>
+          <div className="hero-actions">
+            <a className="btn" href={localeHref(locale, "/services")}>
+              {en ? "View citizen services" : "नागरिक सेवा पाहा"}
+            </a>
+            <a className="btn secondary" href={localeHref(locale, "/village")}>
+              {en ? "Know the village" : "आपले गाव जाणून घ्या"}
+            </a>
+            <a className="btn secondary" href={localeHref(locale, "/notices")}>
+              {en ? "New notices" : "नवीन सूचना"}
+            </a>
           </div>
-          <HeroDrawing en={en} placement="hero" />
         </div>
+        {tankFrame ? <p className="hero-credit">{tx(tankFrame.caption, locale)}</p> : null}
       </section>
       <div className="wrap stack">
-        <nav className="service-grid" aria-label={en ? "Citizen services" : "नागरिक सेवा"}>
-          <a className="service-card" href={localeHref(locale, "/services")}>
-            <span className="service-icon symbol-lg">
-              <HomeSymbol id="certificates" />
-            </span>
-            <span className="service-copy">
-              <strong>{copy.actionCertificate}</strong>
-              <span>{en ? "Birth, death, marriage, and other certificates." : "जन्म, मृत्यू, विवाह आणि इतर दाखले."}</span>
-            </span>
-          </a>
-          <a className="service-card" href={localeHref(locale, "/notices")}>
-            <span className="service-icon symbol-lg">
-              <HomeSymbol id="notices" />
-            </span>
-            <span className="service-copy">
-              <strong>{copy.actionNotices}</strong>
-              <span>{en ? "Published notices." : "प्रसिद्ध सूचना."}</span>
-            </span>
-          </a>
-          {hasPublishedForm ? (
-            <a className="service-card" href={localeHref(locale, "/documents?category=form")}>
+        <div className="home-services">
+          <nav className="service-grid" aria-label={en ? "Citizen services" : "नागरिक सेवा"}>
+            <a className="service-card" href={localeHref(locale, "/services")}>
               <span className="service-icon symbol-lg">
-                <HomeSymbol id="portal" />
+                <HomeSymbol id="certificates" />
               </span>
               <span className="service-copy">
-                <strong>{copy.actionDownload}</strong>
-                <span>{en ? "Application forms." : "अर्जाचे नमुने."}</span>
+                <strong>{copy.actionCertificate}</strong>
+                <span>{en ? "Birth, death, marriage, and other certificates." : "जन्म, मृत्यू, विवाह आणि इतर दाखले."}</span>
               </span>
             </a>
-          ) : (
-            <ExternalAnchor className="service-card" href={SITE.portal}>
+            <a className="service-card" href={localeHref(locale, "/notices")}>
               <span className="service-icon symbol-lg">
-                <HomeSymbol id="portal" />
+                <HomeSymbol id="notices" />
               </span>
               <span className="service-copy">
-                <strong>{en ? "Official applications" : "अधिकृत अर्ज"}</strong>
-                <span>
-                  {en
-                    ? "Official applications are on the state portal."
-                    : "अधिकृत अर्ज राज्य पोर्टलवर आहेत."}
-                  <span className="visually-hidden"> ({copy.external})</span>
-                </span>
+                <strong>{copy.actionNotices}</strong>
+                <span>{en ? "Published notices." : "प्रसिद्ध सूचना."}</span>
               </span>
-            </ExternalAnchor>
-          )}
-          <a className="service-card" href={localeHref(locale, "/contact#call-office")}>
-            <span className="service-icon symbol-lg">
-              <HomeSymbol id="office" />
-            </span>
-            <span className="service-copy">
-              <strong>{copy.actionContact}</strong>
-              <span>{en ? "Office address." : "कार्यालयाचा पत्ता."}</span>
-            </span>
-          </a>
-        </nav>
-        <HeroDrawing en={en} placement="after-cards" />
+            </a>
+            {hasPublishedForm ? (
+              <a className="service-card" href={localeHref(locale, "/documents?category=form")}>
+                <span className="service-icon symbol-lg">
+                  <HomeSymbol id="portal" />
+                </span>
+                <span className="service-copy">
+                  <strong>{copy.actionDownload}</strong>
+                  <span>{en ? "Application forms." : "अर्जाचे नमुने."}</span>
+                </span>
+              </a>
+            ) : (
+              <ExternalAnchor className="service-card" href={SITE.portal}>
+                <span className="service-icon symbol-lg">
+                  <HomeSymbol id="portal" />
+                </span>
+                <span className="service-copy">
+                  <strong>{en ? "Official applications" : "अधिकृत अर्ज"}</strong>
+                  <span>
+                    {en
+                      ? "Official applications are on the state portal."
+                      : "अधिकृत अर्ज राज्य पोर्टलवर आहेत."}
+                    <span className="visually-hidden"> ({copy.external})</span>
+                  </span>
+                </span>
+              </ExternalAnchor>
+            )}
+            <a className="service-card" href={localeHref(locale, "/contact#call-office")}>
+              <span className="service-icon symbol-lg">
+                <HomeSymbol id="office" />
+              </span>
+              <span className="service-copy">
+                <strong>{copy.actionContact}</strong>
+                <span>{en ? "Office address." : "कार्यालयाचा पत्ता."}</span>
+              </span>
+            </a>
+          </nav>
+        </div>
         <div className="two-col">
           <section className="card" aria-labelledby="sabha-heading">
             <h2 id="sabha-heading">{copy.nextSabha}</h2>
@@ -226,7 +251,7 @@ export async function HomePage() {
         </div>
         <section aria-label={en ? "Sourced figures" : "स्रोत असलेले आकडे"}>
           <ul className="stat-grid">
-            {stats.map((stat) => (
+            {figures.map((stat) => (
               <li className="stat-card" key={stat.id}>
                 <StatIcon id={stat.id} />
                 <p className="stat-value">{stat.value}</p>
@@ -235,6 +260,14 @@ export async function HomePage() {
               </li>
             ))}
           </ul>
+          <p className="fact-line">
+            {facts.map((fact, index) => (
+              <span key={fact.id}>
+                {index > 0 ? " · " : null}
+                {fact.label}: {fact.value}. {fact.source}
+              </span>
+            ))}
+          </p>
         </section>
         <WaterTeaser locale={locale} />
         <WaveSeparator className="wave-separator" />
@@ -286,8 +319,30 @@ export async function HomePage() {
           </section>
         ) : null}
         <section aria-labelledby="home-gallery-heading">
-          <h2 id="home-gallery-heading">{copy.gallery}</h2>
-          <PhotoGrid locale={locale} excludeIds={["gramdaivat", "junnar-town", "junnar-taluka"]} />
+          <h2 id="home-gallery-heading">
+            {en ? "Pictures from the film and the newspapers" : "चित्रपट आणि वर्तमानपत्रातील चित्रे"}
+          </h2>
+          <p>
+            {en
+              ? "These are film and press records, not official Gram Panchayat photographs."
+              : "ही चित्रपट आणि वर्तमानपत्रातील नोंदी आहेत, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
+          </p>
+          <div className="image-strip">
+            {stripItems.map((item) => (
+              <a key={item.id} href={localeHref(locale, item.href)}>
+                <figure>
+                  <Image
+                    src={item.src}
+                    alt={tx(item.alt, locale)}
+                    width={item.width}
+                    height={item.height}
+                    sizes="(min-width: 800px) 25vw, 100vw"
+                  />
+                  <figcaption>{withoutRepeatedPhotoCaveat(tx(item.caption, locale))}</figcaption>
+                </figure>
+              </a>
+            ))}
+          </div>
         </section>
         <MapFrame locale={locale} places={places} />
         <OfficePanel locale={locale} />

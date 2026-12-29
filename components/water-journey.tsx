@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { WaterStepIcon } from "@/components/village-art";
 import { localeHref } from "@/lib/site";
 import type { Locale } from "@/lib/types";
@@ -128,6 +128,14 @@ function useReducedMotion() {
   );
 }
 
+function WaterLayer({ on, children }: { on: boolean; children: ReactNode }) {
+  return (
+    <g className="water-layer" data-on={on ? "true" : "false"}>
+      {children}
+    </g>
+  );
+}
+
 function WaterScene({
   stage,
   locale,
@@ -137,12 +145,8 @@ function WaterScene({
   locale: Locale;
   teaser?: boolean;
 }) {
-  const showRain = !teaser && stage >= 1;
-  const showCollect = !teaser && stage >= 2;
-  const showTank = teaser || stage >= 3;
-  const showGround = !teaser && stage >= 4;
-  const showCrop = !teaser && stage >= 5;
-  const uid = teaser ? "teaser" : "journey";
+  const shown = teaser ? 3 : stage;
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const label = teaser
     ? pick(locale, {
         mr: "कोरडे पठार आणि पाझर तलावाची कल्पना. हे चित्रण आहे.",
@@ -164,111 +168,169 @@ function WaterScene({
       role={teaser ? undefined : "group"}
       aria-hidden={teaser ? true : undefined}
       aria-label={teaser ? undefined : `${label} ${stageName}`}
-      focusable={teaser ? "false" : undefined}
+      focusable="false"
       data-stage={teaser ? "tank" : STEPS[Math.min(stage, STEPS.length - 1)].id}
     >
       <defs>
         <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e7f4ef" />
-          <stop offset="1" stopColor="#f6f1e4" />
+          <stop offset="0" stopColor="#f8faf9" />
+          <stop offset="1" stopColor="#e7f4ef" />
         </linearGradient>
+        <clipPath id={`${uid}-cut`}>
+          <rect x="0" y="214" width="640" height="146" />
+        </clipPath>
       </defs>
       <rect width="640" height="360" fill={`url(#${uid}-sky)`} />
-      <text x="20" y="32" fill="#172b24" fontSize="16">
+      <text x="20" y="28" fill="#064e3b" fontSize="15">
         {pick(locale, { mr: "कल्पनेचे चित्रण", en: "Illustration of an idea" })}
       </text>
-      <text x="20" y="54" fill="#064e3b" fontSize="15" fontWeight="700">
+      <text x="20" y="50" fill="#047857" fontSize="16" fontWeight="700">
         {stageName}
       </text>
-      {showRain ? (
-        <g>
-          <g fill="#8aa4a0">
-            <ellipse cx="150" cy="78" rx="46" ry="18" />
-            <ellipse cx="188" cy="72" rx="34" ry="16" />
-            <ellipse cx="300" cy="64" rx="40" ry="16" />
-          </g>
-          <g fill="none" stroke="#5d7f8c" strokeWidth="2" strokeLinecap="round">
-            <path d="M120 100v18M148 108v22M176 100v16M286 92v18M314 100v20" />
-          </g>
-        </g>
-      ) : (
-        <circle cx="520" cy="78" r="26" fill="#f6d36b" />
-      )}
+
+      <circle cx="548" cy="78" r="22" fill="#f59e0b" />
       <path
-        d="M0 168C70 118 130 154 190 132c70-24 110 22 176-4 62-24 110 20 168-6 28-12 62 4 106 0V360H0Z"
-        fill={stage >= 5 ? "#0e3d31" : "#8a6232"}
+        fill="#064e3b"
+        d="M0 128c62-28 118-8 176-18 70-12 108 22 172 4 58-16 108 18 168 2 42-12 82 8 124 2v96H0Z"
       />
       <path
-        d="M0 206c86-48 150-8 224-28 78-22 120 28 196 4 70-22 130 10 220-8v186H0Z"
-        fill={stage >= 5 ? "#175a49" : stage >= 2 ? "#6f8f4e" : "#a67c45"}
+        fill="#047857"
+        d="M0 156c74-22 128 10 196-4 78-16 118 24 188 6 64-16 112 14 176-2 28-8 54 6 80 2v56H0Z"
       />
-      <path
-        d="M0 236c90-28 150 22 236 4 86-18 130 30 214 8 78-20 120 16 190-2v114H0Z"
-        fill={stage >= 1 ? "#c6a56a" : "#d2b48a"}
-      />
-      <path d="M0 308c120-16 220 10 320-4 100-14 200 12 320-6v62H0Z" fill="#a88455" />
-      <g fill="none" stroke="#8a5a32" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M118 286l28 18-16 16" />
-        <path d="M250 300l22 14" />
-        <path d="M430 278l26 16-12 14" />
+      <path fill="#b45309" d="M0 196c90-18 150 10 230-2 86-14 128 16 206 2 78-14 128 10 204-4v28H0Z" />
+      <path fill="#047857" opacity="0.35" d="M0 204c100-10 170 8 260-2 90-10 150 10 240-2 50-6 90 4 140 0v18H0Z" />
+
+      <g clipPath={`url(#${uid}-cut)`}>
+        <rect x="0" y="214" width="640" height="36" fill="#b45309" />
+        <rect x="0" y="250" width="640" height="34" fill="#b45309" opacity="0.72" />
+        <rect x="0" y="284" width="640" height="36" fill="#064e3b" opacity="0.28" />
+        <rect x="0" y="320" width="640" height="40" fill="#064e3b" opacity="0.5" />
+        <path
+          fill="none"
+          stroke="#064e3b"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          d="M0 250h640M0 284h640M0 320h640"
+        />
+        <path
+          fill="none"
+          stroke="#064e3b"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          opacity="0.45"
+          d="M48 232h36M120 262h42M210 300h50M300 338h46M390 268h38M470 308h40M540 236h34M86 338h28M560 342h30"
+        />
+        <path
+          fill="none"
+          stroke="#f8faf9"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          opacity="0.35"
+          d="M70 270c18 8 22-6 40 2M250 292c16 6 20-8 38 0M430 330c20 6 18-8 36 0"
+        />
       </g>
-      {showCollect ? (
-        <g fill="none" stroke="#1d6a8a" strokeWidth="3" strokeLinecap="round">
-          <path d="M168 214c28 28 52 40 92 58" />
-          <path d="M470 208c-24 30-48 46-86 62" />
+      <path fill="none" stroke="#064e3b" strokeWidth="2" d="M0 214h640" />
+
+      <WaterLayer on={shown >= 0}>
+        <path
+          fill="none"
+          stroke="#064e3b"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity="0.55"
+          d="M78 188l22 10-10 12M168 192l18 8M430 186l24 12-8 10M512 190l16 8"
+        />
+        <path fill="none" stroke="#064e3b" strokeWidth="1.8" strokeLinecap="round" d="M96 196v-16M92 186l4 6 6-8" />
+        <path fill="none" stroke="#064e3b" strokeWidth="1.8" strokeLinecap="round" d="M548 198v-14M544 190l4 6 6-7" />
+        <ellipse cx="214" cy="208" rx="7" ry="3.2" fill="#b45309" />
+        <ellipse cx="468" cy="206" rx="6" ry="2.8" fill="#b45309" />
+      </WaterLayer>
+
+      <WaterLayer on={shown >= 1}>
+        <g fill="#0369a1" opacity="0.38">
+          <ellipse cx="168" cy="78" rx="48" ry="16" />
+          <ellipse cx="206" cy="72" rx="34" ry="14" />
+          <ellipse cx="318" cy="70" rx="42" ry="15" />
+          <ellipse cx="352" cy="66" rx="28" ry="12" />
         </g>
-      ) : null}
-      {showTank ? (
-        <g>
-          <ellipse cx="330" cy="292" rx="112" ry="28" fill="#8d6944" />
-          <ellipse cx="330" cy="286" rx="96" ry="18" fill="#1d4f7a" />
-          <ellipse cx="318" cy="282" rx="48" ry="6" fill="#7eafc4" opacity="0.65" />
+        <g fill="none" stroke="#0369a1" strokeWidth="2" strokeLinecap="round">
+          <path d="M138 98v16M162 104v20M188 98v14M214 106v18" />
+          <path d="M292 92v16M318 98v20M344 92v14M368 100v18" />
+          <path d="M470 108v14M494 114v18M518 108v12" />
         </g>
-      ) : null}
-      {showGround ? (
-        <g fill="none" stroke="#1d4f7a" strokeWidth="1.6" strokeDasharray="3 4" strokeLinecap="round">
-          <path d="M286 312v34" />
-          <path d="M330 316v36" />
-          <path d="M374 312v32" />
+      </WaterLayer>
+
+      <WaterLayer on={shown >= 2}>
+        <g fill="none" stroke="#0369a1" strokeWidth="2.4" strokeLinecap="round">
+          <path d="M86 168c28 18 52 28 86 40 22 8 48 10 78 8" />
+          <path d="M148 160c22 20 40 32 72 42" />
+          <path d="M548 164c-26 20-48 32-86 42-18 6-40 8-62 6" />
+          <path d="M500 158c-18 18-36 30-64 40" />
         </g>
-      ) : null}
-      {showCrop ? (
-        <g fill="none" stroke="#175a49" strokeWidth="2" strokeLinecap="round">
-          <path d="M508 292v-28M500 276l8 8 8-10" />
-          <path d="M544 300v-24M536 286l8 8 8-8" />
-          <path d="M578 288v-22M570 276l8 6 8-8" />
+        <g fill="#14b8a6" opacity="0.55">
+          <ellipse cx="248" cy="214" rx="10" ry="3.4" />
+          <ellipse cx="392" cy="214" rx="10" ry="3.4" />
         </g>
-      ) : null}
-      {teaser ? null : (
-        <g fontSize="15">
-          <a href={storyHref(locale, "film-jalyukta")}>
-            <text x="28" y="198" fill="#f6f1e4" textDecoration="underline">
-              {pick(locale, { mr: "पाणी चित्रपट", en: "Water film" })}
-            </text>
-          </a>
-          {showTank ? (
-            <a href={storyHref(locale, "press-morshet")}>
-              <text x="248" y="278" fill="#f6f1e4" textDecoration="underline">
-                {pick(locale, { mr: "मोरशेत", en: "Morshet" })}
-              </text>
-            </a>
-          ) : null}
-          {showTank ? (
-            <a href={storyHref(locale, "press-palasthika")}>
-              <text x="360" y="278" fill="#f6f1e4" textDecoration="underline">
-                {pick(locale, { mr: "पळसठिका", en: "Palasthika" })}
-              </text>
-            </a>
-          ) : null}
-          {showCrop ? (
-            <a href={storyHref(locale, "press-drip")}>
-              <text x="500" y="248" fill="#0e3d31" textDecoration="underline">
-                {pick(locale, { mr: "शक्य फायदा", en: "Possible benefit" })}
-              </text>
-            </a>
-          ) : null}
+      </WaterLayer>
+
+      <WaterLayer on={shown >= 3}>
+        <ellipse cx="320" cy="228" rx="118" ry="22" fill="#b45309" />
+        <ellipse cx="320" cy="222" rx="102" ry="16" fill="#0369a1" />
+        <ellipse cx="304" cy="218" rx="46" ry="5" fill="#14b8a6" opacity="0.7" />
+        <g fill="#f8faf9" stroke="#064e3b" strokeWidth="1.4">
+          <ellipse cx="214" cy="220" rx="8" ry="5" />
+          <ellipse cx="236" cy="232" rx="8" ry="5" />
+          <ellipse cx="262" cy="238" rx="8" ry="5" />
+          <ellipse cx="292" cy="242" rx="8" ry="5" />
+          <ellipse cx="324" cy="243" rx="8" ry="5" />
+          <ellipse cx="356" cy="241" rx="8" ry="5" />
+          <ellipse cx="384" cy="236" rx="8" ry="5" />
+          <ellipse cx="408" cy="228" rx="8" ry="5" />
+          <ellipse cx="424" cy="216" rx="8" ry="5" />
+          <ellipse cx="400" cy="208" rx="8" ry="5" />
+          <ellipse cx="368" cy="204" rx="8" ry="5" />
+          <ellipse cx="334" cy="202" rx="8" ry="5" />
+          <ellipse cx="300" cy="203" rx="8" ry="5" />
+          <ellipse cx="268" cy="206" rx="8" ry="5" />
+          <ellipse cx="240" cy="212" rx="8" ry="5" />
         </g>
-      )}
+      </WaterLayer>
+
+      <WaterLayer on={shown >= 4}>
+        <g fill="none" stroke="#0369a1" strokeWidth="1.8" strokeDasharray="3 5" strokeLinecap="round">
+          <path d="M286 244v72" />
+          <path d="M320 248v78" />
+          <path d="M354 244v70" />
+        </g>
+        <g fill="#14b8a6">
+          <path d="M282 312 286 320l4-8z" />
+          <path d="M316 322 320 330l4-8z" />
+          <path d="M350 310 354 318l4-8z" />
+        </g>
+        <path
+          fill="#0369a1"
+          opacity="0.28"
+          d="M210 328c40 10 80-8 120 2 40 10 78-8 118 0 28 6 52-4 78 2v28H210Z"
+        />
+      </WaterLayer>
+
+      <WaterLayer on={shown >= 5}>
+        <g fill="none" stroke="#064e3b" strokeWidth="2" strokeLinecap="round">
+          <path d="M508 206v-26M500 190l8 8 8-10" />
+          <path d="M536 210v-22M528 196l8 8 8-8" />
+          <path d="M564 204v-24M556 190l8 7 8-9" />
+          <path d="M592 208v-20M584 196l8 6 8-8" />
+        </g>
+        <g fill="#047857">
+          <path d="M508 186c-8-.4-12-3.4-12.2-6.6 5 .6 8.2 2.8 12.2 5.4z" />
+          <path d="M508 184c7.4-.6 11.4-3.4 11.6-6.6-4.8.8-8 2.8-11.6 5.4z" />
+          <path d="M536 192c-7.2-.4-10.8-3-11-6 4.6.6 7.4 2.6 11 5z" />
+          <path d="M536 190c6.8-.6 10.4-3.2 10.6-6.2-4.4.8-7.4 2.6-10.6 5z" />
+          <path d="M564 186c-7.6-.4-11.4-3.2-11.6-6.2 4.8.6 7.8 2.6 11.6 5.2z" />
+          <path d="M564 184c7-.6 10.8-3.2 11-6.2-4.6.8-7.6 2.6-11 5z" />
+        </g>
+        <path fill="none" stroke="#14b8a6" strokeWidth="1.6" strokeLinecap="round" d="M498 208h104" />
+      </WaterLayer>
     </svg>
   );
 }
@@ -298,49 +360,68 @@ function WaterJourneySteps({ locale }: { locale: Locale }) {
     if (!list) return;
     const steps = Array.from(list.querySelectorAll<HTMLLIElement>("li.water-step"));
     if (!steps.length) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        if (!visible.length) return;
-        visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const index = steps.indexOf(visible[0].target as HTMLLIElement);
-        if (index >= 0) setActive((current) => (current === index ? current : index));
-      },
-      { root: null, rootMargin: "-45% 0px -20% 0px", threshold: [0.01, 0.25, 0.5, 0.75] },
-    );
-    steps.forEach((step) => observer.observe(step));
-    return () => observer.disconnect();
+    const compact = window.matchMedia("(max-width: 799px)");
+    const stageEl = list.previousElementSibling;
+    const topInset = () => {
+      if (!compact.matches) return Math.round(window.innerHeight * 0.45);
+      const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      const drawing = stageEl instanceof HTMLElement ? stageEl.getBoundingClientRect().bottom : header;
+      return Math.round(Math.max(header, drawing) + 8);
+    };
+    const update = () => {
+      const inset = topInset();
+      let next = 0;
+      let best = -1;
+      steps.forEach((step, index) => {
+        const rect = step.getBoundingClientRect();
+        const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, inset);
+        if (visible > best) {
+          best = visible;
+          next = index;
+        }
+      });
+      setActive((current) => (current === next ? current : next));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [reduced]);
 
   const stage = reduced ? STEPS.length - 1 : active;
 
   return (
     <>
-      <div className="water-scene">
-        <WaterScene stage={stage} locale={locale} />
+      <div className="water-layout">
+        <div className="water-stage water-scene">
+          <WaterScene stage={stage} locale={locale} />
+        </div>
+        <ol className="plain-list stack" ref={listRef}>
+          {STEPS.map((step, index) => {
+            const on = reduced || index === active;
+            return (
+              <li
+                key={step.id}
+                className={on ? "water-step is-active" : "water-step"}
+                aria-current={!reduced && index === active ? "step" : undefined}
+              >
+                <div className="water-step-title">
+                  <span aria-hidden="true">
+                    <WaterStepIcon id={STEP_ICON_ID[step.id]} />
+                  </span>
+                  <h3>{pick(locale, step.title)}</h3>
+                </div>
+                <p>{pick(locale, step.body)}</p>
+                <StepLinks locale={locale} links={step.links} />
+              </li>
+            );
+          })}
+        </ol>
       </div>
       <p className="water-idea">{pick(locale, IDEA)}</p>
-      <ol className="plain-list stack" ref={listRef}>
-        {STEPS.map((step, index) => {
-          const on = reduced || index === active;
-          return (
-            <li
-              key={step.id}
-              className={on ? "water-step is-active" : "water-step"}
-              aria-current={!reduced && index === active ? "step" : undefined}
-            >
-              <div className="water-step-title">
-                <span aria-hidden="true">
-                  <WaterStepIcon id={STEP_ICON_ID[step.id]} />
-                </span>
-                <h3>{pick(locale, step.title)}</h3>
-              </div>
-              <p>{pick(locale, step.body)}</p>
-              <StepLinks locale={locale} links={step.links} />
-            </li>
-          );
-        })}
-      </ol>
     </>
   );
 }
@@ -349,36 +430,42 @@ export function WaterTeaser({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
     <aside className="water-teaser" aria-label={en ? "Water story" : "पाणी कहाणी"}>
-      <WaterScene stage={3} locale={locale} teaser />
-      <span aria-hidden="true" style={{ display: "inline-flex", color: "var(--green-dark)" }}>
-        <WaterStepIcon id="tank" />
-      </span>
-      <p>
-        {en ? (
-          <>
-            The Ane plateau is described as drought-prone and this picture points to the{" "}
-            <a href={localeHref(locale, "/village/story#film-jalyukta")}>water film</a>
-            , while newspapers reported percolation tanks at{" "}
-            <a href={localeHref(locale, "/village/story#press-morshet")}>Morshet</a>
-            {" and "}
-            <a href={localeHref(locale, "/village/story#press-palasthika")}>Palasthika</a>
-            , shown here as an idea and not a measured result.
-          </>
-        ) : (
-          <>
-            आणे पठार दुष्काळी भागात गणले जाते, ही नोंद{" "}
-            <a href={localeHref(locale, "/village/story#film-jalyukta")}>पाणी चित्रपटाकडे</a>
-            {" "}जाते, आणि वर्तमानपत्रांनी{" "}
-            <a href={localeHref(locale, "/village/story#press-morshet")}>मोरशेत</a>
-            {" "}व{" "}
-            <a href={localeHref(locale, "/village/story#press-palasthika")}>पळसठिका</a>
-            {" "}पाझर तलाव नोंदवले, हे येथे कल्पनेचे चित्रण आहे, मोजलेला निकाल नाही.
-          </>
-        )}
-      </p>
-      <p>
-        <a href={localeHref(locale, "/village/story")}>{en ? "Water story" : "पाणी कहाणी"}</a>
-      </p>
+      <div className="water-teaser-grid">
+        <div className="water-scene">
+          <WaterScene stage={3} locale={locale} teaser />
+        </div>
+        <div>
+          <span aria-hidden="true" style={{ display: "inline-flex", color: "var(--green-dark)" }}>
+            <WaterStepIcon id="tank" />
+          </span>
+          <p>
+            {en ? (
+              <>
+                The Ane plateau is described as drought-prone and this picture points to the{" "}
+                <a href={localeHref(locale, "/village/story#film-jalyukta")}>water film</a>
+                , while newspapers reported percolation tanks at{" "}
+                <a href={localeHref(locale, "/village/story#press-morshet")}>Morshet</a>
+                {" and "}
+                <a href={localeHref(locale, "/village/story#press-palasthika")}>Palasthika</a>
+                , shown here as an idea and not a measured result.
+              </>
+            ) : (
+              <>
+                आणे पठार दुष्काळी भागात गणले जाते, ही नोंद{" "}
+                <a href={localeHref(locale, "/village/story#film-jalyukta")}>पाणी चित्रपटाकडे</a>
+                {" "}जाते, आणि वर्तमानपत्रांनी{" "}
+                <a href={localeHref(locale, "/village/story#press-morshet")}>मोरशेत</a>
+                {" "}व{" "}
+                <a href={localeHref(locale, "/village/story#press-palasthika")}>पळसठिका</a>
+                {" "}पाझर तलाव नोंदवले, हे येथे कल्पनेचे चित्रण आहे, मोजलेला निकाल नाही.
+              </>
+            )}
+          </p>
+          <p>
+            <a href={localeHref(locale, "/village/story")}>{en ? "Water story" : "पाणी कहाणी"}</a>
+          </p>
+        </div>
+      </div>
     </aside>
   );
 }

@@ -86,59 +86,81 @@ const POSTERS: Record<ExplainerId, Poster> = {
   },
 };
 
+const posterStroke = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.75,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+const posterAccent = {
+  fill: "var(--teal)",
+  fillOpacity: 0.28,
+  stroke: "none",
+} as const;
+
 function PosterIcon({ id }: { id: ExplainerId }) {
   const common = {
-    width: 36,
-    height: 36,
-    viewBox: "0 0 36 36",
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
     "aria-hidden": true as const,
     focusable: false as const,
   };
   if (id === "codes") {
     return (
       <svg {...common}>
-        <rect x="4" y="6" width="28" height="24" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M9 14h18M9 20h12M9 26h8" fill="none" stroke="currentColor" strokeWidth="2" />
+        <rect {...posterAccent} x="4.2" y="5.2" width="15.6" height="13.6" rx="1.6" />
+        <rect {...posterStroke} x="4.2" y="5.2" width="15.6" height="13.6" rx="1.6" />
+        <path {...posterStroke} d="M7.4 9.4h9.2M7.4 12.2h6.4M7.4 15h4.2" />
       </svg>
     );
   }
   if (id === "post") {
     return (
       <svg {...common}>
-        <rect x="4" y="9" width="28" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M5 11l13 9 13-9" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path {...posterAccent} d="M4.4 8.2h15.2v8.8H4.4z" />
+        <rect {...posterStroke} x="3.6" y="7.2" width="16.8" height="10.4" rx="1.4" />
+        <path {...posterStroke} d="M4.2 8.2 12 13.4 19.8 8.2" />
       </svg>
     );
   }
   if (id === "service") {
     return (
       <svg {...common}>
-        <path d="M18 4l12 6v8c0 7-5.2 11.2-12 14C11.2 29.2 6 25 6 18V10l12-6z" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M12 18h12M18 12v12" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path {...posterAccent} d="M12 4.4 19.4 8v5.2c0 4.2-3.1 6.8-7.4 8.4C7.7 20 4.6 17.4 4.6 13.2V8z" />
+        <path {...posterStroke} d="M12 3.6 20.2 7.6v5.6c0 4.6-3.4 7.4-8.2 9.2C7.2 20.6 3.8 17.8 3.8 13.2V7.6z" />
+        <path {...posterStroke} d="M8.4 12.2h7.2M12 8.6v7.2" />
       </svg>
     );
   }
   if (id === "farm") {
     return (
       <svg {...common}>
-        <path d="M18 30V16" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M18 18c-6-1-9-6-8-10 5 1 8 5 8 10zM18 16c6-2 10-6 9-11-5 1-8 6-9 11z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path {...posterAccent} d="M12 12.4c-3.6-.6-5.4-3.4-4.8-6 3 .6 4.6 2.8 4.8 6z" />
+        <path {...posterStroke} d="M12 20.2V10.4" />
+        <path {...posterStroke} d="M12 12.4c-3.6-.6-5.4-3.4-4.8-6 3 .6 4.6 2.8 4.8 6" />
+        <path {...posterStroke} d="M12 11.2c3.4-1.2 5.6-3.6 5.2-6.4-3 .6-4.8 3.2-5.2 6.4" />
+        <path {...posterStroke} d="M7.2 20.4h9.6" />
       </svg>
     );
   }
   if (id === "reach") {
     return (
       <svg {...common}>
-        <circle cx="18" cy="14" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M18 18v8M10 30h16" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M8 24h6M22 24h6" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle {...posterAccent} cx="12" cy="11" r="2" />
+        <path {...posterStroke} d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+        <circle {...posterStroke} cx="12" cy="11" r="2" />
       </svg>
     );
   }
   return (
     <svg {...common}>
-      <path d="M8 8h14l6 6v14H8z" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M22 8v6h6M12 18h12M12 23h8" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path {...posterAccent} d="M14.2 4.2 17.8 7.8h-3.6z" />
+      <path {...posterStroke} d="M6.4 4.2h7.8L17.8 7.8v12H6.4z" />
+      <path {...posterStroke} d="M14.2 4.2v3.6h3.6" />
+      <path {...posterStroke} d="M9 12h6.4M9 15.2h4.4" />
     </svg>
   );
 }

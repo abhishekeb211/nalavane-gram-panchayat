@@ -12,10 +12,12 @@ function PlaceCard({
   entry,
   locale,
   figure,
+  hideNote = false,
 }: {
   entry: TourismEntry;
   locale: Locale;
   figure?: ReactNode;
+  hideNote?: boolean;
 }) {
   return (
     <article className="card" id={entry.id}>
@@ -28,7 +30,7 @@ function PlaceCard({
         {locale === "en" ? "Source" : "स्रोत"}: {tx(entry.source, locale)}
         {entry.date ? ` · ${formatDate(entry.date, locale)}` : ""}
       </p>
-      {entry.note === OUTSIDE_NOTE ? (
+      {hideNote ? null : entry.note === OUTSIDE_NOTE ? (
         <p className="pending-note">{tx(entry.note, locale)}</p>
       ) : (
         <SourceStatus locale={locale}>
@@ -114,7 +116,7 @@ export async function TourismPage() {
               ? "Forts, ghats, and Ashtavinayak temples in Junnar taluka. They are not in Nalavane and are not run by Nalavane Gram Panchayat."
               : "जुन्नर तालुक्यातील किल्ले, घाट आणि अष्टविनायक मंदिरे. ती नळवणे गावात नाहीत आणि नळवणे ग्रामपंचायत ती चालवत नाही."}
           </p>
-          <p className="pending-note">{tx(OUTSIDE_NOTE, locale)}</p>
+          <p className="section-note">{tx(OUTSIDE_NOTE, locale)}</p>
           <p>
             {locale === "en"
               ? "The pictures below are Junnar town and a 2010 taluka map. They do not show the forts or temples listed under them. Nalavane is not marked on that map."
@@ -125,7 +127,7 @@ export async function TourismPage() {
             {junnarMap ? <LicensedFigure locale={locale} photo={junnarMap} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
           </div>
           {nearby.map((entry) => (
-            <PlaceCard key={entry.id} entry={entry} locale={locale} />
+            <PlaceCard key={entry.id} entry={entry} locale={locale} hideNote />
           ))}
         </section>
         <p>

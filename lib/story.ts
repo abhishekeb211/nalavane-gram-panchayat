@@ -126,8 +126,8 @@ export const STORY_FRAMES: StoryFrame[] = [
   {
     id: "glimpse-tank",
     src: "/story/video-1/glimpse_02_149s.jpg",
-    width: 1280,
-    height: 720,
+    width: 1920,
+    height: 1080,
     alt: text(
       "पावसाळी धुक्यात दगडी कडेचा तलाव, मध्ये झाडांचे छोटे बेट आणि मागे हिरव्या टेकड्या. पडद्यावर मजकूर: ग्रामपंचायत नळवणे SB Production Pvt. Ltd.",
       "A misty monsoon tank with a stone edge, a small island of trees, and green hills behind. On-screen text: ग्रामपंचायत नळवणे SB Production Pvt. Ltd.",

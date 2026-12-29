@@ -19,7 +19,7 @@ import {
   publishedResolutions,
   upcomingMeetings,
 } from "@/lib/content";
-import { englishMissing, formatDate, paragraphs, tx } from "@/lib/format";
+import { englishMissing, formatDate, paragraphs, tx, withoutRepeatedPhotoCaveat } from "@/lib/format";
 import { DOC_CATEGORIES, docCategoryLabel, ui, workStatusLabel } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { PRESS_PHOTOS } from "@/lib/story";
@@ -549,6 +549,11 @@ export async function WorksPage({ status }: { status: string }) {
               ? "These pictures are press records. They are not rows in the works list below."
               : "ही छायाचित्रे वर्तमानपत्र नोंदी आहेत. खालील कामांच्या यादीतील नोंदी नाहीत."}
           </p>
+          <p className="section-note">
+            {locale === "en"
+              ? "These are newspaper photographs, not official Gram Panchayat photographs."
+              : "ही वर्तमानपत्राची छायाचित्रे आहेत, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
+          </p>
           <div className="band two">
             {PRESS_PHOTOS.filter((photo) => photo.cardId !== "press-drip").map((photo) => (
               <MediaFigure
@@ -557,7 +562,7 @@ export async function WorksPage({ status }: { status: string }) {
                 width={photo.width}
                 height={photo.height}
                 alt={tx(photo.alt, locale)}
-                caption={tx(photo.caption, locale)}
+                caption={withoutRepeatedPhotoCaveat(tx(photo.caption, locale))}
                 sizes="(min-width: 800px) 40vw, 100vw"
                 cutout
               />
@@ -597,7 +602,7 @@ export async function WorksPage({ status }: { status: string }) {
             {works.map((work) => <WorkCard key={work.id} work={work} locale={locale} />)}
           </div>
         ) : <EmptyNote kind="work">{copy.noWorks}</EmptyNote>}
-        <UpdatedLine locale={locale} iso="2026-12-25" />
+        <UpdatedLine locale={locale} iso="2026-12-29" />
       </div>
     </div>
   );
