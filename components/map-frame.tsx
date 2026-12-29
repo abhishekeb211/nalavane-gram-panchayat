@@ -20,8 +20,11 @@ export function MapFrame({ locale, places }: { locale: Locale; places: MapPlace[
       <figure className="map-frame">
         <iframe title={copy.mapOsmTitle} src={OSM_SRC} loading="lazy" />
         <figcaption>
-          <p>
-            {copy.mapSelected}: {copy.mapNalavane}
+          <p className="map-selected-row">
+            <span>
+              {copy.mapSelected}: <strong>{copy.mapNalavane}</strong>
+            </span>
+            <span className="map-coords">19.1926° N, 74.1954° E</span>
           </p>
           <p className="actions">
             <a className="btn" href={SITE.maps} target="_blank" rel="noopener noreferrer">

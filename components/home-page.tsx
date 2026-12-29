@@ -6,7 +6,7 @@ import { ui, workStatusLabel } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { SITE, localeHref } from "@/lib/site";
 import { PRESS_PHOTOS, STORY_FRAMES } from "@/lib/story";
-import { EmptyStateArt, HomeSymbol, StatIcon, WaveSeparator } from "@/components/village-art";
+import { CulturalBorder, EmptyStateArt, HomeSymbol, StatIcon, WaveSeparator } from "@/components/village-art";
 import { ExternalAnchor, OfficePanel, SourceStatus } from "./bits";
 import { MapFrame } from "./map-frame";
 import { LicensedFigure } from "./media-figure";
@@ -40,7 +40,7 @@ export async function HomePage() {
   const en = locale === "en";
   const stats = en
     ? [
-        { id: "tanks" as const, value: "2", label: "Percolation tanks", source: "Press · Pudhari, 28 June 2026" },
+        { id: "tanks" as const, value: "2", label: "Percolation tanks deepened (press)", source: "Morshet & Palasthika · Pudhari, 28 June 2026 (3 named in brief)" },
         { id: "irrigation" as const, value: "33", label: "Drip and sprinkler sets", source: "Press · Punya Nagari, 21 November 2026" },
         { id: "soil" as const, value: "About 1,900", label: "Trucks of silt and soil at Palasthika", source: "Press · Pudhari, 28 June 2026" },
         { id: "people" as const, value: "1,755", label: "People in Census 2011", source: "Census · Census of India, 2011" },
@@ -48,12 +48,25 @@ export async function HomePage() {
         { id: "pin" as const, value: "412410", label: "PIN", source: "India Post directory, ECI draft roll 2026, Maharashtra gazette" },
       ]
     : [
-        { id: "tanks" as const, value: "२", label: "पाझर तलाव", source: "बातमी · पुढारी, २८ जून २०२६" },
+        { id: "tanks" as const, value: "२", label: "खोलीकरण केलेले पाझर तलाव (बातमीत)", source: "मोरशेत व पळसठिका · पुढारी, २८ जून २०२६ (गाव माहितीत ३ नोंद)" },
         { id: "irrigation" as const, value: "३३", label: "ठिबक आणि तुषार संच", source: "बातमी · पुण्यनगरी, २१ नोव्हेंबर २०२६" },
         { id: "soil" as const, value: "सुमारे १,९००", label: "पळसठिका येथे ट्रक गाळ व माती", source: "बातमी · पुढारी, २८ जून २०२६" },
         { id: "people" as const, value: "१,७५५", label: "जनगणना २०११ मधील लोक", source: "जनगणना · जनगणना २०११" },
         { id: "crop" as const, value: "सोयाबीन", label: "मुख्य पीक", source: "गाव पान · गावाची वैशिष्ट्ये" },
         { id: "pin" as const, value: "४१२४१०", label: "पिन", source: "इंडिया पोस्ट निर्देशिका, निवडणूक आयोगाची २०२६ मसुदा यादी, महाराष्ट्र राजपत्र" },
+      ];
+  const heritage = en
+    ? [
+        { id: "hamlets", value: "18", title: "Hamlets and vastis", note: "Gaothan, Navlewadi, Surkulwadi, and 15 vastis named in the supplied village brief.", href: "/village#village-brief" },
+        { id: "codes", value: "185977", title: "Gram Panchayat LGD", note: "Single-village GP · Census code 555390 · PIN 412410 · Junnar, Pune.", href: "/village#about" },
+        { id: "boards", value: "1915–2010", title: "Painted office boards", note: "Historical Sarpanch terms (to 2010) and Gram Sevak terms (1966–2004).", href: "/village#officials" },
+        { id: "awards", value: "2", title: "Awards on page-5 form", note: "Tantamukta award and Paryavaran Santulit Samruddha Yojana (undated form note).", href: "/village#village-brief" },
+      ]
+    : [
+        { id: "hamlets", value: "१८", title: "वाड्या व वस्त्या", note: "गावठाण, नवलेवाडी, सुरकुलवाडी आणि इतर १५ वस्त्यांची गाव माहिती नोंदीत नावे.", href: "/village#village-brief" },
+        { id: "codes", value: "१८५९७७", title: "ग्रामपंचायत एलजीडी", note: "एकखंडी ग्रामपंचायत · गाव कोड ५५५३९० · पिन ४१२४१० · जुन्नर, पुणे.", href: "/village#about" },
+        { id: "boards", value: "१९१५–२०१०", title: "ऐतिहासिक कार्यालय फलक", note: "सरपंच कालवधी (२०१० पर्यंत) आणि ग्रामसेवक कालावधी (१९६६–२००४).", href: "/village#officials" },
+        { id: "awards", value: "२", title: "पान ५ नमुन्यातील पुरस्कार", note: "तंटामुक्त पुरस्कार व पर्यावरण संतुलित समृद्ध योजना (दिनांक नसलेला नमुना).", href: "/village#village-brief" },
       ];
   const figures = stats.filter((stat) => stat.id !== "crop" && stat.id !== "pin");
   const facts = stats.filter((stat) => stat.id === "crop" || stat.id === "pin");
@@ -71,6 +84,7 @@ export async function HomePage() {
             height: plantingFrame.height,
             alt: plantingFrame.alt,
             caption: plantingFrame.caption,
+            press: false,
           },
         ]
       : []),
@@ -82,6 +96,7 @@ export async function HomePage() {
       height: photo.height,
       alt: photo.alt,
       caption: photo.caption,
+      press: true,
     })),
   ];
 
@@ -269,6 +284,25 @@ export async function HomePage() {
             ))}
           </p>
         </section>
+        <section className="heritage-section" aria-labelledby="heritage-heading">
+          <CulturalBorder className="cultural-divider" />
+          <div className="section-head">
+            <h2 id="heritage-heading">{en ? "Nalavane at a glance" : "आपले नळवणे एका दृष्टीक्षेपात"}</h2>
+            <a href={localeHref(locale, "/village")}>{en ? "Full village profile" : "पूर्ण गाव माहिती"}</a>
+          </div>
+          <ul className="heritage-grid">
+            {heritage.map((item) => (
+              <li key={item.id}>
+                <a className="heritage-card" href={localeHref(locale, item.href)}>
+                  <strong className="heritage-value">{item.value}</strong>
+                  <span className="heritage-title">{item.title}</span>
+                  <span className="heritage-note">{item.note}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <CulturalBorder className="cultural-divider" />
+        </section>
         <WaterTeaser locale={locale} />
         <WaveSeparator className="wave-separator" />
         <section aria-labelledby="works-heading">
@@ -301,20 +335,29 @@ export async function HomePage() {
         {khandoba ? (
           <section className="culture-strip" aria-labelledby="culture-heading">
             <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 40vw, 100vw" />
-            <div>
-              <h2 id="culture-heading">{en ? "Idol of Khandoba" : "खंडोबाची मूर्ती"}</h2>
+            <div className="culture-copy">
+              <p className="culture-kicker">{en ? "Village heritage & faith" : "ग्रामदैवत आणि परंपरा"}</p>
+              <h2 id="culture-heading">{en ? "Shri Kulsami Khanderay (Idol of Khandoba)" : "श्री कुलस्वामी खंडेराय (खंडोबाची मूर्ती)"}</h2>
+              <p>
+                {en
+                  ? "The village page names Shri Kulsami Khanderay as the presiding deity of Nalavane, with the annual yatra on Chaitra Purnima. A newspaper report of 12 December 2026 also notes the 20th renovation anniversary programme at Champashashthi."
+                  : "गाव पानावर नळवणेचे ग्रामदैवत श्री कुलस्वामी खंडेराय आणि वार्षिक यात्रा चैत्र पौर्णिमेला असल्याची नोंद आहे. १२ डिसेंबर २०२६ च्या वर्तमानपत्र बातमीत चंपाषष्ठीच्या २० व्या वर्धापनदिन कार्यक्रमाचा उल्लेख आहे."}
+              </p>
               <SourceStatus locale={locale}>
                 <p>
                   {en
-                    ? "The photographer called this Nalawane. The village page names the deity Shri Kulsami Khanderay, with the yatra on Chaitra Purnima. This is the idol, not a photograph of the temple building."
-                    : "छायाचित्रकाराने हे नळवणे असे वर्णन केले आहे. गाव पान देवतेचे नाव श्री कुलस्वामी खंडेराय नोंदवते. यात्रा चैत्र पौर्णिमेला असते. हे मूर्तीचे छायाचित्र आहे, मंदिराच्या इमारतीचे नाही."}
+                    ? "The photographer described this idol as Nalawane. This is a photograph of the idol, not of the temple building or the December 2026 programme. Temple-trust detail is still pending."
+                    : "छायाचित्रकाराने हे नळवणे असे वर्णन केले आहे. हे मूर्तीचे छायाचित्र आहे, मंदिराच्या इमारतीचे किंवा डिसेंबर २०२६ च्या कार्यक्रमाचे नाही. देवस्थान ट्रस्टचा तपशील बाकी."}
                 </p>
               </SourceStatus>
-              <p className="actions">
+              <div className="actions">
                 <a className="btn secondary" href={localeHref(locale, "/tourism#khanderay")}>
                   {en ? "Tourism" : "पर्यटन"}
                 </a>
-              </p>
+                <a className="btn secondary" href={localeHref(locale, "/tourism#temple-event")}>
+                  {en ? "Champashashthi report" : "चंपाषष्ठी बातमी नोंद"}
+                </a>
+              </div>
             </div>
           </section>
         ) : null}
@@ -332,6 +375,7 @@ export async function HomePage() {
               <a key={item.id} href={localeHref(locale, item.href)}>
                 <figure>
                   <Image
+                    className={item.press ? "shot-press" : undefined}
                     src={item.src}
                     alt={tx(item.alt, locale)}
                     width={item.width}

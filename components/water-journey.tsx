@@ -181,10 +181,10 @@ function WaterScene({
         </clipPath>
       </defs>
       <rect width="640" height="360" fill={`url(#${uid}-sky)`} />
-      <text x="20" y="28" fill="#064e3b" fontSize="15">
+      <text x="20" y="30" fill="#064e3b" fontSize={teaser ? "20" : "16"}>
         {pick(locale, { mr: "कल्पनेचे चित्रण", en: "Illustration of an idea" })}
       </text>
-      <text x="20" y="50" fill="#047857" fontSize="16" fontWeight="700">
+      <text x="20" y={teaser ? "56" : "52"} fill="#047857" fontSize={teaser ? "22" : "18"} fontWeight="700">
         {stageName}
       </text>
 

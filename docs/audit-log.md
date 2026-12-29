@@ -46,3 +46,37 @@
 - Severity: low
 - Status: closed
 - Evidence: the story page shows the disclaimer once, and the drawing label follows the active step.
+
+## F8 — Cropped newspaper headlines in homepage strip
+
+- Severity: high
+- Status: closed
+- Evidence: `final_step_644.png` showed `.image-strip img` slicing all 3 Marathi press headlines via `object-cover`.
+- Fix: added `.shot-press` (`object-fit: contain` inside a crisp white bordered frame) for press clippings in `components/home-page.tsx` and `app/globals.css`. Verified uncropped in `final_step_687.png`.
+
+## F9 — Stock Create Next App favicon and missing social/manifest assets
+
+- Severity: medium
+- Status: closed
+- Evidence: `app/favicon.ico` dated from `8024cfe` and no `icon.svg`, `manifest.ts`, or `opengraph-image.tsx` existed.
+- Fix: added original Nalavane plateau/watershed vector crest in `app/icon.svg`, upgraded `BrandMark` in `components/site-header.tsx`, added `app/manifest.ts` and `app/opengraph-image.tsx` (`1200×630` PNG, zero external font dependency). Verified HTTP `200` on all three routes and visually inspected `og-preview.png`.
+
+## F10 — Homepage tank count framing, sparse Khandoba card, and missing village heritage showcase
+
+- Severity: medium
+- Status: closed
+- Evidence: homepage showed `2` percolation tanks without mentioning the 3rd tank named in `Nalavane_Info.pdf`; Khandoba right column had large empty whitespace; `CulturalBorder` was unused.
+- Fix: qualified the `2` tank stat card label/source, added a 4-card sourced heritage strip framed with `CulturalBorder` (18 hamlets, LGD `185977` / PIN `412410`, historical office boards `1915–2010`, 2 awards on the undated page-5 form), and expanded the Khandoba feature card with Chaitra Purnima + Champashashthi link.
+
+## F11 — Embedded OpenStreetMap iframe dark box in desktop webview
+
+- Severity: medium
+- Status: open (environment/external)
+- Evidence: `openstreetmap.org/export/embed.html` returns HTTP `200` and tiles rendered on mobile, but the embedded Chromium webview rendered the desktop iframe as a solid dark navy box across captures.
+- Mitigation applied: added `#e8f1ed` iframe background and a visible `19.1926° N, 74.1954° E` coordinate pill beside the Google Maps button in `components/map-frame.tsx`.
+
+## F12 — Minor CSS cleanup and baked-in mobile watermark clipping
+
+- Severity: low
+- Status: open
+- Evidence: `app/globals.css` still has 8 repeated top-level selectors (non-breaking), `HeroLandscape` and `prototype-banner.*` remain unused, and `glimpse_02_149s.jpg` / `planting.webp` clip the baked-in `SB Production Pvt. Ltd.` edge text on `390px` mobile. Waiting on approved village photography (`F2`) and optional CSS refactor.

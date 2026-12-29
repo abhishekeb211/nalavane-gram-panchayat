@@ -407,3 +407,13 @@ Live URL: `https://nalavane-gram-panchayat.vercel.app`
 - Last commits: `90490d5`, `8f949b0`, `47d6597`
 - Open gates: live deploy, approved village photograph, unpublished phone, hours, notices, forms, and works.
 - Gate: passed.
+
+## Phase 91 — Graphics, Visual Identity & Gram Panchayat Showcase Re-audit
+
+- Tasks:
+  - Ran static asset, SVG, CSS duplication, and WCAG AA contrast audit across `public/`, `components/`, and `app/globals.css`.
+  - Audited rendered desktop (`1280×800`), mobile (`390×844`), English (`/en`), High Contrast, Large Text, `/village`, `/village/story`, `/tourism`, and `/services/schemes` via browser subagent.
+  - Implemented P0/P1 fixes: `app/icon.svg`, `app/manifest.ts`, `app/opengraph-image.tsx`, upgraded `BrandMark` crest, `.shot-press` uncropped newspaper strip, hero bottom scrim + mobile framing, clarified `2` vs `3` tanks card, 4-card sourced heritage strip with `CulturalBorder`, balanced Khandoba card, enlarged `WaterTeaser` mobile SVG labels, clickable full-size `office-boards.jpg` link, map coordinate pill + light iframe fallback, equal-height `.stat-card`, and `@media print` stylesheet.
+- Tests: `npm run typecheck` (`0`), `npm run lint` (`0`), `npm run build` (`0` — `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image` static), `node scripts/smoke.mjs` (`passed`), metadata endpoint checks (`200`), and before/after browser re-verification (`0` console errors, `0` failed local requests, `0px` horizontal overflow on desktop & mobile).
+- Docs: updated `README.md`, `audit-log.md`, `agent-reasoning.md`, and `phase-log.md`.
+- Gate: passed (F1–F4 and F11–F12 remain open as documented).

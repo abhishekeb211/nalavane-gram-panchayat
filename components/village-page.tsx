@@ -359,14 +359,20 @@ export async function VillagePage() {
               <h3>{locale === "en" ? "Painted office board" : "रंगवलेला कार्यालय फलक"}</h3>
               <p>{tx(OFFICE_BOARD.body, locale)}</p>
               <figure className="board-figure">
-                {/* Static public photograph; width and height are set on the element. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={OFFICE_BOARD_PHOTO.src}
-                  width={OFFICE_BOARD_PHOTO.width}
-                  height={OFFICE_BOARD_PHOTO.height}
-                  alt={tx(OFFICE_BOARD_PHOTO.alt, locale)}
-                />
+                <a href={OFFICE_BOARD_PHOTO.src} target="_blank" rel="noopener noreferrer" className="board-zoom">
+                  {/* Static public photograph; width and height are set on the element. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={OFFICE_BOARD_PHOTO.src}
+                    width={OFFICE_BOARD_PHOTO.width}
+                    height={OFFICE_BOARD_PHOTO.height}
+                    alt={tx(OFFICE_BOARD_PHOTO.alt, locale)}
+                  />
+                  <span className="board-zoom-hint">
+                    {locale === "en" ? "Open full-size image" : "पूर्ण आकाराचे छायाचित्र उघडा"}
+                    <span className="visually-hidden"> ({copy.external})</span>
+                  </span>
+                </a>
               </figure>
               <p className="meta">
                 {locale === "en"

@@ -16,6 +16,13 @@ No official form is published. Sending **अधिकृत अर्ज** to `/
 
 Repeating the same disclaimer on every step made the story harder to read. The drawing label now follows the active step, and the disclaimer stays in one place.
 
+## Why the P0/P1 visual re-audit upgrades were chosen
+
+- **Uncropped press cutouts (`.shot-press`)**: browser capture proved `object-cover` sliced all three Marathi newspaper headlines on `/`; `object-fit: contain` on a white bordered card keeps headlines legible while `planting.webp` stays full-bleed.
+- **Original vector crest & zero-font-fetch OG image**: replaced the stock Next.js favicon with a plateau/watershed vector crest (avoiding the protected State Emblem of India) and rendered `opengraph-image.tsx` in English because no standalone Devanagari `.ttf` is bundled in the repo or CI runner (preventing tofu boxes).
+- **Sourced heritage showcase & balanced Khandoba card**: elevated existing verified facts (18 hamlets, LGD `185977` / PIN `412410`, painted office boards `1915–2010`, 2 awards on the undated page-5 form) and surfaced the Khandoba/Champashashthi context beside the photo without inventing records.
+- **Print stylesheet & `office-boards.jpg` full-size link**: lets villagers print clean guidance checklists and zoom into historical board photographs on mobile.
+
 ## What was rejected
 
 - Inventing a village photograph, phone number, office hours, notice, form, or work.
