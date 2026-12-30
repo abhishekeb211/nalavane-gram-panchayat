@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   // Pages read JSON that staff can change without a rebuild. Cache Components
   // would prerender a shell and could keep new notices off the public site.
   poweredByHeader: false,
+  images: {
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [64, 128, 256, 384, 512],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

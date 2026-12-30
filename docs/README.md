@@ -1,8 +1,8 @@
 # Documentation list
 
-Last passed phase: 93
-Last commits: `ddbd70b`, `0d9902d`, `8be602e`
-Deploy: held. The live URL still serves the old homepage.
+Last passed phase: 94
+Last commits: `ddbd70b`, `0d9902d`, `8be602e`, `c283a25`
+Deploy: live on `https://nalavane-gram-panchayat.vercel.app/` (Vercel production).
 
 - [engineering-loop.md](engineering-loop.md): the implement, test, fix, document, and audit loop used for each phase.
 - [phase-log.md](phase-log.md): one entry per phase, with tasks, files, tests, fixes, and the gate.
@@ -15,6 +15,5 @@ Deploy: held. The live URL still serves the old homepage.
 
 ## Open gates
 
-- The live site has not been deployed.
 - No approved village photograph is available.
 - Phone, office hours, notices, forms, and works stay unpublished until the Gram Panchayat supplies approved records.

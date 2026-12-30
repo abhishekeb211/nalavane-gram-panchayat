@@ -3,9 +3,8 @@
 ## F1 — Live site is not the current local homepage
 
 - Severity: high
-- Status: open
-- Evidence: `https://nalavane-gram-panchayat.vercel.app/` no longer shows `पाण्याने बदललेलं नळवणे`. It now shows `आपलं नळवणे, आपला अभिमान`, a labelled drawing hero, the line `या पानावर गावाचे मंजूर छायाचित्र अद्याप नाही.`, four service cards, six figure cards including soybean and PIN, and a gallery of original graphics. Junnar town and the taluka map are not in that homepage gallery. Neighbouring names on the live map are still place buttons. The live page does not show the local film-frame hero, the four-figure row, or the film and press picture strip.
-- Why it stays open: deploy was not approved.
+- Status: closed
+- Evidence: `git push origin master` (`c283a25`) deployed to Vercel production (`dpl_DrNJEQFfC15nWSjKb3Kb2ShFYL8b`, `READY`) on `https://nalavane-gram-panchayat.vercel.app/`. Live browser verification confirmed the frosted light Monsoon Fresh header, removed spelling bar, hero film frame & quick-fact chips, hydrogeological `WaterTeaser`, 12-month `PercolationTankAtlas`, uncropped `.shot-press` archival cards, interactive `NeighbourRadarMap` (`0` text overlaps), live HTTPS OpenStreetMap tiles, `/village` data charts, `/services` charter chips & appeal chain, `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image`, and `0` Vercel runtime errors.
 
 ## F2 — No approved village photograph
 
@@ -68,12 +67,12 @@
 - Evidence: homepage showed `2` percolation tanks without mentioning the 3rd tank named in `Nalavane_Info.pdf`; Khandoba right column had large empty whitespace; `CulturalBorder` was unused.
 - Fix: qualified the `2` tank stat card label/source, added a 4-card sourced heritage strip framed with `CulturalBorder` (18 hamlets, LGD `185977` / PIN `412410`, historical office boards `1915–2010`, 2 awards on the undated page-5 form), and expanded the Khandoba feature card with Chaitra Purnima + Champashashthi link.
 
-## F11 — Embedded OpenStreetMap iframe dark box in desktop webview
+## F11 — Embedded OpenStreetMap iframe dark box in local desktop webview
 
-- Severity: medium
-- Status: open (environment/external)
-- Evidence: `openstreetmap.org/export/embed.html` returns HTTP `200` and tiles rendered on mobile, but the embedded Chromium webview rendered the desktop iframe as a solid dark navy box across captures.
-- Mitigation applied: added `#e8f1ed` iframe background and a visible `19.1926° N, 74.1954° E` coordinate pill beside the Google Maps button in `components/map-frame.tsx`.
+- Severity: low
+- Status: mitigated (renders cleanly on live HTTPS production)
+- Evidence: local embedded Chromium webview rendered a dark compositor box on `localhost`, whereas live HTTPS production (`https://nalavane-gram-panchayat.vercel.app/`) renders OpenStreetMap mapnik tiles cleanly with the Nalavane marker, Ane, and NH61.
+- Mitigation applied: added a visible `19.1926° N, 74.1954° E` coordinate pill and paired the OSM iframe with the interactive SVG `NeighbourRadarMap` (`0–8 km` polar compass locator) in `components/map-frame.tsx`.
 
 ## F12 — Minor CSS cleanup and baked-in mobile watermark clipping
 

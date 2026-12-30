@@ -304,7 +304,7 @@ export async function VillagePage() {
                 height={tank.height}
                 alt={tx(tank.alt, locale)}
                 caption={tx(tank.caption, locale)}
-                sizes="(min-width: 800px) 40vw, 100vw"
+                sizes="(min-width: 800px) 560px, 100vw"
               />
               <p className="actions">
                 <a className="btn" href={localeHref(locale, "/village/story")}>
@@ -316,7 +316,7 @@ export async function VillagePage() {
           {khandoba ? (
             <article className="band-card">
               <h2>{locale === "en" ? "Idol of Khandoba" : "खंडोबाची मूर्ती"}</h2>
-              <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 40vw, 100vw" />
+              <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 560px, 100vw" />
               <p className="actions">
                 <a className="btn secondary" href={localeHref(locale, "/tourism#khanderay")}>
                   {locale === "en" ? "Tourism" : "पर्यटन"}

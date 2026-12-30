@@ -86,7 +86,7 @@ export async function TourismPage() {
           height={CHAMPASHASHTHI_PHOTO.height}
           alt={tx(CHAMPASHASHTHI_PHOTO.alt, locale)}
           caption={tx(CHAMPASHASHTHI_PHOTO.caption, locale)}
-          sizes="(min-width: 800px) 720px, 100vw"
+          sizes="(min-width: 800px) 474px, 100vw"
           cutout
         />
       );
@@ -142,8 +142,8 @@ export async function TourismPage() {
               : "खालील चित्रे जुन्नर शहर आणि २०१० चा तालुका नकाशा आहेत. त्यांत खाली दिलेले किल्ले किंवा मंदिरे दिसत नाहीत. त्या नकाशावर नळवणे चिन्हांकित नाही."}
           </p>
           <div className="band two">
-            {junnarTown ? <LicensedFigure locale={locale} photo={junnarTown} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
-            {junnarMap ? <LicensedFigure locale={locale} photo={junnarMap} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
+            {junnarTown ? <LicensedFigure locale={locale} photo={junnarTown} sizes="(min-width: 800px) 560px, 100vw" /> : null}
+            {junnarMap ? <LicensedFigure locale={locale} photo={junnarMap} sizes="(min-width: 800px) 560px, 100vw" /> : null}
           </div>
           <div className="two-col">
             {nearby.map((entry) => (

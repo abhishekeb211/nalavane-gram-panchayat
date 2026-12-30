@@ -34,7 +34,7 @@ export function MediaFigure({
         alt={alt}
         width={width}
         height={height}
-        sizes={sizes ?? `(min-width: 800px) min(50vw, ${width}px), 100vw`}
+        sizes={sizes ?? `(min-width: 900px) ${Math.min(width, 600)}px, 100vw`}
         preload={preload}
       />
       {caption || source ? (

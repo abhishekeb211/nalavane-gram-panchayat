@@ -635,7 +635,7 @@ export async function WorksPage({ status }: { status: string }) {
                 height={photo.height}
                 alt={tx(photo.alt, locale)}
                 caption={withoutRepeatedPhotoCaveat(tx(photo.caption, locale))}
-                sizes="(min-width: 800px) 40vw, 100vw"
+                sizes="(min-width: 800px) 560px, 100vw"
                 cutout
               />
             ))}

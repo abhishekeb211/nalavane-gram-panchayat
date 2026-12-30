@@ -368,7 +368,7 @@ export async function HomePage() {
         </section>
         {khandoba ? (
           <section className="culture-strip" aria-labelledby="culture-heading">
-            <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 40vw, 100vw" />
+            <LicensedFigure locale={locale} photo={khandoba} sizes="(min-width: 800px) 500px, 100vw" />
             <div className="culture-copy">
               <p className="culture-kicker">{en ? "Village heritage & faith" : "ग्रामदैवत आणि परंपरा"}</p>
               <h2 id="culture-heading">{en ? "Shri Kulsami Khanderay (Idol of Khandoba)" : "श्री कुलस्वामी खंडेराय (खंडोबाची मूर्ती)"}</h2>
@@ -418,7 +418,7 @@ export async function HomePage() {
                     alt={tx(item.alt, locale)}
                     width={item.width}
                     height={item.height}
-                    sizes="(min-width: 800px) 25vw, 100vw"
+                    sizes="(min-width: 1000px) 300px, (min-width: 800px) 50vw, 100vw"
                   />
                   <figcaption>{withoutRepeatedPhotoCaveat(tx(item.caption, locale))}</figcaption>
                 </figure>

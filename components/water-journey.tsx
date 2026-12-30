@@ -429,14 +429,19 @@ function WaterJourneySteps({ locale }: { locale: Locale }) {
       const inset = topInset();
       let next = 0;
       let best = -1;
-      steps.forEach((step, index) => {
-        const rect = step.getBoundingClientRect();
-        const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, inset);
-        if (visible > best) {
-          best = visible;
-          next = index;
-        }
-      });
+      const lastRect = steps[steps.length - 1].getBoundingClientRect();
+      if (lastRect.bottom <= inset) {
+        next = steps.length - 1;
+      } else {
+        steps.forEach((step, index) => {
+          const rect = step.getBoundingClientRect();
+          const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, inset);
+          if (visible > best) {
+            best = visible;
+            next = index;
+          }
+        });
+      }
       setManualStage(null);
       setActive((current) => (current === next ? current : next));
     };

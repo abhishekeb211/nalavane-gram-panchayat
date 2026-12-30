@@ -440,3 +440,12 @@ Live URL: `https://nalavane-gram-panchayat.vercel.app`
 - Tests: `npm run typecheck` (`0`), `npm run lint` (`0`), `npm run build` (`0`), `node scripts/smoke.mjs` (`passed`), and live browser QA across desktop `1280×800`, mobile `390×844`, and High Contrast mode (`0` console errors, `0` failed local requests, `0px` horizontal overflow).
 - Docs: updated `README.md`, `agent-reasoning.md`, and `phase-log.md`.
 - Gate: passed (F1–F4 and F11–F12 remain open as documented).
+
+## Phase 94 — Production Deployment Verification & Live Audit Polish
+
+- Tasks:
+  - Pushed Phases 91–93 (`c283a25`) to `origin/master`, confirmed Vercel production deployment `dpl_DrNJEQFfC15nWSjKb3Kb2ShFYL8b` (`READY`, `0` runtime errors), and audited `https://nalavane-gram-panchayat.vercel.app/` across 11 routes, `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image`, desktop (`1280×800`), mobile (`390×844`), English (`/en`), and High Contrast mode.
+  - Applied 3 live-audit polishes: capped `images.deviceSizes` at `1920` (with `512` in `imageSizes`) in `next.config.ts` and tightened `sizes` across `media-figure.tsx`, `photo-grid.tsx`, `home-page.tsx`, `village-page.tsx`, `tourism-page.tsx`, and `records.tsx` so Vercel CDN stops serving oversized `w=3840` upscales; raised `--anchor-offset` to `11.5rem` (`184px`) in `app/globals.css` for clean hash-anchor clearance beneath the `144px` sticky header; and clamped `WaterJourneySteps` scroll-spy to Stage `6` (`benefit`) when scrolled past Step 6 on `/village/story`.
+  - Closed `F1` in `docs/audit-log.md` and updated deployment status in `docs/README.md`.
+- Tests: `npm run typecheck` (`0`), `npm run lint` (`0`), `npm run build` (`0`), live Vercel production deployment verification, and follow-up browser confirmation of all 3 polishes.
+- Gate: passed (F2–F4 and F12 remain open as documented).

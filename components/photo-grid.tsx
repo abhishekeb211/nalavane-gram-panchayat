@@ -59,7 +59,7 @@ export function PhotoGrid({
                 alt={tx(cell.photo.alt, locale)}
                 width={cell.photo.width}
                 height={cell.photo.height}
-                sizes="(min-width: 800px) 33vw, 50vw"
+                sizes="(min-width: 1000px) 320px, (min-width: 800px) 33vw, 50vw"
                 style={{ width: "100%", height: "auto" }}
               />
             ) : cell.explainer ? (

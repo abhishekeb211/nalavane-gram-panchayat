@@ -35,6 +35,11 @@ Repeating the same disclaimer on every step made the story harder to read. The d
 - **Interactive polar neighbour-village radar alongside OpenStreetMap**: plotting all 10 distance-recorded neighbouring villages (`3.33 km` to `7.32 km`) on a compass rose turns a plain text list into an interactive geographic locator that still works immediately even when external OSM iframe tiles are blocked or slow (`F11`).
 - **Scannable civic decisions on `/services` and `/village`**: surfacing RTS charter days/fees, 3-tier appeal chains, 12-month percolation-tank water retention, `2,068 ha` land-use shares, and `408`-household hamlet bars lets residents grasp key facts visually before reading dense source paragraphs.
 
+## Why Phase 94 image sizing, anchor offset, and scroll-spy clamping were applied
+
+- **Capping `deviceSizes` at `1920` and fixing pixel-capped `sizes`**: the widest asset in `public/` is `1920×1080`, yet default Next.js `deviceSizes` caused high-DPR clients to request `w=3840` upscales on Vercel `/_next/image`, creating visible 1–2s placeholder flashes when scrolling into `/village`, `/tourism`, and `/works`. Tightening `sizes` and `deviceSizes` keeps CDN payloads lean for rural mobile networks.
+- **Sticky header hash-anchor clearance (`11.5rem`) and Stage 6 clamping**: raising `--anchor-offset` above the `144px` desktop header prevents `#land`/`#people`/`#officials` jump targets from tucking under the header, and clamping `WaterJourneySteps` when `lastRect.bottom <= inset` prevents the diagram from flashing back to Stage `1` when readers scroll into the press gallery below.
+
 ## What was rejected
 
 - Inventing a village photograph, phone number, office hours, notice, form, or work.
