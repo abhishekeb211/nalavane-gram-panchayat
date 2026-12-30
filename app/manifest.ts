@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Nalavane Gram Panchayat, Ane Plateau, Taluka Junnar, District Pune (PIN 412410, LGD 185977). Citizen services, water story, and village public record.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8faf9",
-    theme_color: "#064e3b",
+    background_color: "#f4f8f7",
+    theme_color: "#0d6e52",
     lang: "mr",
     icons: [
       {

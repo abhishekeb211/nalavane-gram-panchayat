@@ -22,6 +22,13 @@ import { STORY_FRAMES } from "@/lib/story";
 import { localeHref } from "@/lib/site";
 import { EmptyStateArt } from "@/components/village-art";
 import { Breadcrumbs, ExternalAnchor, UpdatedLine } from "./bits";
+import {
+  DemographicsAtlas,
+  HamletSettlementChart,
+  LandUseAtlas,
+  LeadershipCenturyStrip,
+  PercolationTankAtlas,
+} from "./civic-visuals";
 import { MapFrame } from "./map-frame";
 import { LicensedFigure, MediaFigure } from "./media-figure";
 import { PhotoGrid } from "./photo-grid";
@@ -190,6 +197,20 @@ function BoardTerms({
   );
 }
 
+function facilityCategoryLabel(category: string, locale: Locale): string {
+  if (locale !== "en") return category;
+  const map: Record<string, string> = {
+    शिक्षण: "Education",
+    आरोग्य: "Health",
+    टपाल: "Postal",
+    वित्त: "Banking",
+    व्यापार: "Commerce",
+    सहकार: "Cooperative & Dairy",
+    पाणी: "Water",
+  };
+  return map[category] ?? category;
+}
+
 export async function VillagePage() {
   const locale = await getLocale();
   const copy = ui(locale);
@@ -318,6 +339,8 @@ export async function VillagePage() {
             {blocks.map((block) => (
               <section className="card" id={block.id} key={block.id} aria-labelledby={`${block.id}-heading`}>
                 <h2 id={`${block.id}-heading`}>{tx(block.title, locale)}</h2>
+                {block.id === "land" ? <LandUseAtlas locale={locale} /> : null}
+                {block.id === "people" ? <DemographicsAtlas locale={locale} /> : null}
                 {block.id === "directory" ? (
                   <Fold summary={copy.openSection}>
                     <ProfileBody locale={locale} body={block.body} />
@@ -329,6 +352,7 @@ export async function VillagePage() {
             ))}
             <section className="card" id="village-brief" aria-labelledby="village-brief-heading">
               <h2 id="village-brief-heading">{tx(VILLAGE_BRIEF.title, locale)}</h2>
+              <HamletSettlementChart locale={locale} />
               <Fold summary={copy.openSection}>
                 <p>{tx(VILLAGE_BRIEF.intro, locale)}</p>
                 <ul>
@@ -343,6 +367,7 @@ export async function VillagePage() {
             </section>
             <section className="card" id="brief-water" aria-labelledby="brief-water-heading">
               <h2 id="brief-water-heading">{tx(BRIEF_WATER.title, locale)}</h2>
+              <PercolationTankAtlas locale={locale} />
               <p>{tx(BRIEF_WATER.body, locale)}</p>
               <p>{tx(BRIEF_WATER.hamlets, locale)}</p>
               <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(BRIEF_SOURCE, locale)}</p>
@@ -358,6 +383,7 @@ export async function VillagePage() {
               <p className="pending-note">{tx(PENDING, locale)}. {tx(VERIFY, locale)}.</p>
               <h3>{locale === "en" ? "Painted office board" : "रंगवलेला कार्यालय फलक"}</h3>
               <p>{tx(OFFICE_BOARD.body, locale)}</p>
+              <LeadershipCenturyStrip locale={locale} />
               <figure className="board-figure">
                 <a href={OFFICE_BOARD_PHOTO.src} target="_blank" rel="noopener noreferrer" className="board-zoom">
                   {/* Static public photograph; width and height are set on the element. */}
@@ -412,9 +438,10 @@ export async function VillagePage() {
             </section>
             <section className="card" id="facilities" aria-labelledby="facilities-heading">
               <h2 id="facilities-heading">{copy.facilities}</h2>
-              <div className="stack">
+              <div className="facility-grid">
                 {getFacilities().filter((item) => item.status === "published").map((item) => (
-                  <article key={item.id}>
+                  <article className="facility-card" key={item.id}>
+                    <span className="facility-tag">{facilityCategoryLabel(item.category, locale)}</span>
                     <h3>{tx(item.name, locale)}</h3>
                     <p>{item.detail ? tx(item.detail, locale) : null}</p>
                     {item.source ? <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(item.source, locale)}</p> : null}

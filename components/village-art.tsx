@@ -79,11 +79,11 @@ function RidgeOverlay() {
       focusable="false"
     >
       <path
-        fill="#064E3B"
+        fill="#0b5d46"
         opacity="0.18"
         d="M0 470l150-36 120 28 180-52 160 32 170-44 180 36 240-28V640H0Z"
       />
-      <path fill="#F8FAF9" opacity="0.42" d="M0 548h260l90-28h240l80 22h250l70-24H1200v122H0Z" />
+      <path fill="#f4f8f7" opacity="0.42" d="M0 548h260l90-28h240l80 22h250l70-24H1200v122H0Z" />
     </svg>
   );
 }
@@ -122,33 +122,33 @@ export function HeroLandscape({
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="1200" height="280" fill="#F8FAF9" />
-      <circle cx="168" cy="52" r="22" fill="#F59E0B" />
+      <rect width="1200" height="280" fill="#f4f8f7" />
+      <circle cx="168" cy="52" r="22" fill="#f59e0b" />
       <path
-        fill="#0369A1"
-        opacity="0.28"
+        fill="#0b6477"
+        opacity="0.24"
         d="M0 118 90 102l86 22 110-36 128 28 104-40 132 30 118-34 140 26 112-22 180 24V280H0Z"
       />
-      <path fill="#064E3B" d="M0 148h210l70-18h250l80 16h230l90-20H1200v152H0Z" />
-      <path fill="#047857" d="M0 188h1200v92H0Z" />
-      <path fill="#F59E0B" d="M36 206h268v48H36zm292 0h292v48H328z" />
+      <path fill="#0b5d46" d="M0 148h210l70-18h250l80 16h230l90-20H1200v152H0Z" />
+      <path fill="#0d6e52" d="M0 188h1200v92H0Z" />
+      <path fill="#f59e0b" d="M36 206h268v48H36zm292 0h292v48H328z" />
       <path
         fill="none"
-        stroke="#B45309"
+        stroke="#b8500b"
         strokeWidth="3"
         opacity="0.55"
         d="M36 222h268M36 238h268M328 222h292M328 238h292"
       />
-      <ellipse cx="930" cy="208" rx="176" ry="32" fill="#0369A1" />
+      <ellipse cx="930" cy="208" rx="176" ry="32" fill="#0b6477" />
       <path
         fill="none"
-        stroke="#14B8A6"
+        stroke="#0e7c7b"
         strokeWidth="5"
         strokeLinecap="round"
         opacity="0.85"
         d="M808 200c44-14 184-16 258 4"
       />
-      <path fill="#B45309" d="M742 228c90-14 304-14 392 0l18 20c-100 28-328 28-428 0z" />
+      <path fill="#b8500b" d="M742 228c90-14 304-14 392 0l18 20c-100 28-328 28-428 0z" />
     </svg>
   );
 }
@@ -620,9 +620,9 @@ export function CulturalBorder({ className }: { className?: string }) {
     <svg className={className} width="100%" height="16" aria-hidden="true" focusable="false">
       <defs>
         <pattern id={patternId} width="32" height="16" patternUnits="userSpaceOnUse">
-          <path d="M16 2.2 21.2 8 16 13.8 10.8 8Z" fill="none" stroke="#047857" strokeWidth="1.15" />
-          <circle cx="4" cy="8" r="1.15" fill="#B45309" />
-          <circle cx="28" cy="8" r="1.15" fill="#B45309" />
+          <path d="M16 2.2 21.2 8 16 13.8 10.8 8Z" fill="none" stroke="#0e7c7b" strokeWidth="1.2" />
+          <circle cx="4" cy="8" r="1.2" fill="#f59e0b" />
+          <circle cx="28" cy="8" r="1.2" fill="#f59e0b" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${patternId})`} />

@@ -139,13 +139,13 @@ function BrandMark() {
   return (
     <span className="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false">
-        <rect className="crest-bg" x="3" y="3" width="58" height="58" rx="14" fill="rgba(2,44,34,0.45)" stroke="var(--gold)" strokeWidth="2.2" />
-        <circle className="crest-sun" cx="43" cy="20" r="6" fill="var(--saffron)" />
+        <rect className="crest-bg" x="3" y="3" width="58" height="58" rx="15" fill="var(--green-dark)" stroke="var(--gold)" strokeWidth="2.2" />
+        <circle className="crest-sun" cx="43" cy="19.5" r="6" fill="var(--saffron)" />
         <path
           className="crest-ridge"
           d="M11 39c5.6-8.4 10.6-12 15.8-12 3.8 0 6.6 2.6 9.2 5.8 2.4-4.6 5.8-8.4 10.2-8.4 2.2 0 4.2.8 6.4 2.6"
           fill="none"
-          stroke="currentColor"
+          stroke="#ffffff"
           strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -154,7 +154,7 @@ function BrandMark() {
           className="crest-wave"
           d="M11 45.5c5.8 2.6 11.2 2.6 17 0s11.2-2.6 17 0c2.8 1.2 5.2 1.6 7.8.7"
           fill="none"
-          stroke="var(--teal)"
+          stroke="var(--teal-light)"
           strokeWidth="2.8"
           strokeLinecap="round"
         />
@@ -267,11 +267,7 @@ export function SiteHeader({
   }, [searchOpen, open]);
 
   return (
-    <>
-      <div className="preview-bar">
-        <p className="wrap">{copy.spellingNote}</p>
-      </div>
-      <header className="site-header" id="top">
+    <header className="site-header" id="top">
         <div className="wrap header-inner">
           <a className="brand" href={localeHref(locale, "/")}>
             <BrandMark />
@@ -335,6 +331,5 @@ export function SiteHeader({
           </div>
         </div>
       </header>
-    </>
   );
 }

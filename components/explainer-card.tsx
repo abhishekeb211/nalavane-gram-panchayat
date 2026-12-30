@@ -165,6 +165,116 @@ function PosterIcon({ id }: { id: ExplainerId }) {
   );
 }
 
+function PosterSchematic({ id, locale }: { id: ExplainerId; locale: Locale }) {
+  const en = locale === "en";
+  if (id === "post") {
+    const digits = en ? ["4", "1", "2", "4", "1", "0"] : ["४", "१", "२", "४", "१", "०"];
+    return (
+      <svg className="explainer-art" viewBox="0 0 220 52" aria-hidden="true" focusable="false">
+        <rect x="2" y="4" width="216" height="44" rx="8" fill="#ffffff" stroke="#cde0dc" />
+        {digits.map((d, idx) => (
+          <g key={idx}>
+            <rect x={12 + idx * 27} y="11" width="22" height="30" rx="4" fill="#fff8f1" stroke="#b8500b" strokeWidth="1.2" />
+            <text x={23 + idx * 27} y="31" textAnchor="middle" fill="#0b5d46" fontSize="14" fontWeight="700">
+              {d}
+            </text>
+          </g>
+        ))}
+        <circle cx="194" cy="26" r="13" fill="none" stroke="#0e7c7b" strokeWidth="1.3" strokeDasharray="3 2" />
+        <text x="194" y="29" textAnchor="middle" fill="#0e7c7b" fontSize="8.5" fontWeight="700">
+          B.O.
+        </text>
+      </svg>
+    );
+  }
+  if (id === "reach") {
+    return (
+      <svg className="explainer-art" viewBox="0 0 220 52" aria-hidden="true" focusable="false">
+        <rect x="2" y="4" width="216" height="44" rx="8" fill="#ffffff" stroke="#cde0dc" />
+        <line x1="24" y1="24" x2="196" y2="24" stroke="#0b6477" strokeWidth="2.4" strokeDasharray="4 3" />
+        <circle cx="24" cy="24" r="5.5" fill="#0d6e52" />
+        <circle cx="116" cy="24" r="5" fill="#0b6477" />
+        <circle cx="196" cy="24" r="5" fill="#b8500b" />
+        <text x="24" y="41" textAnchor="middle" fill="#0f2926" fontSize="9.5" fontWeight="700">
+          {en ? "0 km" : "नळवणे"}
+        </text>
+        <text x="116" y="14" textAnchor="middle" fill="#0b6477" fontSize="9.5" fontWeight="700">
+          {en ? "61 km" : "६१ कि.मी."}
+        </text>
+        <text x="196" y="41" textAnchor="middle" fill="#b8500b" fontSize="9.5" fontWeight="700">
+          {en ? "105 km" : "१०५ कि.मी."}
+        </text>
+      </svg>
+    );
+  }
+  if (id === "codes") {
+    return (
+      <svg className="explainer-art" viewBox="0 0 220 52" aria-hidden="true" focusable="false">
+        <rect x="2" y="4" width="216" height="44" rx="8" fill="#ffffff" stroke="#cde0dc" />
+        <line x1="44" y1="26" x2="176" y2="26" stroke="#0e7c7b" strokeWidth="1.8" />
+        <rect x="10" y="13" width="60" height="26" rx="6" fill="#e6f6f0" stroke="#0d6e52" />
+        <text x="40" y="29" textAnchor="middle" fill="#0b5d46" fontSize="10.5" fontWeight="700">
+          {en ? "185977" : "१८५९७७"}
+        </text>
+        <rect x="80" y="13" width="60" height="26" rx="6" fill="#e5f4f8" stroke="#0b6477" />
+        <text x="110" y="29" textAnchor="middle" fill="#0b6477" fontSize="10.5" fontWeight="700">
+          {en ? "555390" : "५५५३९०"}
+        </text>
+        <rect x="150" y="13" width="60" height="26" rx="6" fill="#fff8f1" stroke="#b8500b" />
+        <text x="180" y="29" textAnchor="middle" fill="#b8500b" fontSize="10.5" fontWeight="700">
+          {en ? "412410" : "४१२४१०"}
+        </text>
+      </svg>
+    );
+  }
+  if (id === "service") {
+    return (
+      <svg className="explainer-art" viewBox="0 0 220 52" aria-hidden="true" focusable="false">
+        <rect x="2" y="4" width="216" height="44" rx="8" fill="#ffffff" stroke="#cde0dc" />
+        <rect x="12" y="13" width="62" height="26" rx="6" fill="#e6f6f0" stroke="#0d6e52" />
+        <text x="43" y="29" textAnchor="middle" fill="#0b5d46" fontSize="10.5" fontWeight="700">
+          {en ? "GP Office" : "कार्यालय"}
+        </text>
+        <path d="M78 26h14m-4-4 4 4-4 4" fill="none" stroke="#0e7c7b" strokeWidth="1.6" strokeLinecap="round" />
+        <rect x="96" y="13" width="52" height="26" rx="6" fill="#e5f4f8" stroke="#0b6477" />
+        <text x="122" y="29" textAnchor="middle" fill="#0b6477" fontSize="10.5" fontWeight="700">
+          {en ? "7 days" : "७ दिवस"}
+        </text>
+        <path d="M152 26h12m-4-4 4 4-4 4" fill="none" stroke="#0e7c7b" strokeWidth="1.6" strokeLinecap="round" />
+        <rect x="168" y="13" width="40" height="26" rx="6" fill="#fff8f1" stroke="#b8500b" />
+        <text x="188" y="29" textAnchor="middle" fill="#b8500b" fontSize="10.5" fontWeight="700">
+          {en ? "Rs 20" : "₹२०"}
+        </text>
+      </svg>
+    );
+  }
+  if (id === "farm") {
+    return (
+      <svg className="explainer-art" viewBox="0 0 220 52" aria-hidden="true" focusable="false">
+        <rect x="2" y="4" width="216" height="44" rx="8" fill="#ffffff" stroke="#cde0dc" />
+        <ellipse cx="42" cy="17" rx="18" ry="6" fill="#0b6477" opacity="0.24" />
+        <path d="M32 25l-3 9M42 25l-3 9M52 25l-3 9" stroke="#0b6477" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="16" y1="40" x2="204" y2="40" stroke="#b8500b" strokeWidth="2.2" />
+        {[88, 118, 148, 178].map((x) => (
+          <g key={x}>
+            <path d={`M${x} 40V24`} stroke="#0d6e52" strokeWidth="2" strokeLinecap="round" />
+            <path d={`M${x} 30c-6-1-9-4-9-7 4 1 7 3 9 7zm0-2c6-1 9-4 9-7-4 1-7 3-9 7z`} fill="#128061" />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+  return (
+    <svg className="explainer-art" viewBox="0 0 220 52" aria-hidden="true" focusable="false">
+      <rect x="2" y="4" width="216" height="44" rx="8" fill="#ffffff" stroke="#cde0dc" />
+      <rect x="20" y="11" width="180" height="30" rx="5" fill="#f4f8f7" stroke="#0e7c7b" strokeDasharray="4 3" />
+      <circle cx="34" cy="26" r="4.5" fill="#f59e0b" />
+      <line x1="48" y1="21" x2="152" y2="21" stroke="#0b5d46" strokeWidth="2" strokeLinecap="round" />
+      <line x1="48" y1="30" x2="122" y2="30" stroke="#3d5753" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+    </svg>
+  );
+}
+
 export function ExplainerCard({ id, locale }: { id: ExplainerId; locale: Locale }) {
   const poster = POSTERS[id];
   return (
@@ -174,6 +284,7 @@ export function ExplainerCard({ id, locale }: { id: ExplainerId; locale: Locale 
           <PosterIcon id={id} />
           <span>{tx(poster.kicker, locale)}</span>
         </p>
+        <PosterSchematic id={id} locale={locale} />
         {poster.rows ? (
           <ul className="explainer-facts">
             {poster.rows.map((row) => (

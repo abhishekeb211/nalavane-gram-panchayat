@@ -8,6 +8,7 @@ import { SITE, localeHref } from "@/lib/site";
 import { PRESS_PHOTOS, STORY_FRAMES } from "@/lib/story";
 import { CulturalBorder, EmptyStateArt, HomeSymbol, StatIcon, WaveSeparator } from "@/components/village-art";
 import { ExternalAnchor, OfficePanel, SourceStatus } from "./bits";
+import { PercolationTankAtlas } from "./civic-visuals";
 import { MapFrame } from "./map-frame";
 import { LicensedFigure } from "./media-figure";
 import { WaterTeaser } from "./water-journey";
@@ -68,11 +69,27 @@ export async function HomePage() {
         { id: "boards", value: "१९१५–२०१०", title: "ऐतिहासिक कार्यालय फलक", note: "सरपंच कालवधी (२०१० पर्यंत) आणि ग्रामसेवक कालावधी (१९६६–२००४).", href: "/village#officials" },
         { id: "awards", value: "२", title: "पान ५ नमुन्यातील पुरस्कार", note: "तंटामुक्त पुरस्कार व पर्यावरण संतुलित समृद्ध योजना (दिनांक नसलेला नमुना).", href: "/village#village-brief" },
       ];
+  const heroChips = en
+    ? [
+        "18 wadis & vastis (village brief)",
+        "Census 2011: 1,755 residents · 2,068 ha",
+        "Rainfed kharif · Main crop: Soybean",
+      ]
+    : [
+        "१८ वाड्या व वस्त्या (गाव माहिती नोंद)",
+        "जनगणना २०११: १,७५५ लोक · २,०६८ हेक्टर",
+        "खरीप कोरडवाहू · मुख्य पीक: सोयाबीन",
+      ];
   const figures = stats.filter((stat) => stat.id !== "crop" && stat.id !== "pin");
   const facts = stats.filter((stat) => stat.id === "crop" || stat.id === "pin");
   const khandoba = GALLERY_CELLS.find((cell) => cell.id === "gramdaivat")?.photo;
   const tankFrame = STORY_FRAMES.find((frame) => frame.id === "glimpse-tank");
   const plantingFrame = STORY_FRAMES.find((frame) => frame.id === "glimpse-planting");
+  const pressBadges: Record<string, { mr: string; en: string }> = {
+    "press-photo-morshet": { mr: "पुढारी · २८ जून २०२६", en: "Pudhari · 28 Jun 2026" },
+    "press-photo-palasthika": { mr: "पुढारी · २८ जून २०२६", en: "Pudhari · 28 Jun 2026" },
+    "press-photo-drip": { mr: "पुण्यनगरी · २१ नोव्हें २०२६", en: "Punya Nagari · 21 Nov 2026" },
+  };
   const stripItems = [
     ...(plantingFrame
       ? [
@@ -85,6 +102,7 @@ export async function HomePage() {
             alt: plantingFrame.alt,
             caption: plantingFrame.caption,
             press: false,
+            tag: en ? "Film frame · 12 Oct 2017" : "चित्रपट फ्रेम · १२ ऑक्टो २०१७",
           },
         ]
       : []),
@@ -97,6 +115,9 @@ export async function HomePage() {
       alt: photo.alt,
       caption: photo.caption,
       press: true,
+      tag: en
+        ? (pressBadges[photo.id]?.en ?? "Newspaper clipping")
+        : (pressBadges[photo.id]?.mr ?? "वर्तमानपत्र नोंद"),
     })),
   ];
 
@@ -130,6 +151,11 @@ export async function HomePage() {
           />
         ) : null}
         <div className="hero-photo-inner">
+          <p className="hero-eyebrow">
+            {en
+              ? "Taluka Junnar · District Pune · PIN 412410 · GP LGD 185977"
+              : "ता. जुन्नर · जि. पुणे · पिन ४१२४१० · ग्रा.पं. एलजीडी १८५९७७"}
+          </p>
           <h1 id="home-title" lang={locale}>
             {en ? "Our Nalavane, our pride" : "आपलं नळवणे, आपला अभिमान"}
           </h1>
@@ -137,9 +163,6 @@ export async function HomePage() {
             {en
               ? "On the Ane plateau, water conservation is Nalavane’s story."
               : "आणे पठारावरील नळवणेमध्ये पाणी संधारण ही गावाची कहाणी आहे."}
-          </p>
-          <p>
-            {tx(SITE.place, locale)}, {en ? "Maharashtra" : "महाराष्ट्र"}
           </p>
           <div className="hero-actions">
             <a className="btn" href={localeHref(locale, "/services")}>
@@ -152,6 +175,11 @@ export async function HomePage() {
               {en ? "New notices" : "नवीन सूचना"}
             </a>
           </div>
+          <ul className="hero-chips" aria-label={en ? "Quick village highlights" : "गावाची संक्षिप्त ओळख"}>
+            {heroChips.map((chip) => (
+              <li key={chip}>{chip}</li>
+            ))}
+          </ul>
         </div>
         {tankFrame ? <p className="hero-credit">{tx(tankFrame.caption, locale)}</p> : null}
       </section>
@@ -164,7 +192,8 @@ export async function HomePage() {
               </span>
               <span className="service-copy">
                 <strong>{copy.actionCertificate}</strong>
-                <span>{en ? "Birth, death, marriage, and other certificates." : "जन्म, मृत्यू, विवाह आणि इतर दाखले."}</span>
+                <span>{en ? "Birth, death, marriage, and Namuna 8 charter guidance." : "जन्म, मृत्यू, विवाह व नमुना ८ राज्य सेवा सनद मार्गदर्शन."}</span>
+                <small className="service-cta">{en ? "9 service guides →" : "९ सेवा मार्गदर्शिका →"}</small>
               </span>
             </a>
             <a className="service-card" href={localeHref(locale, "/notices")}>
@@ -173,7 +202,8 @@ export async function HomePage() {
               </span>
               <span className="service-copy">
                 <strong>{copy.actionNotices}</strong>
-                <span>{en ? "Published notices." : "प्रसिद्ध सूचना."}</span>
+                <span>{en ? "Published notices, Gram Sabha & dated regional records." : "प्रसिद्ध सूचना, ग्रामसभा आणि दिनांकित प्रादेशिक नोंदी."}</span>
+                <small className="service-cta">{en ? "Open notice board →" : "सूचना फलक पाहा →"}</small>
               </span>
             </a>
             {hasPublishedForm ? (
@@ -184,6 +214,7 @@ export async function HomePage() {
                 <span className="service-copy">
                   <strong>{copy.actionDownload}</strong>
                   <span>{en ? "Application forms." : "अर्जाचे नमुने."}</span>
+                  <small className="service-cta">{en ? "Download forms →" : "नमुने पाहा →"}</small>
                 </span>
               </a>
             ) : (
@@ -199,6 +230,7 @@ export async function HomePage() {
                       : "अधिकृत अर्ज राज्य पोर्टलवर आहेत."}
                     <span className="visually-hidden"> ({copy.external})</span>
                   </span>
+                  <small className="service-cta">{en ? "Aaple Sarkar portal ↗" : "आपले सरकार पोर्टल ↗"}</small>
                 </span>
               </ExternalAnchor>
             )}
@@ -208,7 +240,8 @@ export async function HomePage() {
               </span>
               <span className="service-copy">
                 <strong>{copy.actionContact}</strong>
-                <span>{en ? "Office address." : "कार्यालयाचा पत्ता."}</span>
+                <span>{en ? "Office address, PIN 412410 & route map." : "कार्यालय पत्ता, पिन ४१२४१० व नकाशा मार्ग."}</span>
+                <small className="service-cta">{en ? "Address & map →" : "पत्ता व नकाशा →"}</small>
               </span>
             </a>
           </nav>
@@ -304,6 +337,7 @@ export async function HomePage() {
           <CulturalBorder className="cultural-divider" />
         </section>
         <WaterTeaser locale={locale} />
+        <PercolationTankAtlas locale={locale} compact />
         <WaveSeparator className="wave-separator" />
         <section aria-labelledby="works-heading">
           <div className="section-head">
@@ -362,17 +396,21 @@ export async function HomePage() {
           </section>
         ) : null}
         <section aria-labelledby="home-gallery-heading">
-          <h2 id="home-gallery-heading">
-            {en ? "Pictures from the film and the newspapers" : "चित्रपट आणि वर्तमानपत्रातील चित्रे"}
-          </h2>
-          <p>
+          <div className="section-head">
+            <h2 id="home-gallery-heading">
+              {en ? "Pictures from the film and the newspapers" : "चित्रपट आणि वर्तमानपत्रातील चित्रे"}
+            </h2>
+            <a href={localeHref(locale, "/village/story")}>{en ? "All film & press records" : "सर्व चित्रपट व बातमी नोंदी"}</a>
+          </div>
+          <p className="section-note">
             {en
               ? "These are film and press records, not official Gram Panchayat photographs."
               : "ही चित्रपट आणि वर्तमानपत्रातील नोंदी आहेत, ग्रामपंचायतीची अधिकृत छायाचित्रे नाहीत."}
           </p>
           <div className="image-strip">
             {stripItems.map((item) => (
-              <a key={item.id} href={localeHref(locale, item.href)}>
+              <a className="archival-card" key={item.id} href={localeHref(locale, item.href)}>
+                <span className="archival-tag">{item.tag}</span>
                 <figure>
                   <Image
                     className={item.press ? "shot-press" : undefined}
@@ -384,6 +422,9 @@ export async function HomePage() {
                   />
                   <figcaption>{withoutRepeatedPhotoCaveat(tx(item.caption, locale))}</figcaption>
                 </figure>
+                <span className="archival-cta" aria-hidden="true">
+                  {en ? "Open record →" : "सविस्तर नोंद →"}
+                </span>
               </a>
             ))}
           </div>

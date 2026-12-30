@@ -8,6 +8,17 @@ import type { Locale } from "@/lib/types";
 import { Breadcrumbs, SourceStatus, UpdatedLine } from "./bits";
 import { LicensedFigure, MediaFigure } from "./media-figure";
 
+const ENTRY_BADGES: Record<string, { mr: string; en: string; warm?: boolean }> = {
+  khanderay: { mr: "ग्रामदैवत · चैत्र पौर्णिमा यात्रा", en: "Village deity · Chaitra Purnima yatra", warm: true },
+  "water-story": { mr: "पाणलोट व जलयुक्त प्रवास", en: "Watershed & Jalyukta story" },
+  "temple-event": { mr: "चंपाषष्ठी बातमी नोंद", en: "Champashashthi press record", warm: true },
+  shivneri: { mr: "ऐतिहासिक किल्ला · जुन्नर तालुका", en: "Historic fort · Junnar taluka" },
+  naneghat: { mr: "प्राचीन डोंगरघाट · जुन्नर", en: "Ancient mountain pass · Junnar" },
+  "ane-ghat": { mr: "आणे पठार मार्ग घाट", en: "Plateau ghat pass" },
+  lenyadri: { mr: "अष्टविनायक व लेणी · जुन्नर", en: "Ashtavinayak shrine · Junnar", warm: true },
+  ozar: { mr: "अष्टविनायक तीर्थक्षेत्र · जुन्नर", en: "Ashtavinayak shrine · Junnar", warm: true },
+};
+
 function PlaceCard({
   entry,
   locale,
@@ -19,8 +30,14 @@ function PlaceCard({
   figure?: ReactNode;
   hideNote?: boolean;
 }) {
+  const badge = ENTRY_BADGES[entry.id];
   return (
-    <article className="card" id={entry.id}>
+    <article className="card tourism-card" id={entry.id}>
+      {badge ? (
+        <span className={badge.warm ? "facility-tag is-warm" : "facility-tag"}>
+          {locale === "en" ? badge.en : badge.mr}
+        </span>
+      ) : null}
       <h3>{tx(entry.title, locale)}</h3>
       {figure}
       {paragraphs(tx(entry.body, locale)).map((paragraph) => (
@@ -38,8 +55,10 @@ function PlaceCard({
         </SourceStatus>
       )}
       {entry.href.startsWith("/village/") ? (
-        <p>
-          <a href={localeHref(locale, entry.href)}>{locale === "en" ? "Village water story" : "गावाची पाणी कहाणी"}</a>
+        <p className="actions">
+          <a className="btn secondary" href={localeHref(locale, entry.href)}>
+            {locale === "en" ? "Village water story →" : "गावाची पाणी कहाणी →"}
+          </a>
         </p>
       ) : null}
     </article>
@@ -97,7 +116,7 @@ export async function TourismPage() {
           ]}
         />
         <h1>{locale === "en" ? "Tourism" : "पर्यटन"}</h1>
-        {intro ? <p>{tx(intro.body, locale)}</p> : null}
+        {intro ? <p className="lede">{tx(intro.body, locale)}</p> : null}
         <section className="stack band-mint" aria-labelledby="tourism-village">
           <h2 id="tourism-village">{locale === "en" ? "In the village" : "गावात"}</h2>
           <p>
@@ -126,9 +145,11 @@ export async function TourismPage() {
             {junnarTown ? <LicensedFigure locale={locale} photo={junnarTown} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
             {junnarMap ? <LicensedFigure locale={locale} photo={junnarMap} sizes="(min-width: 800px) 40vw, 100vw" /> : null}
           </div>
-          {nearby.map((entry) => (
-            <PlaceCard key={entry.id} entry={entry} locale={locale} hideNote />
-          ))}
+          <div className="two-col">
+            {nearby.map((entry) => (
+              <PlaceCard key={entry.id} entry={entry} locale={locale} hideNote />
+            ))}
+          </div>
         </section>
         <p>
           <a href={localeHref(locale, "/village")}>{locale === "en" ? "Village and Panchayat" : "गाव व पंचायत"}</a>

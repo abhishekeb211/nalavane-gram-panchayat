@@ -5,6 +5,7 @@ import { PRESS_PHOTOS } from "@/lib/story";
 import { SITE, localeHref } from "@/lib/site";
 import type { Locale, LocalText } from "@/lib/types";
 import { Breadcrumbs, ExternalAnchor, SourceStatus, UpdatedLine } from "./bits";
+import { SamruddhaRubricChart } from "./civic-visuals";
 import { MediaFigure } from "./media-figure";
 
 const STATUS_TAILS: Record<Locale, string[]> = {
@@ -63,10 +64,11 @@ export async function SchemesPage() {
           <h2>{tx(SAMRUDDHA_SCHEME.title, locale)}</h2>
           <p>{tx(SAMRUDDHA_SCHEME.resolution, locale)}</p>
           <p>{tx(SAMRUDDHA_SCHEME.until, locale)}</p>
+          <SamruddhaRubricChart locale={locale} />
           <p>{tx(SAMRUDDHA_SCHEME.bands, locale)}</p>
           <p>{tx(SAMRUDDHA_SCHEME.item, locale)}</p>
           <p>{tx(SAMRUDDHA_SCHEME.marks, locale)}</p>
-          <p><strong>{tx(SAMRUDDHA_SCHEME.score, locale)}</strong></p>
+          <p className="pending-note"><strong>{tx(SAMRUDDHA_SCHEME.score, locale)}</strong></p>
           <p>
             <ExternalAnchor href={SAMRUDDHA_SCHEME.link}>{SAMRUDDHA_SCHEME.link}</ExternalAnchor>
           </p>

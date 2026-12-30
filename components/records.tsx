@@ -29,6 +29,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { EmptyStateArt, ServiceIcon, StepIcon } from "@/components/village-art";
 import { Breadcrumbs, ExternalAnchor, Related, UpdatedLine } from "./bits";
+import { BriefWorksLedger } from "./civic-visuals";
 import { MediaFigure } from "./media-figure";
 
 const ILLUSTRATED_SERVICES = [
@@ -137,29 +138,84 @@ export async function ServicesPage() {
   const locale = await getLocale();
   const copy = ui(locale);
   const services = getServices();
+  const en = locale === "en";
+  const journey = en
+    ? [
+        { n: "1", title: "Check papers & fee", desc: "Review required documents and the RTS charter timeline below." },
+        { n: "2", title: "Apply at office or portal", desc: "Submit at Nalavane GP office or online via Aaple Sarkar." },
+        { n: "3", title: "Track & appeal right", desc: "Receive within charter days, with 1st & 2nd appeal protection." },
+      ]
+    : [
+        { n: "१", title: "कागदपत्रे व शुल्क तपासा", desc: "खालील सेवा कार्डावर आवश्यक पुरावे आणि सनद मुदत पाहा." },
+        { n: "२", title: "कार्यालय किंवा पोर्टलवर अर्ज", desc: "ग्रामपंचायत कार्यालयात किंवा आपले सरकार पोर्टलवर अर्ज करा." },
+        { n: "३", title: "सनद मुदत व अपील हक्क", desc: "ठरलेल्या दिवसांत सेवा व विलंबास पहिले/दुसरे अपील संरक्षण." },
+      ];
   return (
     <div className="page">
       <div className="wrap stack">
         <Breadcrumbs locale={locale} items={[{ href: "/", label: "मुखपृष्ठ" }, { label: "नागरिक सेवा" }]} />
-        <h1>{locale === "en" ? "Citizen Services" : "नागरिक सेवा"}</h1>
+        <h1>{en ? "Citizen Services" : "नागरिक सेवा"}</h1>
         <p className="lede">{copy.servicesIntro}</p>
+        <ol className="process-banner" aria-label={en ? "How citizen services work" : "सेवा अर्जाचे ३ टप्पे"}>
+          {journey.map((step) => (
+            <li key={step.n} className="process-step">
+              <span className="process-num" aria-hidden="true">{step.n}</span>
+              <div>
+                <strong>{step.title}</strong>
+                <p>{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
         <section className="band-mint">
           <div className="card-grid three">
-            {services.map((service) => (
-              <article className="card" key={service.id} id={service.id}>
-                {illustratedServiceId(service.id) ? (
-                  <span className="service-icon">
-                    <ServiceIcon id={service.id} />
-                  </span>
-                ) : null}
-                {service.charter ? <p className="meta">{locale === "en" ? "State service charter" : "राज्य सेवा सनद"}</p> : null}
-                <h2>{tx(service.title, locale)}</h2>
-                <p>{tx(service.summary, locale)}</p>
-                <p className="actions">
-                  <a className="btn" href={localeHref(locale, `/services/${service.id}`)}>{copy.view}</a>
-                </p>
-              </article>
-            ))}
+            {services.map((service) => {
+              const docCount = service.documents.length;
+              const isFree = service.charter && (service.charter.fee.en === "Free" || service.charter.fee.mr === "मोफत");
+              return (
+                <article className="card service-catalog-card" key={service.id} id={service.id}>
+                  <div className="service-card-top">
+                    {illustratedServiceId(service.id) ? (
+                      <span className="service-icon">
+                        <ServiceIcon id={service.id} />
+                      </span>
+                    ) : null}
+                    {service.charter ? (
+                      <span className="charter-kicker">{en ? "RTS Charter" : "राज्य सेवा सनद"}</span>
+                    ) : null}
+                  </div>
+                  <h2>{tx(service.title, locale)}</h2>
+                  {service.charter || docCount > 0 ? (
+                    <div className="charter-chips">
+                      {service.charter ? (
+                        <span className="charter-chip">
+                          {en ? "Time:" : "मुदत:"} <strong>{tx(service.charter.time, locale)}</strong>
+                        </span>
+                      ) : null}
+                      {service.charter ? (
+                        <span className={isFree ? "charter-chip is-free" : "charter-chip"}>
+                          {en ? "Fee:" : "शुल्क:"} <strong>{tx(service.charter.fee, locale)}</strong>
+                        </span>
+                      ) : null}
+                      {docCount > 0 ? (
+                        <span className="charter-chip">
+                          {en ? `${docCount} docs` : `${docCount.toLocaleString("mr-IN")} कागदपत्रे`}
+                        </span>
+                      ) : null}
+                      {service.showPortal ? (
+                        <span className="charter-chip is-portal">
+                          {en ? "Online + Office" : "ऑनलाइन + कार्यालय"}
+                        </span>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  <p>{tx(service.summary, locale)}</p>
+                  <p className="actions">
+                    <a className="btn" href={localeHref(locale, `/services/${service.id}`)}>{copy.view}</a>
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </section>
         <section className="card">
@@ -270,23 +326,39 @@ function ServiceArticle({ service, locale }: { service: Service; locale: Locale 
 function CharterTable({ service, locale }: { service: Service; locale: Locale }) {
   const row = service.charter;
   if (!row) return null;
-  const labels = locale === "en"
+  const en = locale === "en";
+  const labels = en
     ? ["Time", "Designated officer", "First appeal", "Second appeal", "Fee", "Where"]
     : ["मुदत", "नियुक्त अधिकारी", "पहिले अपील", "दुसरे अपील", "शुल्क", "कुठे"];
   const values = [row.time, row.officer, row.firstAppeal, row.secondAppeal, row.fee, row.where];
+  const chain = [
+    { role: en ? "1. Designated officer" : "१. नियुक्त अधिकारी", who: tx(row.officer, locale) },
+    { role: en ? "2. First appeal" : "२. पहिले अपील अधिकारी", who: tx(row.firstAppeal, locale) },
+    { role: en ? "3. Second appeal" : "३. दुसरे अपील अधिकारी", who: tx(row.secondAppeal, locale) },
+  ];
   return (
-    <div className="table-wrap">
-      <table className="fact-table">
-        <caption>{locale === "en" ? "State service charter" : "राज्य सेवा सनद"}</caption>
-        <tbody>
-          {labels.map((label, index) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
-              <td>{tx(values[index], locale)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="stack">
+      <ol className="appeal-flow" aria-label={en ? "Officer and appeal chain" : "अधिकारी व अपील साखळी"}>
+        {chain.map((step) => (
+          <li key={step.role} className="appeal-node">
+            <small>{step.role}</small>
+            <strong>{step.who}</strong>
+          </li>
+        ))}
+      </ol>
+      <div className="table-wrap">
+        <table className="fact-table">
+          <caption>{en ? "State service charter" : "राज्य सेवा सनद"}</caption>
+          <tbody>
+            {labels.map((label, index) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{tx(values[index], locale)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -594,6 +666,7 @@ export async function WorksPage({ status }: { status: string }) {
         </section>
         <section className="card" id="brief-works">
           <h2>{tx(BRIEF_WORKS.title, locale)}</h2>
+          <BriefWorksLedger locale={locale} />
           <p>{tx(BRIEF_WORKS.body, locale)}</p>
           <p className="meta">{locale === "en" ? "Source" : "स्रोत"}: {tx(BRIEF_SOURCE, locale)}</p>
         </section>

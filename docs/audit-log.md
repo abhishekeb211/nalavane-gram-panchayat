@@ -80,3 +80,10 @@
 - Severity: low
 - Status: open
 - Evidence: `app/globals.css` still has 8 repeated top-level selectors (non-breaking), `HeroLandscape` and `prototype-banner.*` remain unused, and `glimpse_02_149s.jpg` / `planting.webp` clip the baked-in `SB Production Pvt. Ltd.` edge text on `390px` mobile. Waiting on approved village photography (`F2`) and optional CSS refactor.
+
+## F13 — Heavy dark header slab, aged beige cast, failing accent contrast, and cramped section rhythm
+
+- Severity: medium
+- Status: closed
+- Evidence: earlier `globals.css` iterations either leaked failing Tailwind teal (`#14b8a6` at `2.49:1`) with 7 drifting off-whites or stacked a heavy ~180px dark-pine header directly onto the dark hero over yellowed `#f6f4ee` paper with `0.65rem` (`10.4px`) section gaps (`final_step_710.png`).
+- Fix: implemented the **Jalyukta Monsoon Fresh** palette and light frosted civic header across `app/globals.css`, `app/icon.svg`, `app/manifest.ts`, `app/opengraph-image.tsx`, `components/site-header.tsx`, `components/village-art.tsx`, and `components/water-journey.tsx`. Verified `30/30` WCAG AA/AAA contrast pairs and live browser QA (`final_step_746.png`) across desktop, mobile (`390×844`), and High Contrast mode.
