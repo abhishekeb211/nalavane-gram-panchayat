@@ -87,7 +87,7 @@ export function A11yPopover({ lang, dict }: { lang: Locale; dict: Dictionary }) 
         aria-expanded={open}
         aria-label={dict.a11y.popoverLabel}
         data-testid="a11y-popover-btn"
-        className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-3 text-xs font-bold whitespace-nowrap text-[#0F172A] shadow-sm transition hover:border-[#047857] hover:bg-[#ECFDF5] hover:text-[#065F46] sm:text-sm"
+        className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-2.5 text-xs font-bold whitespace-nowrap text-[#0F172A] shadow-sm transition hover:border-[#047857] hover:bg-[#ECFDF5] hover:text-[#065F46] sm:min-h-[42px] sm:px-3 sm:text-sm"
       >
         {dict.a11y.popoverBtn}
       </button>

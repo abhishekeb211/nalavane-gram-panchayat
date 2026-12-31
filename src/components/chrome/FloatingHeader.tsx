@@ -39,7 +39,7 @@ export function FloatingHeader({ lang, dict }: { lang: Locale; dict: Dictionary 
             <span className="block font-display text-xl text-[#0F172A]">
               {dict.site.shortName}
             </span>
-            <span className="hidden text-[11px] font-semibold text-[#334155] sm:block">
+            <span className="hidden text-[11px] font-semibold text-[#334155] md:block">
               {dict.site.place}
             </span>
           </div>

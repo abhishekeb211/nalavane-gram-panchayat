@@ -20,7 +20,7 @@ export function MobileDock({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <nav
       aria-label={dict.nav.mobileLabel}
-      className="no-print fixed inset-x-3 bottom-3 z-40 rounded-full border border-[#CBD5E1] bg-white/95 p-1.5 text-[#334155] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.22)] backdrop-blur-xl lg:hidden"
+      className="no-print fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-full border border-[#CBD5E1] bg-white/95 p-1.5 text-[#334155] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.22)] backdrop-blur-xl lg:hidden"
     >
       <ul className="grid grid-cols-5">
         {items.map(({ href, label, Icon }) => {
