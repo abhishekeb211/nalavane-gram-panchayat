@@ -12,6 +12,7 @@ import { FloatingHeader } from "@/components/chrome/FloatingHeader";
 import { CommandPalette } from "@/components/chrome/CommandPalette";
 import { MobileDock } from "@/components/chrome/MobileDock";
 import { EditorialFooter } from "@/components/chrome/EditorialFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const tiro = Tiro_Devanagari_Marathi({
   subsets: ["devanagari", "latin"],
@@ -61,11 +62,34 @@ export async function generateMetadata({
       template: `%s | ${dict.site.name}`,
     },
     description: dict.site.heroSubtitle,
+    keywords:
+      lang === "mr"
+        ? [
+            "नळवणे ग्रामपंचायत",
+            "जलयुक्त नळवणे",
+            "नळवणे पाणी व्यवस्थापन",
+            "नळवणे जन्म दाखला",
+            "मोरशेत पाझर तलाव",
+            "आणे पठार जुन्नर",
+          ]
+        : [
+            "Nalavane Gram Panchayat",
+            "Nalavane village water conservation",
+            "Jalyukta Nalavane",
+            "Nalavane Gram Panchayat certificates",
+            "Morshet percolation tank Junnar",
+            "Ane plateau drought proofing Maharashtra",
+          ],
     openGraph: {
       locale: lang === "en" ? "en_IN" : "mr_IN",
       alternateLocale: lang === "en" ? "mr_IN" : "en_IN",
       type: "website",
       siteName: dict.site.name,
+      title: `${dict.site.name} — ${dict.site.heroTitle}`,
+      description: dict.site.heroSubtitle,
+    },
+    twitter: {
+      card: "summary_large_image",
       title: `${dict.site.name} — ${dict.site.heroTitle}`,
       description: dict.site.heroSubtitle,
     },
@@ -85,12 +109,43 @@ export default async function LocaleLayout({
   const dict = getDictionary(lang);
   const commandItems = buildCommandIndex();
 
+  const origin = siteBaseUrl() ?? "https://nalavane-gram-panchayat.vercel.app";
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "GovernmentOrganization",
+        name: "Nalavane Gram Panchayat",
+        alternateName: "नळवणे ग्रामपंचायत",
+        url: origin,
+        foundingDate: "1956-03-24",
+        areaServed: "Nalavane, Taluka Junnar, District Pune, Maharashtra",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Gram Panchayat Office, Nalavane",
+          addressLocality: "Junnar",
+          addressRegion: "Maharashtra",
+          postalCode: "412410",
+          addressCountry: "IN",
+        },
+        email: "gpnvalane@gmail.com",
+      },
+      {
+        "@type": "WebSite",
+        name: dict.site.name,
+        url: origin,
+        inLanguage: [lang === "mr" ? "mr-IN" : "en-IN"],
+      },
+    ],
+  };
+
   return (
     <html
       lang={lang}
       className={`${tiro.variable} ${notoDev.variable} ${jakarta.variable}`}
     >
       <body className="flex min-h-screen flex-col pb-24 lg:pb-0">
+        <JsonLd data={orgSchema} />
         <MotionProvider>
           <ScrollRestorer />
           <FloatingHeader lang={lang} dict={dict} />

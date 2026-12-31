@@ -8,6 +8,7 @@ import { ScrollyWatershed } from "@/components/jalyukta/ScrollyWatershed";
 import { HamletWaterExplorer } from "@/components/jalyukta/HamletWaterExplorer";
 import { CinemaVideoCard } from "@/components/jalyukta/CinemaVideoCard";
 import { SpeakButton } from "@/components/ui/SpeakButton";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -27,8 +28,52 @@ export default async function JalyuktaPage({ params }: { params: Promise<{ local
       ? ["जून", "जुलै", "ऑग", "सप्टें", "ऑक्टो", "नोव्हें", "डिसें", "जाने", "फेब्रु", "मार्च", "एप्रि", "मे"]
       : ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"];
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity:
+      lang === "mr"
+        ? [
+            {
+              "@type": "Question",
+              name: "नळवणे गावात कोणते प्रमुख पाझर तलाव आहेत?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "मोरशेत, पळसठिका आणि सुरकुलवाडी हे तीन प्रमुख पाझर तलाव नळवणे गावातील जलसंवर्धनाचा आधार आहेत.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "जलयुक्त नळवणे माहितीपट कसा पहावा?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "पाणी कहाणी पानावर जाऊन 'गावाचा व्हिडिओ पहा' बटनावर दाबल्यावर YouTube माहितीपट लोड होतो.",
+              },
+            },
+          ]
+        : [
+            {
+              "@type": "Question",
+              name: "Which are the main percolation tanks in Nalavane village?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Morshet, Palasthika, and Surkulwadi percolation tanks anchor water conservation in Nalavane on the Ane plateau.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How can I watch the Jalyukta Nalavane documentary?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "On the Water Story page, tap 'Watch village video' to load the YouTube documentary on demand.",
+              },
+            },
+          ],
+  };
+
   return (
     <div className="sm-container space-y-14 py-10">
+      <JsonLd data={faqSchema} />
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-3xl space-y-2">
           <h1 className="font-display text-4xl text-[#0F172A] sm:text-5xl">{dict.jalyukta.title}</h1>
