@@ -1,0 +1,336 @@
+{
+  "updatedAt": "2026-12-31",
+  "outsideNote": {
+    "mr": "हे ठिकाण नळवणे गावात नाही आणि नळवणे ग्रामपंचायत ते चालवत नाही.",
+    "en": "This place is not in Nalavane and is not run by Nalavane Gram Panchayat."
+  },
+  "inNalavane": [
+    {
+      "id": "tourism-intro",
+      "group": "village",
+      "title": {
+        "mr": "नळवणे येथील पर्यटन",
+        "en": "Tourism in Nalavane"
+      },
+      "body": {
+        "mr": "पाहुण्याला गावात श्री कुलस्वामी खंडेराय मंदिर आणि पाणी कहाणी दिसते. जुन्नरमधील किल्ले, घाट आणि अष्टविनायक मंदिरे नळवणे गावात नाहीत.",
+        "en": "In the village a visitor can see the Shri Kulsami Khanderay temple and the water story. Forts, ghats, and Ashtavinayak temples in Junnar are not in Nalavane."
+      },
+      "source": {
+        "mr": "गाव पान आणि खालील नोंदी",
+        "en": "Village page and the records below"
+      },
+      "date": "",
+      "note": {
+        "mr": "ही पाहुण्यांसाठीची माहिती आहे. ग्रामपंचायतीचा ठराव नाही.",
+        "en": "This is visitor information, not a Gram Panchayat resolution."
+      },
+      "terms": [
+        "पर्यटन",
+        "tourism",
+        "नळवणे",
+        "nalavane",
+        "जुन्नर",
+        "junnar",
+        "खंडेराय",
+        "khanderay"
+      ],
+      "image": null
+    },
+    {
+      "id": "khanderay",
+      "group": "village",
+      "title": {
+        "mr": "श्री कुलस्वामी खंडेराय मंदिर",
+        "en": "Shri Kulsami Khanderay temple"
+      },
+      "body": {
+        "mr": "सोबतचे छायाचित्र खंडोबाची मूर्ती आहे. छायाचित्रकाराने ते नळवणे असे वर्णन केले आहे. गाव पान देवतेचे नाव श्री कुलस्वामी खंडेराय नोंदवते. हे मंदिराच्या इमारतीचे छायाचित्र नाही आणि डिसेंबर २०२६ च्या कार्यक्रमाचे छायाचित्र नाही. यात्रा चैत्र पौर्णिमेला असल्याची नोंद गाव पानावर आहे. इतिहास, ट्रस्ट पदाधिकारी आणि जुनी कागदपत्रे येथे प्रमाणित केलेली नाहीत. देवस्थान ट्रस्टकडून तपशील बाकी आहे. शिंदेवाडी परिसरातील साई मंदिर शेजारी गावाच्या नोंदीत आहे. ते येथे पर्यटन स्थळ म्हणून दिलेले नाही.",
+        "en": "The photograph beside this card is the idol of Khandoba, which the photographer called Nalawane. The village page names the deity Shri Kulsami Khanderay. It is not a photograph of the temple building or of the December 2026 programme. The village page records the yatra on Chaitra Purnima. History, trust office-bearers, and old records are not certified here. Detail from the temple trust is still pending. A Sai temple in the Shindewadi area is a neighbouring-village note. It is not listed here as a tourist site."
+      },
+      "source": {
+        "mr": "गाव पान, गावाची वैशिष्ट्ये",
+        "en": "Village page, village character"
+      },
+      "date": "",
+      "note": {
+        "mr": "ही गाव पानावर आधीच असलेली नोंद आहे. ग्रामपंचायतीचा नवा ठराव नाही.",
+        "en": "This repeats a record already on the village page. It is not a new Gram Panchayat resolution."
+      },
+      "terms": [
+        "खंडेराय",
+        "khanderay",
+        "कुलस्वामी",
+        "मंदिर",
+        "temple",
+        "यात्रा",
+        "चैत्र"
+      ],
+      "image": "/media/photos/khandoba-nalawane.jpg"
+    },
+    {
+      "id": "water-story",
+      "group": "village",
+      "title": {
+        "mr": "पाणी कहाणी",
+        "en": "Water story"
+      },
+      "body": {
+        "mr": "दोन चित्रपट जलयुक्त नळवणे आणि लोकमत सरपंच ऑफ द इयर सांगतात. पुढारी, २८ जून २०२६, मोरशेत आणि पळसठिका पाझर तलाव नोंदवते. पुण्यनगरी, २१ नोव्हेंबर २०२६, ठिबक संच नोंदवते. या नोंदी गाव कहाणी पानावर आहेत. पाहुण्यांसाठी नकाशा, वेळ किंवा शुल्क प्रसिद्ध केलेले नाही.",
+        "en": "Two films tell the jalyukta Nalavane story and the Lokmat Sarpanch of the Year event. Pudhari, 28 June 2026, reports the Morshet and Palasthika percolation tanks. Punya Nagari, 21 November 2026, reports drip sets. Those records are on the village story page. No visitor map, hours, or fee is published."
+      },
+      "source": {
+        "mr": "चित्रपट आणि वर्तमानपत्र नोंदी, गाव कहाणी पान",
+        "en": "Film and newspaper records, village story page"
+      },
+      "date": "2026-06-28",
+      "note": {
+        "mr": "ही बातमी किंवा व्हिडिओ नोंद आहे. हा ग्रामपंचायत ठराव नाही.",
+        "en": "This is a press or video record, not a Gram Panchayat resolution."
+      },
+      "terms": [
+        "जलयुक्त",
+        "jalyukta",
+        "मोरशेत",
+        "morshet",
+        "पळसठिका",
+        "palasthika",
+        "ठिबक",
+        "drip",
+        "पर्यटन",
+        "tourism"
+      ],
+      "image": "/media/video/jalyukta-tank.jpg"
+    },
+    {
+      "id": "temple-event",
+      "group": "village",
+      "title": {
+        "mr": "चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम",
+        "en": "Religious programme at the Champashashthi muhurta"
+      },
+      "body": {
+        "mr": "पुण्यनगरी, १२ डिसेंबर २०२६, पान ३, मथळा नळवणेत चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम. बातमी श्री कुलस्वामी खंडेराय मंदिर, नळवणे (ता. जुन्नर) येथील २० व्या वर्धापनदिनाबद्दल आहे. दिनांक मंगळवार, १५ डिसेंबर २०२६, चंपाषष्ठीचा मुहूर्त. बातमीत कीर्तन आणि इतर धार्मिक कार्यक्रम म्हटले आहेत. आमंत्रण किसन शिंदे यांच्या नावे आहे, जे बातमीत श्री कुलस्वामी खंडेराय देवस्थान ट्रस्टचे अध्यक्ष म्हणून छापले आहेत. ही सद्य पदाधिकारी यादी नाही. जाहिराती येथे दिल्या नाहीत.",
+        "en": "Punya Nagari, 12 December 2026, page 3, headline नळवणेत चंपाषष्ठीच्या मुहूर्तावर धार्मिक कार्यक्रम. The report is about the 20th anniversary at the Shri Kulsami Khanderay temple, Nalavane (taluka Junnar). It gives Tuesday, 15 December 2026, and the Champashashthi muhurta. It mentions a kirtan and other religious programmes. The invitation is attributed to Kisan Shinde, printed as chairman of the Shri Kulsami Khanderay Devasthan Trust. This is not the current office-bearer list. Advertisements on the clipping are not repeated here."
+      },
+      "source": {
+        "mr": "पुण्यनगरी, पिंपरी चिंचवड, पान ३",
+        "en": "Punya Nagari, Pimpri Chinchwad, page 3"
+      },
+      "date": "2026-12-12",
+      "note": {
+        "mr": "ही बातमी किंवा व्हिडिओ नोंद आहे. हा ग्रामपंचायत ठराव नाही.",
+        "en": "This is a press or video record, not a Gram Panchayat resolution."
+      },
+      "terms": [
+        "खंडेराय",
+        "khanderay",
+        "चंपाषष्ठी",
+        "मंदिर",
+        "temple",
+        "किसन",
+        "देवस्थान"
+      ],
+      "image": "/media/press/champashashthi-kirtan.jpg"
+    }
+  ],
+  "nearbyJunnar": [
+    {
+      "id": "shivneri",
+      "group": "junnar",
+      "title": {
+        "mr": "शिवनेरी किल्ला",
+        "en": "Shivneri Fort"
+      },
+      "body": {
+        "mr": "जुन्नर येथील शिवनेरी किल्ला छत्रपती शिवाजी महाराजांच्या जन्मस्थळासाठी ओळखला जातो. तिकीट, वेळ आणि रस्ता येथे दिलेला नाही. जुन्नर तालुक्यात हडसर आणि जिवधनसारखे आणखी किल्ले आहेत. तेही नळवणेत नाहीत.",
+        "en": "Shivneri Fort at Junnar is known as the birthplace of Chhatrapati Shivaji Maharaj. Tickets, hours, and the road are not stated here. Junnar taluka has other forts, including Hadsar and Jivdhan. Those are not in Nalavane either."
+      },
+      "source": {
+        "mr": "जुन्नर तालुक्यातील प्रसिद्ध किल्ला. ग्रामपंचायत नोंद नाही.",
+        "en": "A well-known fort in Junnar taluka. Not a Gram Panchayat record."
+      },
+      "date": "",
+      "note": {
+        "mr": "हे ठिकाण नळवणे गावात नाही आणि नळवणे ग्रामपंचायत ते चालवत नाही.",
+        "en": "This place is not in Nalavane and is not run by Nalavane Gram Panchayat."
+      },
+      "terms": [
+        "शिवनेरी",
+        "shivneri",
+        "किल्ला",
+        "fort",
+        "जुन्नर",
+        "junnar",
+        "हडसर",
+        "जिवधन"
+      ]
+    },
+    {
+      "id": "naneghat",
+      "group": "junnar",
+      "title": {
+        "mr": "नाणेघाट",
+        "en": "Naneghat"
+      },
+      "body": {
+        "mr": "नाणेघाट जुन्नरच्या डोंगरातील जुना घाटमाथा आहे. तिकीट, वेळ आणि रस्ता येथे दिलेला नाही.",
+        "en": "Naneghat is an old mountain pass in the Junnar hills. Tickets, hours, and the road are not stated here."
+      },
+      "source": {
+        "mr": "जुन्नर परिसरातील प्रसिद्ध घाट. ग्रामपंचायत नोंद नाही.",
+        "en": "A well-known pass in the Junnar area. Not a Gram Panchayat record."
+      },
+      "date": "",
+      "note": {
+        "mr": "हे ठिकाण नळवणे गावात नाही आणि नळवणे ग्रामपंचायत ते चालवत नाही.",
+        "en": "This place is not in Nalavane and is not run by Nalavane Gram Panchayat."
+      },
+      "terms": [
+        "नाणेघाट",
+        "naneghat",
+        "घाट",
+        "ghat",
+        "जुन्नर",
+        "junnar"
+      ]
+    },
+    {
+      "id": "ane-ghat",
+      "group": "junnar",
+      "title": {
+        "mr": "आणे घाट",
+        "en": "Ane Ghat"
+      },
+      "body": {
+        "mr": "गाव पान नळवणे आणे पठारावर असल्याचे सांगते. आणे घाट त्या पठाराच्या रस्त्यावरील घाट आहे. अंतर, वेळ आणि शुल्क येथे दिलेले नाही.",
+        "en": "The village page places Nalavane on the Ane plateau. Ane Ghat is the ghat on the road across that plateau. Distance, hours, and fees are not stated here."
+      },
+      "source": {
+        "mr": "गाव पानावरील आणे पठार, आणि जुन्नर परिसरातील घाट.",
+        "en": "The Ane plateau on the village page, and a ghat in the Junnar area."
+      },
+      "date": "",
+      "note": {
+        "mr": "हे ठिकाण नळवणे गावात नाही आणि नळवणे ग्रामपंचायत ते चालवत नाही.",
+        "en": "This place is not in Nalavane and is not run by Nalavane Gram Panchayat."
+      },
+      "terms": [
+        "आणे",
+        "ane",
+        "घाट",
+        "ghat",
+        "पठार",
+        "plateau"
+      ]
+    },
+    {
+      "id": "lenyadri",
+      "group": "junnar",
+      "title": {
+        "mr": "लेण्याद्री, श्री गिरिजत्मज",
+        "en": "Lenyadri, Shri Girijatmaj"
+      },
+      "body": {
+        "mr": "लेण्याद्रीचे श्री गिरिजत्मज हे अष्टविनायकांपैकी एक मंदिर जुन्नर तालुक्यात आहे. तिकीट, वेळ आणि रस्ता येथे दिलेला नाही.",
+        "en": "Shri Girijatmaj at Lenyadri is one of the Ashtavinayak temples, in Junnar taluka. Tickets, hours, and the road are not stated here."
+      },
+      "source": {
+        "mr": "जुन्नर तालुक्यातील अष्टविनायक मंदिर. ग्रामपंचायत नोंद नाही.",
+        "en": "An Ashtavinayak temple in Junnar taluka. Not a Gram Panchayat record."
+      },
+      "date": "",
+      "note": {
+        "mr": "हे ठिकाण नळवणे गावात नाही आणि नळवणे ग्रामपंचायत ते चालवत नाही.",
+        "en": "This place is not in Nalavane and is not run by Nalavane Gram Panchayat."
+      },
+      "terms": [
+        "लेण्याद्री",
+        "lenyadri",
+        "अष्टविनायक",
+        "ashtavinayak",
+        "गिरिजत्मज",
+        "girijatmaj",
+        "गणपती"
+      ]
+    },
+    {
+      "id": "ozar",
+      "group": "junnar",
+      "title": {
+        "mr": "ओझर, श्री विघ्नहर",
+        "en": "Ozar, Shri Vighnahar"
+      },
+      "body": {
+        "mr": "ओझरचे श्री विघ्नहर हे अष्टविनायकांपैकी एक मंदिर जुन्नर तालुक्यात आहे. तिकीट, वेळ आणि रस्ता येथे दिलेला नाही.",
+        "en": "Shri Vighnahar at Ozar is one of the Ashtavinayak temples, in Junnar taluka. Tickets, hours, and the road are not stated here."
+      },
+      "source": {
+        "mr": "जुन्नर तालुक्यातील अष्टविनायक मंदिर. ग्रामपंचायत नोंद नाही.",
+        "en": "An Ashtavinayak temple in Junnar taluka. Not a Gram Panchayat record."
+      },
+      "date": "",
+      "note": {
+        "mr": "हे ठिकाण नळवणे गावात नाही आणि नळवणे ग्रामपंचायत ते चालवत नाही.",
+        "en": "This place is not in Nalavane and is not run by Nalavane Gram Panchayat."
+      },
+      "terms": [
+        "ओझर",
+        "ozar",
+        "अष्टविनायक",
+        "ashtavinayak",
+        "विघ्नहर",
+        "vighnahar",
+        "गणपती"
+      ]
+    }
+  ],
+  "junnarImages": [
+    {
+      "src": "/media/photos/junnar-city.jpg",
+      "alt": {
+        "mr": "जुन्नर शहराचे हवाई दृश्य",
+        "en": "Aerial view of Junnar town"
+      }
+    },
+    {
+      "src": "/media/photos/junnar-tehsil.png",
+      "alt": {
+        "mr": "पुणे जिल्ह्यातील जुन्नर तालुक्याचा नकाशा",
+        "en": "Map of Junnar taluka in Pune district"
+      }
+    }
+  ],
+  "localFlora": [
+    {
+      "title": {
+        "mr": "प्रसिद्ध फळे व बागायती",
+        "en": "Famous Fruits & Horticulture"
+      },
+      "body": {
+        "mr": "द्राक्षे, सीताफळ आणि आंबा ही जुन्नर-आळे फाटा पट्ट्यातील प्रमुख बागायती पिके आहेत.",
+        "en": "Grapes, custard apple (Sitaphal), and mangoes thrive across the Junnar–Ale Phata belt."
+      }
+    },
+    {
+      "title": {
+        "mr": "स्थानिक वृक्षसंपदा",
+        "en": "Native Trees"
+      },
+      "body": {
+        "mr": "वड, पिंपळ, कडुलिंब, जांभूळ, साग, मोह, ऐन आणि धावडा हे वृक्ष परिसर व मंदिर सभोवती आढळतात.",
+        "en": "Banyan, Peepal, Neem, Jambhul, Teak, Mahua, Ain, and Dhawda surround village boundaries and temples."
+      }
+    },
+    {
+      "title": {
+        "mr": "कारवी व पावसाळी रानफुले",
+        "en": "Karvi & Monsoon Wildflowers"
+      },
+      "body": {
+        "mr": "सह्याद्रीच्या पठारावर दर ८ वर्षांनी फुलणारी कारवी आणि पावसाळ्यात उमलणारी रानफुले पर्यटकांना आकर्षित करतात.",
+        "en": "Karvi (Strobilanthes callosa, blooming every 8 years) and ephemeral monsoon wildflowers carpet nearby plateaus."
+      }
+    }
+  ]
+}

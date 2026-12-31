@@ -1,0 +1,146 @@
+{
+  "updatedAt": "2026-12-31",
+  "grReference": {
+    "number": "मुसपंअ-2026/प्र.क्र.399",
+    "date": "2026-10-11",
+    "item": "1.4",
+    "campaignEnds": "2027-03-31"
+  },
+  "items": [
+    {
+      "id": "general-info",
+      "serial": 1,
+      "title": {
+        "mr": "सर्वसाधारण माहिती",
+        "en": "General Information"
+      },
+      "status": "published",
+      "lastUpdated": "2026-12-31",
+      "href": "/gaav",
+      "note": {
+        "mr": "जनगणना २०११, ओळख क्रमांक, भूगोल व गाव माहिती पत्रक प्रसिद्ध.",
+        "en": "Census 2011, official codes, geography & village brief published."
+      }
+    },
+    {
+      "id": "services",
+      "serial": 2,
+      "title": {
+        "mr": "सेवा-सुविधा",
+        "en": "Services & Facilities"
+      },
+      "status": "published",
+      "lastUpdated": "2026-12-31",
+      "href": "/seva",
+      "note": {
+        "mr": "सर्व दाखले, कागदपत्रे, सुविधा आणि पोर्टल दुवे प्रसिद्ध.",
+        "en": "All citizen certificates, required documents, facilities & portal links live."
+      }
+    },
+    {
+      "id": "accounts",
+      "serial": 3,
+      "title": {
+        "mr": "जमा व खर्च",
+        "en": "Receipts & Expenditure"
+      },
+      "status": "pending",
+      "lastUpdated": null,
+      "href": "/karbhar#finance",
+      "note": {
+        "mr": "दर महिन्याचा हिशोब अजून ऑफिसमधून आलेला नाही.",
+        "en": "Monthly accounts have not come from the office yet."
+      }
+    },
+    {
+      "id": "grants",
+      "serial": 4,
+      "title": {
+        "mr": "प्राप्त अनुदान",
+        "en": "Grants Received"
+      },
+      "status": "pending",
+      "lastUpdated": null,
+      "href": "/karbhar#finance",
+      "note": {
+        "mr": "१५ वा वित्त आयोग, GPDP व राज्य अनुदानाची यादी येणे बाकी.",
+        "en": "15th Finance Commission, GPDP & state grants list pending."
+      }
+    },
+    {
+      "id": "ongoing-works",
+      "serial": 5,
+      "title": {
+        "mr": "हाती घेतलेली कामे",
+        "en": "Ongoing Works"
+      },
+      "status": "partial",
+      "lastUpdated": "2026-12-31",
+      "href": "/karbhar#works",
+      "note": {
+        "mr": "साई मंदिर रस्त्याचे टेंडर नोंद आहे. बाकी यादी येणे बाकी.",
+        "en": "One ZP tender record (Sai temple road) listed; full list pending."
+      }
+    },
+    {
+      "id": "completed-works",
+      "serial": 6,
+      "title": {
+        "mr": "पूर्ण झालेली कामे",
+        "en": "Completed Works"
+      },
+      "status": "partial",
+      "lastUpdated": "2026-12-31",
+      "href": "/karbhar#works",
+      "note": {
+        "mr": "गाव माहिती पत्रकातील नोंदी (विहिरी, मातीनाला बांध) दाखवल्या आहेत.",
+        "en": "Village brief notes (wells, earthen nala bunds) shown."
+      }
+    },
+    {
+      "id": "schemes-beneficiaries",
+      "serial": 7,
+      "title": {
+        "mr": "सरकारी योजना व याद्या",
+        "en": "Schemes & Lists"
+      },
+      "status": "partial",
+      "lastUpdated": "2026-12-31",
+      "href": "/seva?tab=schemes",
+      "note": {
+        "mr": "योजनांची माहिती प्रसिद्ध. मंजूर लाभार्थी याद्या येणे बाकी.",
+        "en": "Scheme guidance live. Approved beneficiary lists pending."
+      }
+    },
+    {
+      "id": "rti-disclosures",
+      "serial": 8,
+      "title": {
+        "mr": "माहिती अधिकार (आपण काय मागू शकतो)",
+        "en": "RTI — What You Can Ask"
+      },
+      "status": "partial",
+      "lastUpdated": "2026-12-31",
+      "href": "/karbhar#rti",
+      "note": {
+        "mr": "अर्ज मार्गदर्शन व कलम ४(१)(ब) तक्ता प्रसिद्ध. PIO नाव येणे बाकी.",
+        "en": "RTI guide & Sec 4(1)(b) map live. PIO name pending."
+      }
+    },
+    {
+      "id": "citizen-charter",
+      "serial": 9,
+      "title": {
+        "mr": "नागरिकांची सनद",
+        "en": "Citizen's Charter"
+      },
+      "status": "published",
+      "lastUpdated": "2026-12-31",
+      "href": "/seva?tab=charter",
+      "note": {
+        "mr": "महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ राज्य सेवा सनद प्रसिद्ध.",
+        "en": "Maharashtra RTS Act 2015 state service charter published."
+      }
+    }
+  ]
+}

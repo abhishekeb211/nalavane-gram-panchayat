@@ -1,0 +1,428 @@
+{
+  "updatedAt": "2026-12-31",
+  "established": {
+    "mr": "२४ मार्च १९५६",
+    "en": "24 March 1956"
+  },
+  "currentOfficials": [],
+  "wardMembers": [],
+  "staff": [],
+  "committees": [
+    {
+      "id": "health-nutrition-water",
+      "name": {
+        "mr": "ग्राम आरोग्य, पोषण, पाणी पुरवठा व स्वच्छता समिती",
+        "en": "Village Health, Nutrition, Water Supply & Sanitation Committee"
+      },
+      "status": "pending",
+      "note": {
+        "mr": "GR 1.9 नुसार अनिवार्य समिती (कलम ४९). सदस्य यादी कार्यालयाकडून येणे बाकी.",
+        "en": "Statutory committee under GR item 1.9 (Section 49). Member roster pending."
+      }
+    },
+    {
+      "id": "child-rights",
+      "name": {
+        "mr": "बाल हक्क संरक्षण समिती",
+        "en": "Child Rights Protection Committee"
+      },
+      "status": "pending",
+      "note": {
+        "mr": "GR 1.9 नुसार अनिवार्य समिती. सदस्य यादी कार्यालयाकडून येणे बाकी.",
+        "en": "Statutory committee under GR item 1.9. Member roster pending."
+      }
+    },
+    {
+      "id": "biodiversity",
+      "name": {
+        "mr": "जैव विविधता समिती",
+        "en": "Biodiversity Committee"
+      },
+      "status": "pending",
+      "note": {
+        "mr": "GR 1.9 नुसार अनिवार्य समिती. सदस्य यादी कार्यालयाकडून येणे बाकी.",
+        "en": "Statutory committee under GR item 1.9. Member roster pending."
+      }
+    },
+    {
+      "id": "disaster-management",
+      "name": {
+        "mr": "आपत्ती व्यवस्थापन समिती",
+        "en": "Disaster Management Committee"
+      },
+      "status": "pending",
+      "note": {
+        "mr": "GR 1.9 नुसार अनिवार्य समिती. सदस्य यादी कार्यालयाकडून येणे बाकी.",
+        "en": "Statutory committee under GR item 1.9. Member roster pending."
+      }
+    }
+  ],
+  "datedPressRecords": [
+    {
+      "id": "record-archana",
+      "title": {
+        "mr": "अर्चना उबाळे — दिनांकित नोंद",
+        "en": "Archana Ubale — dated record"
+      },
+      "body": {
+        "mr": "२०२१ मध्ये बहुमताने सरपंच म्हणून निवड. सप्टेंबर २०२३ मध्ये कार्यरत आणि १४ मे २०२५ रोजी पदावर असल्याची बातमी. डिसेंबर २०२६ ची पाच वर्षांची पदस्थिती निश्चित नाही. ही सद्य अधिकृत यादी नाही.",
+        "en": "Elected Sarpanch by majority in 2021. Reported working in September 2023 and in office as of 14 May 2025. The five-year term status for December 2026 is not confirmed. This is not the current official list."
+      }
+    },
+    {
+      "id": "record-jayshri",
+      "title": {
+        "mr": "जयश्री डावखर — दिनांक अपूर्ण",
+        "en": "Jayshri Davkhar — date incomplete"
+      },
+      "body": {
+        "mr": "शिवनेरी एक्सप्रेस: बिनविरोध उपसरपंच, गावातील पहिल्या महिला उपसरपंच म्हणून वर्णन. प्रकाशन दिनांक उपलब्ध नाही. सद्य पदसूची नाही.",
+        "en": "Shivneri Express: elected unopposed as up-sarpanch and described as the village's first woman up-sarpanch. Publication date unavailable. Not the current list."
+      }
+    },
+    {
+      "id": "record-tushar",
+      "title": {
+        "mr": "तुषार देशमुख — १९ सप्टेंबर २०२६",
+        "en": "Tushar Deshmukh — 19 September 2026"
+      },
+      "body": {
+        "mr": "दैनिक प्रभातने माजी सरपंच म्हणून उल्लेख केला. ही प्रादेशिक नोंद आहे, सद्य पदाधिकारी यादी नाही.",
+        "en": "Dainik Prabhat names him as a former Sarpanch. This is a regional record, not the current bearer list."
+      }
+    }
+  ],
+  "officeBoards": {
+    "image": "/media/photos/office-boards-sarpanch-gramsevak.jpeg",
+    "establishedDate": "1956-03-24",
+    "establishedDisplay": {
+      "mr": "२४ मार्च १९५६",
+      "en": "24 March 1956"
+    },
+    "title": {
+      "mr": "सरपंच व ग्रामसेवक कालावधी — रंगवलेला कार्यालय फलक (इतिहास)",
+      "en": "Sarpanch & Gram Sevak terms — painted office boards (history)"
+    },
+    "note": {
+      "mr": "हे रंगवलेल्या कार्यालय फलकांचे छायाचित्र आहे (स्थापना २४ मार्च १९५६). ही प्रमाणित सद्य यादी नाही आणि ही नावे सद्य सरपंच किंवा सद्य ग्रामसेवक नाहीत. सरपंच फलक २०१० ला आणि ग्रामसेवक फलक ३० डिसेंबर २००५ ला थांबतो. (३० डिसेंबर २०२६ रोजी मूळ उच्च-रिझोल्यूशन छायाचित्रावरून अद्ययावत दुरुस्ती केली.)",
+      "en": "Photograph of the painted office boards (established 24 March 1956). Not a certified current list and not the current Sarpanch or Gram Sevak. The Sarpanch board stops at 2010 and the Gram Sevak board stops at 30 December 2005. (Re-checked and corrected from the original high-resolution photo on 30 December 2026.)"
+    },
+    "sarpanchTerms": [
+      {
+        "n": 1,
+        "name": {
+          "mr": "श्री. रावजी दामाजी शिंदे",
+          "en": "Shri. Ravji Damaji Shinde"
+        },
+        "from": "1956",
+        "to": "1962"
+      },
+      {
+        "n": 2,
+        "name": {
+          "mr": "गोपीनाथ रं. देशमुख",
+          "en": "Gopinath Ran. Deshmukh"
+        },
+        "from": "1962",
+        "to": "1966"
+      },
+      {
+        "n": 3,
+        "name": {
+          "mr": "दशरथ ग. नवले",
+          "en": "Dashrath G. Navale"
+        },
+        "from": "1967",
+        "to": "1972"
+      },
+      {
+        "n": 4,
+        "name": {
+          "mr": "महादू वि. शिंदे",
+          "en": "Mahadu V. Shinde"
+        },
+        "from": "1972",
+        "to": "1978"
+      },
+      {
+        "n": 5,
+        "name": {
+          "mr": "शंकर ना. शिंदे",
+          "en": "Shankar Na. Shinde"
+        },
+        "from": "1978",
+        "to": "1983"
+      },
+      {
+        "n": 6,
+        "name": {
+          "mr": "बळवंत शंकर शिंदे",
+          "en": "Balvant Shankar Shinde"
+        },
+        "from": "1983",
+        "to": "1988"
+      },
+      {
+        "n": 7,
+        "name": {
+          "mr": "शत्रुघ्न रावसो. हांडे",
+          "en": "Shatrughna Ravso. Hande"
+        },
+        "from": "1988",
+        "to": "1989",
+        "note": {
+          "mr": "फलकावर नावाखाली प्रशासक असे लिहिले आहे.",
+          "en": "The board has प्रशासक (Administrator) written under this name."
+        }
+      },
+      {
+        "n": 8,
+        "name": {
+          "mr": "शत्रुघ्न रावसो. हांडे",
+          "en": "Shatrughna Ravso. Hande"
+        },
+        "from": "1989",
+        "to": "1995"
+      },
+      {
+        "n": 9,
+        "name": {
+          "mr": "जयराम वि. शिंदे",
+          "en": "Jayram V. Shinde"
+        },
+        "from": "1995",
+        "to": "2000"
+      },
+      {
+        "n": 10,
+        "name": {
+          "mr": "प्रकाश ना. ताजवे",
+          "en": "Prakash Na. Tajve"
+        },
+        "from": "2000",
+        "to": "2005"
+      },
+      {
+        "n": 11,
+        "name": {
+          "mr": "राजु महादू नवले",
+          "en": "Raju Mahadu Navale"
+        },
+        "from": "2005",
+        "to": "2010"
+      },
+      {
+        "n": 12,
+        "name": {
+          "mr": "सौ. कमल बाबाजी रायकर",
+          "en": "Sau. Kamal Babaji Raykar"
+        },
+        "from": "2010",
+        "to": ""
+      }
+    ],
+    "gramSevakTerms": [
+      {
+        "n": 1,
+        "name": {
+          "mr": "श्री. एस. जी. जोशी",
+          "en": "Shri. S. G. Joshi"
+        },
+        "from": "23-3-1956",
+        "to": "20-11-1964"
+      },
+      {
+        "n": 2,
+        "name": {
+          "mr": "जे. एन. आतकरी",
+          "en": "J. N. Atkari"
+        },
+        "from": "21-11-1964",
+        "to": "17-12-1968"
+      },
+      {
+        "n": 3,
+        "name": {
+          "mr": "डि. के. वाणी",
+          "en": "Di. K. Vani"
+        },
+        "from": "18-12-1968",
+        "to": "28-5-1969"
+      },
+      {
+        "n": 4,
+        "name": {
+          "mr": "एस. आर. ठाकूर",
+          "en": "S. R. Thakur"
+        },
+        "from": "29-5-1969",
+        "to": "6-1-1970"
+      },
+      {
+        "n": 5,
+        "name": {
+          "mr": "एस. जी. जोशी",
+          "en": "S. G. Joshi"
+        },
+        "from": "7-1-1970",
+        "to": "31-3-1973"
+      },
+      {
+        "n": 6,
+        "name": {
+          "mr": "के. आर. मंडलकर",
+          "en": "K. R. Mandalkar"
+        },
+        "from": "1-4-1973",
+        "to": "19-4-1975"
+      },
+      {
+        "n": 7,
+        "name": {
+          "mr": "एस. बी. इंदलकर",
+          "en": "S. B. Indalkar"
+        },
+        "from": "20-4-1975",
+        "to": "30-5-1975"
+      },
+      {
+        "n": 8,
+        "name": {
+          "mr": "एस. एस. हांडे",
+          "en": "S. S. Hande"
+        },
+        "from": "31-5-1975",
+        "to": "4-6-1976"
+      },
+      {
+        "n": 9,
+        "name": {
+          "mr": "व्ही. व्ही. तेली",
+          "en": "V. V. Teli"
+        },
+        "from": "5-6-1976",
+        "to": "29-4-1981"
+      },
+      {
+        "n": 10,
+        "name": {
+          "mr": "आस्वार",
+          "en": "Aswar"
+        },
+        "from": "27-4-1981",
+        "to": "17-1-1984",
+        "note": {
+          "mr": "पहिले नाव स्पष्ट नाही.",
+          "en": "Given name is not clear on the board."
+        }
+      },
+      {
+        "n": 11,
+        "name": {
+          "mr": "बी. टी. गाडेकर",
+          "en": "B. T. Gadekar"
+        },
+        "from": "18-1-1984",
+        "to": "22-1-1990"
+      },
+      {
+        "n": 12,
+        "name": {
+          "mr": "जी. एम. पानसरे",
+          "en": "G. M. Pansare"
+        },
+        "from": "23-1-1990",
+        "to": "25-5-1990"
+      },
+      {
+        "n": 13,
+        "name": {
+          "mr": "बी. जी. महिरे",
+          "en": "B. G. Mahire"
+        },
+        "from": "26-5-1990",
+        "to": "6-10-1991"
+      },
+      {
+        "n": 14,
+        "name": {
+          "mr": "एम. व्ही. गिरमकर",
+          "en": "M. V. Giramkar"
+        },
+        "from": "7-10-1991",
+        "to": "14-12-1993"
+      },
+      {
+        "n": 15,
+        "name": {
+          "mr": "एम. आर. गाढवे",
+          "en": "M. R. Gadhave"
+        },
+        "from": "15-12-1993",
+        "to": "26-4-1994"
+      },
+      {
+        "n": 16,
+        "name": {
+          "mr": "के. एच. तितर",
+          "en": "K. H. Titar"
+        },
+        "from": "29-6-2001",
+        "to": "1-10-2003"
+      },
+      {
+        "n": 17,
+        "name": {
+          "mr": "एस. एस. जंजाळ",
+          "en": "S. S. Janjal"
+        },
+        "from": "2-10-2003",
+        "to": "7-12-2005"
+      },
+      {
+        "n": 18,
+        "name": {
+          "mr": "एस. जी. अहिरे",
+          "en": "S. G. Ahire"
+        },
+        "from": "8-12-2005",
+        "to": "29-12-2005"
+      },
+      {
+        "n": 19,
+        "name": {
+          "mr": "आर. ए. आहेर",
+          "en": "R. A. Aher"
+        },
+        "from": "30-12-2005",
+        "to": ""
+      }
+    ]
+  },
+  "verificationChecklist": [
+    {
+      "mr": "डिसेंबर २०२६ चे सद्य पदाधिकारी आणि ९ प्रभाग सदस्यांची नावे, फोटो आणि दूरध्वनी.",
+      "en": "December 2026 office-bearers and the 9 ward members, with photographs and phones."
+    },
+    {
+      "mr": "कार्यालय वेळ आणि gpnalavane660@gmail.com हा पत्ता अद्याप वापरात आहे का.",
+      "en": "Office hours, and whether gpnalavane660@gmail.com is still active."
+    },
+    {
+      "mr": "आराखडा, १५ वा वित्त आयोग, पूर्ण मनरेगा तक्ता आणि वार्षिक हिशोब.",
+      "en": "GPDP, 15th Finance Commission, the full MGNREGA table, and annual accounts."
+    },
+    {
+      "mr": "जल जीवन टक्केवारी, पाण्याचे स्रोत, स्वच्छ भारत शौचालये आणि कचरा.",
+      "en": "Jal Jeevan percentage, water sources, Swachh Bharat toilets, and waste."
+    },
+    {
+      "mr": "संस्था, दुग्धालय, शाळांची अचूक नावे, उपकेंद्र आणि पुढील ग्रामसभा.",
+      "en": "Societies, the dairy, exact school names, sub-centre status, and the next Gram Sabha."
+    },
+    {
+      "mr": "देवस्थान ट्रस्टची नोंद, सिंचन फाळणीची महसूल पुष्टी आणि मंजूर छायाचित्रे.",
+      "en": "Temple-trust note, revenue confirmation of the irrigation split, and approved photographs."
+    }
+  ]
+}

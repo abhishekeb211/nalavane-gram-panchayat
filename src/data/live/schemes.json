@@ -1,0 +1,233 @@
+{
+  "updatedAt": "2026-12-31",
+  "intro": {
+    "mr": "पात्रता आणि दुवे विभागीय पोर्टलवर पुन्हा तपासा. गावात अनुसूचित जमाती २२.८५% आणि अनुसूचित जाती ७.०१% (जनगणना २०११) आणि खरीप कोरडवाहू शेती आहे, म्हणून या योजना संबंधित आहेत. स्थानिक लाभार्थी संख्या दिलेली नाही. ठिबक सिंचन, शेततळे आणि जलसंधारण विभागीय पोर्टलवर शोधा. वर्तमानपत्रातील ठिबक किंवा तलाव उल्लेख ही बातमी आहे, ग्रामपंचायत ठराव नाही.",
+    "en": "Recheck eligibility and links on the department portal before relying on them. The village profile has 22.85% Scheduled Tribe and 7.01% Scheduled Caste (Census 2011) and rainfed farming, so these schemes are relevant. No local beneficiary counts are stated. Look up drip irrigation, farm ponds, and watershed works on the department portal. A newspaper mention of drip sets or tanks is a press report, not a Gram Panchayat resolution."
+  },
+  "groups": [
+    {
+      "id": "housing",
+      "title": {
+        "mr": "घरकुल",
+        "en": "Housing"
+      },
+      "items": [
+        {
+          "mr": "प्रधानमंत्री आवास योजना (PMAY).",
+          "en": "Pradhan Mantri Awas Yojana (PMAY)."
+        },
+        {
+          "mr": "रमाई आवास (अनुसूचित जाती).",
+          "en": "Ramai Awas (Scheduled Caste)."
+        },
+        {
+          "mr": "शबरी आवास (अनुसूचित जमाती).",
+          "en": "Shabari Awas (Scheduled Tribe)."
+        }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "title": {
+        "mr": "शेती",
+        "en": "Agriculture"
+      },
+      "items": [
+        {
+          "mr": "नमो शेतकरी महासान्मान निधी. सार्वजनिक माहिती पोर्टलवरील नियमात वर्षाला ६,००० रुपये. हे ग्रामपंचायतीच्या वितरणाचे आकडे नाहीत.",
+          "en": "Namo Shetkari Mahasanman Nidhi. Public information portals state Rs 6,000 a year. These are not Gram Panchayat disbursement figures."
+        },
+        {
+          "mr": "पीएम-किसान. सार्वजनिक नियमात वर्षाला ६,००० रुपये. नमो शेतकरी आणि पीएम-किसान मिळून वर्षाला १२,००० रुपये अशी सार्वजनिक माहिती आहे. ई-केवायसी, जमीन सिडिंग, ॲग्रीस्टॅक शेतकरी ओळख आणि एनपीसीआय बँक जोडणी लागते.",
+          "en": "PM-KISAN. Public rules state Rs 6,000 a year. Together with Namo Shetkari, public information says Rs 12,000 a year. e-KYC, land seeding, an AgriStack farmer ID, and NPCI bank mapping are required."
+        },
+        {
+          "mr": "पीक विमा, मागेल त्याला शेततळे, ठिबक सिंचन.",
+          "en": "Crop insurance, Magel Tyala Shettale, and drip irrigation."
+        },
+        {
+          "mr": "ठिबक सिंचन. अर्ज आणि पात्रता विभागीय पोर्टलवर पाहा. पुण्यनगरी, २१ नोव्हेंबर २०२६, या बातमीत ठिबक संचांचा उल्लेख आहे. ती बातमी ग्रामपंचायतीची लाभार्थी यादी नाही.",
+          "en": "Drip irrigation. Check the application and eligibility on the department portal. Punya Nagari, 21 November 2026, mentions drip sets. That report is not a Gram Panchayat beneficiary list."
+        },
+        {
+          "mr": "शेततळे (मागेल त्याला शेततळे). अर्ज विभागीय पोर्टलवर पाहा. स्थानिक लाभार्थी संख्या दिलेली नाही.",
+          "en": "Farm ponds (Magel Tyala Shettale). Apply on the department portal. No local beneficiary count is stated."
+        },
+        {
+          "mr": "जलसंधारण. सद्य कामे विभागीय पोर्टलवर किंवा ई-ग्रामस्वराजवर तपासा. पुढारी, २८ जून २०२६, मधील तलाव बातम्या ग्रामपंचायत ठराव नाहीत.",
+          "en": "Watershed works. Check the current status on the department portal or on eGramSwaraj. The Pudhari tank reports of 28 June 2026 are not Gram Panchayat resolutions."
+        }
+      ]
+    },
+    {
+      "id": "women-education",
+      "title": {
+        "mr": "महिला आणि शिक्षण",
+        "en": "Women and education"
+      },
+      "items": [
+        {
+          "mr": "लाडकी बहीण. स्थानिक देय रक्कम दिलेली नाही.",
+          "en": "Ladki Bahin. No local payment figure is stated."
+        },
+        {
+          "mr": "महाराष्ट्र शिष्यवृत्ती योजना. स्थानिक देय रक्कम दिलेली नाही.",
+          "en": "Maharashtra scholarship schemes. No local payment figure is stated."
+        }
+      ]
+    },
+    {
+      "id": "village-brief",
+      "title": {
+        "mr": "गाव माहितीतील योजनांची नावे",
+        "en": "Scheme names in the village brief"
+      },
+      "items": [
+        {
+          "mr": "सलग समतल चर करणे. नाव गाव माहिती नोंदीतील आहे. लाभार्थी संख्या दिलेली नाही.",
+          "en": "Continuous contour trenches. The name is from the village brief. No beneficiary count is stated."
+        },
+        {
+          "mr": "नवीन सिमेंट केटीवेअर करणे. नाव गाव माहिती नोंदीतील आहे. रक्कम दिलेली नाही.",
+          "en": "New cement KT weirs. The name is from the village brief. No amount is stated."
+        },
+        {
+          "mr": "जुने मातीनालाबांध दुरुस्ती करणे व खोलीकरण करणे.",
+          "en": "Repair and deepening of old earthen nala bunds."
+        },
+        {
+          "mr": "सामूहिक शेततळे खोदणे.",
+          "en": "Digging community farm ponds."
+        },
+        {
+          "mr": "शेतीसाठी ठिबक सिंचन योजना आणि तुषार सिंचन योजना. स्थानिक लाभार्थी संख्या या नोंदीत नाही.",
+          "en": "Drip and sprinkler irrigation schemes. This brief does not give a local beneficiary count."
+        },
+        {
+          "mr": "पशुपालन योजना आणि कुक्कुट पालन योजना.",
+          "en": "Animal-husbandry and poultry schemes."
+        },
+        {
+          "mr": "पाणी अडवा पाणी जिरवा योजना.",
+          "en": "Pani Adva Pani Jirva scheme."
+        },
+        {
+          "mr": "वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन योजना. काही वाड्यांवर लाईन असली तरी कनेक्शन नसल्याची नोंद आहे.",
+          "en": "A drinking-water pipeline scheme for hamlets. The brief also records missing connections on some hamlet lines."
+        }
+      ]
+    }
+  ],
+  "beneficiaries": [],
+  "samruddhaAbhiyan": {
+    "sourcePdf": "pdfs/मुख्यमंत्री समृद्ध अभियान 202627 gr.pdf",
+    "link": "https://www.maharashtra.gov.in/",
+    "title": {
+      "mr": "मुख्यमंत्री समृद्ध पंचायत राज अभियान",
+      "en": "Mukhyamantri Samruddha Panchayat Raj Abhiyan"
+    },
+    "resolution": {
+      "mr": "ठराव मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, ग्रामीण विकास विभाग, ११ ऑक्टोबर २०२६.",
+      "en": "Resolution मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, Rural Development Department, 11 October 2026."
+    },
+    "until": {
+      "mr": "अभियान ३१ मार्च २०२७ पर्यंत.",
+      "en": "The campaign runs through 31 March 2027."
+    },
+    "bands": {
+      "mr": "ठरावात लोकसंख्येचे तीन पट्टे आहेत. त्यापैकी एक पट्टा ०–२,००० आहे. जनगणना २०११ नुसार नळवणेची लोकसंख्या १,७५५ आहे; तो आकडा गाव पानावर आधीच आहे. विभागाने या ग्रामपंचायतीला ०–२,००० पट्ट्यात ठेवले आहे, असे येथे म्हटलेले नाही.",
+      "en": "The resolution sets three population bands. One of those bands is 0–2,000. Census 2011 records Nalavane’s population as 1,755, and that figure is already on the village page. This page does not say the department has placed this Gram Panchayat in the 0–2,000 band."
+    },
+    "item": {
+      "mr": "२०२६-२७ च्या प्रश्नपत्रिकेत अ.क्र. १.४ ग्रामपंचायत वेबसाईट आहे. ग्रामपंचायतीने वेबसाईट ठेवावी, सर्वसाधारण माहिती, सेवा-सुविधा, जमा-खर्च, अनुदान, कामे, योजना, लाभार्थी, माहिती अधिकाराने प्रसिद्ध करावयाची माहिती आणि नागरिकांची सनद प्रसिद्ध करावी, आणि ती दरमहा अद्ययावत करावी. या ओळीचे गुण १ आहेत. मूळ छायाचित्र नोंदीतही अ.क्र. १.४ च आहे (पूर्वी चुकून ९.४ असे वाचले गेले होते; ३० डिसेंबर २०२६ रोजी दुरुस्त). हे गुण या गावाने मिळवलेले नाहीत.",
+      "en": "In the 2026–27 questionnaire, item 1.4 is the Gram Panchayat website. The Gram Panchayat is to keep a website and publish general information, services, receipts and expenditure, grants, works, schemes, beneficiaries, RTI disclosures, and the citizen charter, and update it every month. The marks printed for this row are 1. Re-checking the questionnaire photo confirms it also reads item 1.4 (earlier misread as 9.4; corrected 30 December 2026). These marks are not a score this village has earned."
+    },
+    "marks": {
+      "mr": "अभियानाचे एकूण गुण १०० आहेत: सुशासन १५.५, सक्षम पंचायत १०.५, जल समृद्ध स्वच्छ हरितगाव २२.५, रोजगार आजीविका ६, संस्था सक्षमीकरण १५, उपजीविका व सामाजिक न्याय २०, लोकसहभाग ५.५, नाविन्यपूर्ण उपक्रम ५. परिशिष्ट ब मधील बक्षीस रक्कम ठरावातील तक्ता आहे. नळवणेला ती रक्कम मिळाली आहे, असे येथे म्हटलेले नाही.",
+      "en": "The campaign total is 100 marks: good governance 15.5, capable panchayat 10.5, water-rich clean green village 22.5, employment and livelihood 6, institution strengthening 15, livelihood and social justice 20, public participation 5.5, and innovative work 5. The prize amounts in Annexure B are the resolution’s prize table. This page does not say Nalavane has received those amounts."
+    },
+    "score": {
+      "mr": "या अभियानाखाली या नमुना संकेतस्थळाला गुण दिलेले नाहीत.",
+      "en": "This prototype has not been scored under that campaign."
+    },
+    "totalMarks": "100",
+    "populationBandNote": {
+      "mr": "GR मधील लोकसंख्या गट: ०–२,००० · २,००१–५,००० · ५,००० पेक्षा जास्त. नळवणे (जनगणना २०११: १,७५५) पहिल्या गटात येऊ शकते; अंतिम वर्गवारी विभाग निश्चित करतो.",
+      "en": "GR population bands: 0–2,000 · 2,001–5,000 · above 5,000. Nalavane (Census 2011: 1,755) corresponds to the first band; final classification is set by the department."
+    },
+    "pillars": [
+      {
+        "id": "p1",
+        "serial": 1,
+        "marks": 15.5,
+        "title": {
+          "mr": "सुशासन युक्त पंचायत",
+          "en": "Good Governance Panchayat"
+        }
+      },
+      {
+        "id": "p2",
+        "serial": 2,
+        "marks": 10.5,
+        "title": {
+          "mr": "सक्षम पंचायत (स्वनिधी व लोकवर्गणी)",
+          "en": "Capable Panchayat (OSR & Contributions)"
+        }
+      },
+      {
+        "id": "p3",
+        "serial": 3,
+        "marks": 22.5,
+        "title": {
+          "mr": "जल समृद्ध, स्वच्छ व हरितगाव",
+          "en": "Water-Rich, Clean & Green Village"
+        }
+      },
+      {
+        "id": "p4",
+        "serial": 4,
+        "marks": 6,
+        "title": {
+          "mr": "विकसित भारत रोजगार आजीविका हमी व अभिसरण",
+          "en": "VB G RAM G & Scheme Convergence"
+        }
+      },
+      {
+        "id": "p5",
+        "serial": 5,
+        "marks": 15,
+        "title": {
+          "mr": "गावपातळीवरील संस्था सक्षमीकरण",
+          "en": "Village Institution Strengthening"
+        }
+      },
+      {
+        "id": "p6",
+        "serial": 6,
+        "marks": 20,
+        "title": {
+          "mr": "उपजीविका विकास व सामाजिक न्याय",
+          "en": "Livelihood & Social Justice"
+        }
+      },
+      {
+        "id": "p7",
+        "serial": 7,
+        "marks": 5.5,
+        "title": {
+          "mr": "लोकसहभाग, श्रमदान व प्रसिद्धी",
+          "en": "Public Participation, Shramdan & Publicity"
+        }
+      },
+      {
+        "id": "p8",
+        "serial": 8,
+        "marks": 5,
+        "title": {
+          "mr": "नाविन्यपूर्ण व विशेष उपक्रम",
+          "en": "Innovative & Special Initiatives"
+        }
+      }
+    ]
+  }
+}

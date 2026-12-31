@@ -1,0 +1,115 @@
+{
+  "updatedAt": "2026-12-31",
+  "pio": null,
+  "firstAppellate": null,
+  "actInfo": {
+    "mr": "माहिती अधिकार अधिनियम, २००५ अंतर्गत कोणताही नागरिक ग्रामपंचायतीकडे लेखी अर्ज करून सार्वजनिक माहिती मागवू शकतो.",
+    "en": "Under the Right to Information Act, 2005, any citizen may submit a written request to the Gram Panchayat seeking public information."
+  },
+  "feeNote": {
+    "mr": "अधिकृत शुल्क दरपत्रक ग्रामपंचायत कार्यालयाकडून प्रसिद्ध होणे बाकी आहे.",
+    "en": "The official fee schedule is awaiting publication by the Gram Panchayat office."
+  },
+  "disclosures": [
+    {
+      "id": "org",
+      "section": "4(1)(b)(i)",
+      "title": {
+        "mr": "संस्थेची माहिती, कार्ये व कर्तव्ये",
+        "en": "Organisation, functions & duties"
+      },
+      "status": "published",
+      "href": "/gaav"
+    },
+    {
+      "id": "officers",
+      "section": "4(1)(b)(ii)",
+      "title": {
+        "mr": "अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये",
+        "en": "Powers & duties of officers & staff"
+      },
+      "status": "pending",
+      "href": "/karbhar#panchayat"
+    },
+    {
+      "id": "norms",
+      "section": "4(1)(b)(iv)",
+      "title": {
+        "mr": "नागरिकांची सनद व सेवा निकष",
+        "en": "Citizen's Charter & service norms"
+      },
+      "status": "published",
+      "href": "/seva?tab=charter"
+    },
+    {
+      "id": "docs",
+      "section": "4(1)(b)(vi)",
+      "title": {
+        "mr": "ग्रामपंचायतीकडील दस्तऐवज (नमुना १ ते ३३)",
+        "en": "Categories of documents held (Namuna 1–33)"
+      },
+      "status": "pending",
+      "href": "/karbhar#transparency"
+    },
+    {
+      "id": "committees",
+      "section": "4(1)(b)(viii)",
+      "title": {
+        "mr": "ग्राम विकास समित्या व बैठका",
+        "en": "Gram Vikas Committees & meetings"
+      },
+      "status": "partial",
+      "href": "/karbhar#panchayat"
+    },
+    {
+      "id": "directory",
+      "section": "4(1)(b)(ix)",
+      "title": {
+        "mr": "पदाधिकारी व कर्मचारी निर्देशिका",
+        "en": "Directory of officials & employees"
+      },
+      "status": "pending",
+      "href": "/karbhar#panchayat"
+    },
+    {
+      "id": "budget",
+      "section": "4(1)(b)(xi)",
+      "title": {
+        "mr": "अर्थसंकल्प, जमा-खर्च व अनुदान",
+        "en": "Budget, receipts, expenditure & grants"
+      },
+      "status": "pending",
+      "href": "/karbhar#finance"
+    },
+    {
+      "id": "subsidy",
+      "section": "4(1)(b)(xii)",
+      "title": {
+        "mr": "योजना व लाभार्थी याद्या",
+        "en": "Subsidy schemes & beneficiary lists"
+      },
+      "status": "partial",
+      "href": "/seva?tab=schemes"
+    },
+    {
+      "id": "works",
+      "section": "4(1)(b)(xiii)",
+      "title": {
+        "mr": "हाती घेतलेली व पूर्ण झालेली कामे",
+        "en": "Ongoing & completed public works"
+      },
+      "status": "partial",
+      "href": "/karbhar#works"
+    },
+    {
+      "id": "pio",
+      "section": "4(1)(b)(xvi)",
+      "title": {
+        "mr": "जनमाहिती अधिकारी व अपील अधिकारी",
+        "en": "Public Information & Appellate Officers"
+      },
+      "status": "pending",
+      "href": "/karbhar#rti"
+    }
+  ]
+}

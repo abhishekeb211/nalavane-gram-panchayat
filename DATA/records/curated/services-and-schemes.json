@@ -1,0 +1,745 @@
+{
+  "citizenServices": [
+    {
+      "id": "birth-certificate",
+      "placeholder": false,
+      "title": {
+        "mr": "जन्म दाखला",
+        "en": "Birth certificate"
+      },
+      "summary": {
+        "mr": "जन्म नोंदणी दाखल्यासाठी राज्य सेवा सनदेतील मुदत, शुल्क आणि अपील. अर्ज अधिकृत पोर्टलवरही करता येतो.",
+        "en": "Time, fee, and appeal for a birth registration certificate from the state service charter. You can also apply on the official portal."
+      },
+      "eligibility": {
+        "mr": "पालक किंवा कायदेशीर पालक या गावाच्या क्षेत्रातील जन्माच्या नोंदीसाठी अर्ज करू शकतात. नेमकी पात्रता पोर्टलवरील अटींप्रमाणे आहे.",
+        "en": "A parent or legal guardian may apply to register a birth in this village area. Exact eligibility is the condition on the portal."
+      },
+      "documents": [
+        {
+          "mr": "जन्माचा प्राथमिक पुरावा",
+          "en": "Primary proof of the birth"
+        },
+        {
+          "mr": "अर्जदाराची ओळख",
+          "en": "Identity proof of the applicant"
+        },
+        {
+          "mr": "पत्त्याचा पुरावा",
+          "en": "Address proof"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "जन्म दाखला",
+        "birth certificate",
+        "birth",
+        "जन्म",
+        "CRS"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "७ दिवस",
+          "en": "7 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "सहायक गट विकास अधिकारी",
+          "en": "Assistant Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "fee": {
+          "mr": "२० रुपये",
+          "en": "Rs 20"
+        },
+        "where": {
+          "mr": "ग्रामपंचायत कार्यालय",
+          "en": "Gram Panchayat office"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        },
+        {
+          "mr": "जन्म आणि मृत्यू नोंद: आरबीडी दुरुस्ती २०२३ नुसार राष्ट्रीय वैधता, पासपोर्ट आणि आधारसाठी सिव्हिल रजिस्ट्रेशन सिस्टमवर नोंदणी लागते.",
+          "en": "Birth and death registration: under the RBD Amendment 2023, national validity, a passport, and Aadhaar need registration on the Civil Registration System."
+        }
+      ]
+    },
+    {
+      "id": "death-certificate",
+      "placeholder": false,
+      "title": {
+        "mr": "मृत्यू दाखला",
+        "en": "Death certificate"
+      },
+      "summary": {
+        "mr": "मृत्यू नोंदणी दाखल्यासाठी राज्य सेवा सनदेतील मुदत, शुल्क आणि अपील.",
+        "en": "Time, fee, and appeal for a death registration certificate from the state service charter."
+      },
+      "eligibility": {
+        "mr": "नातेवाईक किंवा घटना नोंदवणारी व्यक्ती अर्ज करू शकते. नेमकी पात्रता पोर्टलवरील अटींप्रमाणे आहे.",
+        "en": "A relative or the person reporting the event may apply. Exact eligibility follows the portal."
+      },
+      "documents": [
+        {
+          "mr": "मृत्यूचा प्राथमिक पुरावा",
+          "en": "Primary proof of death"
+        },
+        {
+          "mr": "अर्जदाराची ओळख",
+          "en": "Identity proof of the applicant"
+        },
+        {
+          "mr": "पत्त्याचा पुरावा",
+          "en": "Address proof"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "मृत्यू दाखला",
+        "death certificate",
+        "death",
+        "मृत्यू"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "७ दिवस",
+          "en": "7 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "सहायक गट विकास अधिकारी",
+          "en": "Assistant Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "fee": {
+          "mr": "२० रुपये",
+          "en": "Rs 20"
+        },
+        "where": {
+          "mr": "ग्रामपंचायत कार्यालय",
+          "en": "Gram Panchayat office"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        },
+        {
+          "mr": "राष्ट्रीय वैधता, पासपोर्ट आणि आधारसाठी सिव्हिल रजिस्ट्रेशन सिस्टमवर नोंदणी लागते. वारस हक्कासाठी महसूल संहितेची वेगळी प्रक्रिया आहे; ती तहसीलदाराकडे आहे, ग्रामपंचायतीच्या या सनदेत नाही.",
+          "en": "National validity, a passport, and Aadhaar need Civil Registration System registration. Succession is a separate revenue process with the Talathi, not this Gram Panchayat charter row."
+        }
+      ]
+    },
+    {
+      "id": "marriage-registration",
+      "placeholder": false,
+      "title": {
+        "mr": "विवाह नोंदणी",
+        "en": "Marriage registration"
+      },
+      "summary": {
+        "mr": "विवाह नोंदणी दाखल्यासाठी राज्य सेवा सनदेतील मुदत आणि शुल्क. वयाची स्वतंत्र स्थानिक अट येथे घातलेली नाही.",
+        "en": "Time and fee for a marriage registration certificate from the state service charter. No extra local age rule is added here."
+      },
+      "eligibility": {
+        "mr": "विवाह नोंदवू इच्छिणारे पक्ष पोर्टलवरील अटींनुसार अर्ज करतात.",
+        "en": "The parties who want the marriage registered apply under the portal conditions."
+      },
+      "documents": [
+        {
+          "mr": "दोन्ही जोडीदारांचे आधार आणि वयाचा पुरावा",
+          "en": "Aadhaar and age proof of both spouses"
+        },
+        {
+          "mr": "लग्नपत्रिका आणि फोटो",
+          "en": "Wedding card and photograph"
+        },
+        {
+          "mr": "३ साक्षीदारांची ओळख",
+          "en": "Identity proof of 3 witnesses"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "विवाह नोंदणी",
+        "marriage certificate",
+        "marriage registration",
+        "marriage",
+        "विवाह"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "७ दिवस",
+          "en": "7 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "सहायक गट विकास अधिकारी",
+          "en": "Assistant Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "fee": {
+          "mr": "२० रुपये",
+          "en": "Rs 20"
+        },
+        "where": {
+          "mr": "ग्रामपंचायत कार्यालय",
+          "en": "Gram Panchayat office"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        },
+        {
+          "mr": "रहिवासी आणि तत्सम स्थानिक दाखल्यांसाठी साधारणतः आधार, जन्म दाखला किंवा पॅन, आणि नमुना ८ लागतो. नमुना ८ आणि महसूल नमुना ८-अ एकच नोंद नाही.",
+          "en": "Residence and similar local certificates commonly need Aadhaar, a birth certificate or PAN, and Namuna 8. Namuna 8 and revenue Namuna 8-A are not the same record."
+        }
+      ]
+    },
+    {
+      "id": "no-dues",
+      "placeholder": false,
+      "title": {
+        "mr": "थकबाकी नाही दाखला",
+        "en": "No-dues certificate"
+      },
+      "summary": {
+        "mr": "राज्य सेवा सनदेतील थकबाकी नाही दाखला. स्थानिक नाव किंवा शुल्कात फरक असल्यास कार्यालय तपासा.",
+        "en": "The no-dues certificate in the state service charter. Check with the office if the local name or fee differs."
+      },
+      "eligibility": {
+        "mr": "ग्रामपंचायतीकडे थकबाकी नसलेला धारक अर्ज करू शकतो. नेमकी पात्रता कार्यालयीन नोंदीप्रमाणे.",
+        "en": "A holder with no dues at the Gram Panchayat may apply. Exact eligibility follows the office record."
+      },
+      "documents": [
+        {
+          "mr": "ओळख आणि मालमत्ता किंवा कर नोंद",
+          "en": "Identity and the property or tax record"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "थकबाकी",
+        "no dues",
+        "no-dues"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "५ दिवस",
+          "en": "5 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "सहायक गट विकास अधिकारी",
+          "en": "Assistant Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "fee": {
+          "mr": "२० रुपये",
+          "en": "Rs 20"
+        },
+        "where": {
+          "mr": "ग्रामपंचायत कार्यालय",
+          "en": "Gram Panchayat office"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        }
+      ]
+    },
+    {
+      "id": "namuna-8",
+      "placeholder": false,
+      "title": {
+        "mr": "नमुना ८ उतारा",
+        "en": "Namuna 8 extract"
+      },
+      "summary": {
+        "mr": "नमुना ८ हा गावठाणातील मालमत्ता कराचा ग्रामपंचायत उतारा आहे. महसूल नमुना ८-अ ही वेगळी नोंद आहे.",
+        "en": "Namuna 8 is the Gram Panchayat property-tax extract inside the village site. Revenue Namuna 8-A is a different record."
+      },
+      "eligibility": {
+        "mr": "संबंधित मालमत्ता धारक किंवा त्याचा अधिकृत अर्जदार. नेमकी पात्रता पोर्टल किंवा कार्यालयावर.",
+        "en": "The property holder or an authorised applicant. Exact eligibility is on the portal or at the office."
+      },
+      "documents": [
+        {
+          "mr": "ओळख",
+          "en": "Identity proof"
+        },
+        {
+          "mr": "मालमत्ता ओळखण्यास पुरेशी माहिती",
+          "en": "Enough detail to identify the property"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "नमुना 8",
+        "नमुना ८",
+        "namuna 8",
+        "namuna8",
+        "property tax"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "५ दिवस",
+          "en": "5 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "सहायक गट विकास अधिकारी",
+          "en": "Assistant Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "fee": {
+          "mr": "२० रुपये",
+          "en": "Rs 20"
+        },
+        "where": {
+          "mr": "ग्रामपंचायत कार्यालय / आपले सरकार",
+          "en": "Gram Panchayat office / Aaple Sarkar"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        },
+        {
+          "mr": "नमुना ८ ही गावठाण मालमत्ता कराची ग्रामपंचायत नोंद आहे. स्वामित्व योजनेखाली ती जीआयएसशी जोडली जात आहे. गाव नमुना ८-अ ही महसूल जमीनधारणेची नोंद आहे. या दोन्ही नोंदी एकत्र करू नका.",
+          "en": "Namuna 8 is the Gram Panchayat property-tax record for the village site. Under Svamitva it is being linked to GIS. Village Namuna 8-A is the revenue landholding record. Do not treat them as the same document."
+        }
+      ]
+    },
+    {
+      "id": "niradhar",
+      "placeholder": false,
+      "title": {
+        "mr": "निराधार दाखला",
+        "en": "Niradhar certificate"
+      },
+      "summary": {
+        "mr": "निराधार दाखल्यासाठी राज्य सेवा सनदेतील मुदत. शुल्क सनदेत मोफत आहे.",
+        "en": "Time for a Niradhar certificate in the state charter. The charter fee is free."
+      },
+      "eligibility": {
+        "mr": "सनदेतील निराधार व्यक्ती. स्थानिक पडताळणी कार्यालयात होते.",
+        "en": "A person who meets the charter definition. Local verification is at the office."
+      },
+      "documents": [
+        {
+          "mr": "ओळख आणि रहिवासाचा आधार",
+          "en": "Identity and a basis for residence"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "निराधार",
+        "niradhar"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "२० दिवस",
+          "en": "20 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "सहायक गट विकास अधिकारी",
+          "en": "Assistant Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "fee": {
+          "mr": "मोफत",
+          "en": "Free"
+        },
+        "where": {
+          "mr": "ग्रामपंचायत कार्यालय",
+          "en": "Gram Panchayat office"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        }
+      ]
+    },
+    {
+      "id": "bpl",
+      "placeholder": false,
+      "title": {
+        "mr": "दारिद्र्यरेषेखालील दाखला",
+        "en": "BPL certificate"
+      },
+      "summary": {
+        "mr": "दारिद्र्यरेषेखालील दाखल्यासाठी राज्य सेवा सनद. पहिले अपील गट विकास अधिकारी आणि दुसरे उप मुख्य कार्यकारी अधिकारी (पंचायत).",
+        "en": "The below-poverty-line certificate in the state charter. First appeal is the Block Development Officer and second appeal is the Deputy Chief Executive Officer (Panchayat)."
+      },
+      "eligibility": {
+        "mr": "सनदेतील पात्र कुटुंब. स्थानिक यादी कार्यालयातून तपासा.",
+        "en": "A household that meets the charter. Check the local list at the office."
+      },
+      "documents": [
+        {
+          "mr": "ओळख आणि कुटुंब नोंद",
+          "en": "Identity and the household record"
+        }
+      ],
+      "otherItems": [],
+      "keywords": [
+        "दारिद्र्य",
+        "BPL",
+        "bpl"
+      ],
+      "updatedAt": "2026-12-16",
+      "charter": {
+        "time": {
+          "mr": "७ दिवस",
+          "en": "7 days"
+        },
+        "officer": {
+          "mr": "ग्रामपंचायत अधिकारी",
+          "en": "Gram Panchayat officer"
+        },
+        "firstAppeal": {
+          "mr": "गट विकास अधिकारी",
+          "en": "Block Development Officer"
+        },
+        "secondAppeal": {
+          "mr": "उप मुख्य कार्यकारी अधिकारी (पंचायत)",
+          "en": "Deputy Chief Executive Officer (Panchayat)"
+        },
+        "fee": {
+          "mr": "मोफत",
+          "en": "Free"
+        },
+        "where": {
+          "mr": "पंचायत समिती",
+          "en": "Panchayat Samiti"
+        }
+      },
+      "notes": [
+        {
+          "mr": "राज्य सेवा सनद — नळवणेच्या स्थानिक सुधारणा कार्यालयातून तपासाव्यात. ही रक्कम आणि मुदत महाराष्ट्र सेवा हक्क अधिनियम, २०१५ च्या ग्रामपंचायत सनदेतील सामान्य नोंद आहे. नळवणेने वेगळे शुल्क अधिसूचित केले आहे, असे येथे म्हटलेले नाही.",
+          "en": "State service charter — check with the Nalavane office for any local change. The time and fee are the usual Gram Panchayat charter row under the Maharashtra Right to Public Services Act, 2015. This page does not say that Nalavane has notified a different fee."
+        }
+      ]
+    },
+    {
+      "id": "local-certificates",
+      "placeholder": false,
+      "title": {
+        "mr": "स्थानिक दाखले",
+        "en": "Local certificates"
+      },
+      "summary": {
+        "mr": "ग्रामपंचायतीकडून साधारणतः दिले जाणारे दाखले. शुल्क येथे दिलेले नाही.",
+        "en": "Certificates a Gram Panchayat commonly issues. No fee is stated here."
+      },
+      "eligibility": {
+        "mr": "स्थानिक प्रथा आणि कागदपत्रे कार्यालयात तपासा. शुल्काची रक्कम जाणूनबुजून दिलेली नाही.",
+        "en": "Check local practice and papers at the office. A fee amount is deliberately not stated."
+      },
+      "documents": [
+        {
+          "mr": "रहिवासी दाखल्यासाठी साधारणतः आधार, जन्म दाखला किंवा पॅन, आणि नमुना ८",
+          "en": "A residence certificate commonly needs Aadhaar, a birth certificate or PAN, and Namuna 8"
+        }
+      ],
+      "otherItems": [
+        {
+          "mr": "रहिवासी दाखला",
+          "en": "Residence certificate"
+        },
+        {
+          "mr": "शौचालय दाखला",
+          "en": "Toilet certificate"
+        },
+        {
+          "mr": "बेरोजगार दाखला",
+          "en": "Unemployment certificate"
+        }
+      ],
+      "keywords": [
+        "रहिवासी",
+        "शौचालय दाखला",
+        "बेरोजगार",
+        "residence certificate"
+      ],
+      "updatedAt": "2026-12-16",
+      "notes": [
+        {
+          "mr": "या तीन दाखल्यांचे शुल्क या पानावर दिलेले नाही. रक्कम कार्यालयातून तपासा. ही राज्य सनदेतील जन्म, मृत्यू किंवा विवाह यादी नाही.",
+          "en": "Fees for these three certificates are not stated on this page. Ask the office. They are not the state-charter rows for birth, death, or marriage."
+        }
+      ]
+    },
+    {
+      "id": "schemes",
+      "placeholder": false,
+      "title": {
+        "mr": "शासकीय योजना",
+        "en": "Government schemes"
+      },
+      "summary": {
+        "mr": "गाव प्रोफाइलशी संबंधित योजनांचे दुवे. लाभार्थी संख्या दिलेली नाही. अटी विभागीय पोर्टलवर पुन्हा तपासा.",
+        "en": "Links for schemes relevant to the village profile. No beneficiary counts. Recheck eligibility on the department portal."
+      },
+      "otherItems": [],
+      "documents": [],
+      "eligibility": {
+        "mr": "पात्रता आणि रक्कम विभागीय पोर्टलवर पुन्हा तपासाव्यात. येथील रक्कम ग्रामपंचायतीच्या वितरणाचे आकडे नाहीत.",
+        "en": "Recheck eligibility and amounts on the department portal. Amounts here are not Gram Panchayat disbursement figures."
+      },
+      "keywords": [
+        "योजना",
+        "PMAY",
+        "लाडकी बहीण",
+        "ladki bahin",
+        "PM-KISAN",
+        "नमो शेतकरी",
+        "शबरी",
+        "रमाई"
+      ],
+      "updatedAt": "2026-12-16",
+      "notes": []
+    },
+    {
+      "id": "other",
+      "placeholder": true,
+      "title": {
+        "mr": "इतर सेवा",
+        "en": "Other services"
+      },
+      "summary": {
+        "mr": "काही शासकीय सेवा तहसील किंवा इतर कार्यालयाकडे आहेत. ग्रामपंचायतीची स्थानिक यादी अद्याप पूर्ण नाही.",
+        "en": "Some state services sit with the Tahsil or another office. The Gram Panchayat's local list is not complete yet."
+      },
+      "eligibility": {
+        "mr": "",
+        "en": ""
+      },
+      "documents": [],
+      "otherItems": [],
+      "keywords": [
+        "इतर सेवा",
+        "other services"
+      ],
+      "updatedAt": "2026-12-16"
+    }
+  ],
+  "portalAndRevenueNotes": [
+    {
+      "mr": "आपले सरकार हेल्पलाइन १८०० १२० ८०४० (२४ तास). हा ग्रामपंचायतीचा दूरध्वनी नाही. अर्जावर १८ अंकी बारकोड तपासणी असते.",
+      "en": "Aaple Sarkar helpline 1800 120 8040 (24x7). This is not the Gram Panchayat phone. Applications carry an 18-digit barcode check."
+    },
+    {
+      "mr": "उदाहरणे, ग्रामपंचायत सनद नाही: वय / राष्ट्रीयत्व / रहिवासी (तहसीलदार, १५ दिवस), जात प्रमाणपत्र (उपविभागीय अधिकारी, ४५ दिवस), शेतकरी / अल्पभूधारक / भूमिहीन (१५ दिवस), उत्पन्नाचा दाखला, राजपत्रातील नाव बदल (सुमारे १५ दिवस; शुल्क ५५९ रुपये, राखीव प्रवर्ग ३०९ रुपये).",
+      "en": "Examples, not the Gram Panchayat charter: age, nationality, or domicile (Tahsildar, 15 days), caste certificate (Sub-Divisional Officer, 45 days), farmer, small-holder, or landless (15 days), income certificate, gazette name change (about 15 days; fee Rs 559, reserved category Rs 309)."
+    },
+    {
+      "mr": "महाभूलेख: ७/१२ आणि ८-अ मोफत पाहता येतात. डिजिटल स्वाक्षरीची प्रत १५ रुपये. महाराष्ट्र जमीन महसूल संहिता १९६६ कलम १४९: मृत्यूनंतर ३ महिन्यांत तलाठ्याला कळवा. आपले सरकारवर तहसीलदाराचा वारस दाखला अधिसूचित सेवा म्हणून नाही.",
+      "en": "Mahabhulekh: 7/12 and 8-A are free to view. A digitally signed copy is Rs 15. Maharashtra Land Revenue Code, 1966, section 149: inform the Talathi within 3 months of a death. Aaple Sarkar does not offer a Tahsildar legal-heir certificate as a notified service."
+    }
+  ],
+  "governmentSchemes": {
+    "intro": {
+      "mr": "पात्रता आणि दुवे विभागीय पोर्टलवर पुन्हा तपासा. गावात अनुसूचित जमाती २२.८५% आणि अनुसूचित जाती ७.०१% (जनगणना २०११) आणि खरीप कोरडवाहू शेती आहे, म्हणून या योजना संबंधित आहेत. स्थानिक लाभार्थी संख्या दिलेली नाही. ठिबक सिंचन, शेततळे आणि जलसंधारण विभागीय पोर्टलवर शोधा. वर्तमानपत्रातील ठिबक किंवा तलाव उल्लेख ही बातमी आहे, ग्रामपंचायत ठराव नाही.",
+      "en": "Recheck eligibility and links on the department portal before relying on them. The village profile has 22.85% Scheduled Tribe and 7.01% Scheduled Caste (Census 2011) and rainfed farming, so these schemes are relevant. No local beneficiary counts are stated. Look up drip irrigation, farm ponds, and watershed works on the department portal. A newspaper mention of drip sets or tanks is a press report, not a Gram Panchayat resolution."
+    },
+    "groups": [
+      {
+        "title": {
+          "mr": "घरकुल",
+          "en": "Housing"
+        },
+        "items": [
+          {
+            "mr": "प्रधानमंत्री आवास योजना (PMAY).",
+            "en": "Pradhan Mantri Awas Yojana (PMAY)."
+          },
+          {
+            "mr": "रमाई आवास (अनुसूचित जाती).",
+            "en": "Ramai Awas (Scheduled Caste)."
+          },
+          {
+            "mr": "शबरी आवास (अनुसूचित जमाती).",
+            "en": "Shabari Awas (Scheduled Tribe)."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "शेती",
+          "en": "Agriculture"
+        },
+        "items": [
+          {
+            "mr": "नमो शेतकरी महासान्मान निधी. सार्वजनिक माहिती पोर्टलवरील नियमात वर्षाला ६,००० रुपये. हे ग्रामपंचायतीच्या वितरणाचे आकडे नाहीत.",
+            "en": "Namo Shetkari Mahasanman Nidhi. Public information portals state Rs 6,000 a year. These are not Gram Panchayat disbursement figures."
+          },
+          {
+            "mr": "पीएम-किसान. सार्वजनिक नियमात वर्षाला ६,००० रुपये. नमो शेतकरी आणि पीएम-किसान मिळून वर्षाला १२,००० रुपये अशी सार्वजनिक माहिती आहे. ई-केवायसी, जमीन सिडिंग, ॲग्रीस्टॅक शेतकरी ओळख आणि एनपीसीआय बँक जोडणी लागते.",
+            "en": "PM-KISAN. Public rules state Rs 6,000 a year. Together with Namo Shetkari, public information says Rs 12,000 a year. e-KYC, land seeding, an AgriStack farmer ID, and NPCI bank mapping are required."
+          },
+          {
+            "mr": "पीक विमा, मागेल त्याला शेततळे, ठिबक सिंचन.",
+            "en": "Crop insurance, Magel Tyala Shettale, and drip irrigation."
+          },
+          {
+            "mr": "ठिबक सिंचन. अर्ज आणि पात्रता विभागीय पोर्टलवर पाहा. पुण्यनगरी, २१ नोव्हेंबर २०२६, या बातमीत ठिबक संचांचा उल्लेख आहे. ती बातमी ग्रामपंचायतीची लाभार्थी यादी नाही.",
+            "en": "Drip irrigation. Check the application and eligibility on the department portal. Punya Nagari, 21 November 2026, mentions drip sets. That report is not a Gram Panchayat beneficiary list."
+          },
+          {
+            "mr": "शेततळे (मागेल त्याला शेततळे). अर्ज विभागीय पोर्टलवर पाहा. स्थानिक लाभार्थी संख्या दिलेली नाही.",
+            "en": "Farm ponds (Magel Tyala Shettale). Apply on the department portal. No local beneficiary count is stated."
+          },
+          {
+            "mr": "जलसंधारण. सद्य कामे विभागीय पोर्टलवर किंवा ई-ग्रामस्वराजवर तपासा. पुढारी, २८ जून २०२६, मधील तलाव बातम्या ग्रामपंचायत ठराव नाहीत.",
+            "en": "Watershed works. Check the current status on the department portal or on eGramSwaraj. The Pudhari tank reports of 28 June 2026 are not Gram Panchayat resolutions."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "महिला आणि शिक्षण",
+          "en": "Women and education"
+        },
+        "items": [
+          {
+            "mr": "लाडकी बहीण. स्थानिक देय रक्कम दिलेली नाही.",
+            "en": "Ladki Bahin. No local payment figure is stated."
+          },
+          {
+            "mr": "महाराष्ट्र शिष्यवृत्ती योजना. स्थानिक देय रक्कम दिलेली नाही.",
+            "en": "Maharashtra scholarship schemes. No local payment figure is stated."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "गाव माहितीतील योजनांची नावे",
+          "en": "Scheme names in the village brief"
+        },
+        "items": [
+          {
+            "mr": "सलग समतल चर करणे. नाव गाव माहिती नोंदीतील आहे. लाभार्थी संख्या दिलेली नाही.",
+            "en": "Continuous contour trenches. The name is from the village brief. No beneficiary count is stated."
+          },
+          {
+            "mr": "नवीन सिमेंट केटीवेअर करणे. नाव गाव माहिती नोंदीतील आहे. रक्कम दिलेली नाही.",
+            "en": "New cement KT weirs. The name is from the village brief. No amount is stated."
+          },
+          {
+            "mr": "जुने मातीनालाबांध दुरुस्ती करणे व खोलीकरण करणे.",
+            "en": "Repair and deepening of old earthen nala bunds."
+          },
+          {
+            "mr": "सामूहिक शेततळे खोदणे.",
+            "en": "Digging community farm ponds."
+          },
+          {
+            "mr": "शेतीसाठी ठिबक सिंचन योजना आणि तुषार सिंचन योजना. स्थानिक लाभार्थी संख्या या नोंदीत नाही.",
+            "en": "Drip and sprinkler irrigation schemes. This brief does not give a local beneficiary count."
+          },
+          {
+            "mr": "पशुपालन योजना आणि कुक्कुट पालन योजना.",
+            "en": "Animal-husbandry and poultry schemes."
+          },
+          {
+            "mr": "पाणी अडवा पाणी जिरवा योजना.",
+            "en": "Pani Adva Pani Jirva scheme."
+          },
+          {
+            "mr": "वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन योजना. काही वाड्यांवर लाईन असली तरी कनेक्शन नसल्याची नोंद आहे.",
+            "en": "A drinking-water pipeline scheme for hamlets. The brief also records missing connections on some hamlet lines."
+          }
+        ]
+      }
+    ]
+  },
+  "mukhyamantriSamruddhaAbhiyan2026_27": {
+    "sourcePdf": "pdfs/मुख्यमंत्री समृद्ध अभियान 202627 gr.pdf",
+    "link": "https://www.maharashtra.gov.in/",
+    "title": {
+      "mr": "मुख्यमंत्री समृद्ध पंचायत राज अभियान",
+      "en": "Mukhyamantri Samruddha Panchayat Raj Abhiyan"
+    },
+    "resolution": {
+      "mr": "ठराव मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, ग्रामीण विकास विभाग, ११ ऑक्टोबर २०२६.",
+      "en": "Resolution मुसपंअ-2026/प्र.क्र.399, E-1881681/यो-11, Rural Development Department, 11 October 2026."
+    },
+    "until": {
+      "mr": "अभियान ३१ मार्च २०२७ पर्यंत.",
+      "en": "The campaign runs through 31 March 2027."
+    },
+    "bands": {
+      "mr": "ठरावात लोकसंख्येचे तीन पट्टे आहेत. त्यापैकी एक पट्टा ०–२,००० आहे. जनगणना २०११ नुसार नळवणेची लोकसंख्या १,७५५ आहे; तो आकडा गाव पानावर आधीच आहे. विभागाने या ग्रामपंचायतीला ०–२,००० पट्ट्यात ठेवले आहे, असे येथे म्हटलेले नाही.",
+      "en": "The resolution sets three population bands. One of those bands is 0–2,000. Census 2011 records Nalavane’s population as 1,755, and that figure is already on the village page. This page does not say the department has placed this Gram Panchayat in the 0–2,000 band."
+    },
+    "item": {
+      "mr": "२०२६-२७ च्या प्रश्नपत्रिकेत अ.क्र. १.४ ग्रामपंचायत वेबसाईट आहे. ग्रामपंचायतीने वेबसाईट ठेवावी, सर्वसाधारण माहिती, सेवा-सुविधा, जमा-खर्च, अनुदान, कामे, योजना, लाभार्थी, माहिती अधिकाराने प्रसिद्ध करावयाची माहिती आणि नागरिकांची सनद प्रसिद्ध करावी, आणि ती दरमहा अद्ययावत करावी. या ओळीचे गुण १ आहेत. मूळ छायाचित्र नोंदीतही अ.क्र. १.४ च आहे (पूर्वी चुकून ९.४ असे वाचले गेले होते; ३० डिसेंबर २०२६ रोजी दुरुस्त). हे गुण या गावाने मिळवलेले नाहीत.",
+      "en": "In the 2026–27 questionnaire, item 1.4 is the Gram Panchayat website. The Gram Panchayat is to keep a website and publish general information, services, receipts and expenditure, grants, works, schemes, beneficiaries, RTI disclosures, and the citizen charter, and update it every month. The marks printed for this row are 1. Re-checking the questionnaire photo confirms it also reads item 1.4 (earlier misread as 9.4; corrected 30 December 2026). These marks are not a score this village has earned."
+    },
+    "marks": {
+      "mr": "अभियानाचे एकूण गुण १०० आहेत: सुशासन १५.५, सक्षम पंचायत १०.५, जल समृद्ध स्वच्छ हरितगाव २२.५, रोजगार आजीविका ६, संस्था सक्षमीकरण १५, उपजीविका व सामाजिक न्याय २०, लोकसहभाग ५.५, नाविन्यपूर्ण उपक्रम ५. परिशिष्ट ब मधील बक्षीस रक्कम ठरावातील तक्ता आहे. नळवणेला ती रक्कम मिळाली आहे, असे येथे म्हटलेले नाही.",
+      "en": "The campaign total is 100 marks: good governance 15.5, capable panchayat 10.5, water-rich clean green village 22.5, employment and livelihood 6, institution strengthening 15, livelihood and social justice 20, public participation 5.5, and innovative work 5. The prize amounts in Annexure B are the resolution’s prize table. This page does not say Nalavane has received those amounts."
+    },
+    "score": {
+      "mr": "या अभियानाखाली या नमुना संकेतस्थळाला गुण दिलेले नाहीत.",
+      "en": "This prototype has not been scored under that campaign."
+    }
+  }
+}

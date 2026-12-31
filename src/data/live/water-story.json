@@ -1,0 +1,471 @@
+{
+  "updatedAt": "2026-12-31",
+  "pressNote": {
+    "mr": "ही बातमी किंवा व्हिडिओ नोंद आहे. हा ग्रामपंचायत ठराव नाही.",
+    "en": "This is a press or video record, not a Gram Panchayat resolution."
+  },
+  "steps": [
+    {
+      "id": "plateau",
+      "title": {
+        "mr": "कोरडे पठार",
+        "en": "Dry Plateau"
+      },
+      "body": {
+        "mr": "आणे पठार दुष्काळी भागात गणले जाते. पावसाळ्यानंतर पिण्याच्या व शेतीच्या पाण्याची मोठी अडचण होती.",
+        "en": "The Ane plateau is described as drought-prone, facing acute drinking and irrigation water stress after monsoon."
+      }
+    },
+    {
+      "id": "rain",
+      "title": {
+        "mr": "पाऊस आणि जलसंवर्धन गरज",
+        "en": "Rainfall & Runoff Capture"
+      },
+      "body": {
+        "mr": "पावसाचे पाणी उतारावरून वाहून न जाता गावातच अडवणे व जिरवणे ही ग्रामस्थांची प्रमुख गरज होती.",
+        "en": "Capturing and recharging monsoon runoff on the plateau instead of letting it drain away was the core goal."
+      }
+    },
+    {
+      "id": "collection",
+      "title": {
+        "mr": "CCT चर व बंधारे",
+        "en": "CCT Trenches & Bunds"
+      },
+      "body": {
+        "mr": "२०१८/१९ मध्ये मोरशेत तलावाच्या वरच्या बाजूस CCT चर, तसेच ३५ मातीबंधारे व १७ सिमेंट/दगडी बंधारे यांची नोंद आहे.",
+        "en": "2018/19 CCT trenches above Morshet tank, 35 earthen bunds, and 17 cement/stone bunds are recorded."
+      }
+    },
+    {
+      "id": "tank",
+      "title": {
+        "mr": "तीन पाझर तलाव",
+        "en": "Three Percolation Tanks"
+      },
+      "body": {
+        "mr": "मोरशेत (खोलीकरण व १००% लिकेज दुरुस्ती), पळसठिका आणि सुरकुलवाडी पाझर तलाव हे गावाचे मुख्य जलसाठे आहेत.",
+        "en": "Morshet (deepened & leakage-repaired), Palasthika, and Surkulwadi percolation tanks form the main storage."
+      }
+    },
+    {
+      "id": "groundwater",
+      "title": {
+        "mr": "भूजल पुनर्भरण",
+        "en": "Groundwater Recharge"
+      },
+      "body": {
+        "mr": "मोरशेतमध्ये बाराही महिने ३०–४०% पाणीसाठा राहतो व पळसठिका/सुरकुलवाडीत मार्च अखेरपर्यंत पाणी टिकते.",
+        "en": "Morshet retains 30–40% water year-round; Palasthika and Surkulwadi hold water through March."
+      }
+    },
+    {
+      "id": "benefit",
+      "title": {
+        "mr": "शेती व सूक्ष्म सिंचन",
+        "en": "Farming & Micro-Irrigation"
+      },
+      "body": {
+        "mr": "लुपिन फाउंडेशन व व्हर्लपूल CSR सहकार्याने ३३ शेतकऱ्यांना ठिबक व तुषार संच मिळाल्याची पुण्यनगरीची बातमी आहे.",
+        "en": "Punyanagari reports 33 farmers received drip/sprinkler sets via Lupin Foundation & Whirlpool CSR."
+      }
+    }
+  ],
+  "tanks": [
+    {
+      "id": "morshet",
+      "name": {
+        "mr": "मोरशेत पाझर तलाव",
+        "en": "Morshet Percolation Tank"
+      },
+      "activeMonths": 12,
+      "badge": {
+        "mr": "बाराही महिने पाणी (३०–४०% शिल्लक)",
+        "en": "12 months water (30–40% left)"
+      },
+      "detail": {
+        "mr": "पुढारी (२८ जून २०२६): मथळा — सुमारे ९९ कोटी लिटर अतिरिक्त जलसाठा; पुढील वाक्य — ७ + ४ कोटी लिटर. सुमारे ८.५ एकर, सरासरी ८ फूट खोलीकरण, सांडवा २ फूट उंच, ~३,९०० हायवा माती/गाळ. गाव पत्रक: १००% लिकेज काढले, वरच्या बाजूस २०१८/१९ CCT.",
+        "en": "Pudhari (28 Jun 2026): Lead — ~99 crore L added storage; body sentence — 7 + 4 crore L. ~8.5 acres, avg. 8 ft deepening, waste weir raised 2 ft, ~3,900 hayva soil/silt. Brief: 100% leakage repaired, 2018/19 CCT above."
+      }
+    },
+    {
+      "id": "palasthika",
+      "name": {
+        "mr": "पळसठिका पाझर तलाव",
+        "en": "Palasthika Percolation Tank"
+      },
+      "activeMonths": 10,
+      "badge": {
+        "mr": "मार्च अखेरपर्यंत पाणीसाठा",
+        "en": "Holds water through March"
+      },
+      "detail": {
+        "mr": "पुढारी (२८ जून २०२६): सुमारे ६.५ एकर, सरासरी ५ फूट खोलीकरण, ~२.२५ कोटी लिटर अतिरिक्त साठा, ~१,९०० ट्रक गाळ/माती. लुपिन फाउंडेशन CSR व लोकसहभाग.",
+        "en": "Pudhari (28 Jun 2026): ~6.5 acres, avg. 5 ft deepening, ~2.25 crore L added, ~1,900 trucks silt/soil. Lupin Foundation CSR & villager participation."
+      }
+    },
+    {
+      "id": "surkulwadi",
+      "name": {
+        "mr": "सुरकुलवाडी पाझर तलाव",
+        "en": "Surkulwadi Percolation Tank"
+      },
+      "activeMonths": 10,
+      "badge": {
+        "mr": "मार्च अखेरपर्यंत पाणीसाठा",
+        "en": "Holds water through March"
+      },
+      "detail": {
+        "mr": "पुरवलेल्या गाव माहिती पत्रकात तिसरा पाझर तलाव म्हणून नोंद. मार्च अखेरपर्यंत पाणीसाठा टिकतो.",
+        "en": "Listed as the third percolation tank in the village brief, retaining water through March."
+      }
+    }
+  ],
+  "structures": [
+    {
+      "value": 35,
+      "label": {
+        "mr": "मातीबंधारे",
+        "en": "Earthen bunds"
+      },
+      "source": {
+        "mr": "गाव माहिती पत्रक",
+        "en": "Village brief"
+      }
+    },
+    {
+      "value": 17,
+      "label": {
+        "mr": "सिमेंट व दगडी बंधारे",
+        "en": "Cement & stone bunds"
+      },
+      "source": {
+        "mr": "गाव माहिती पत्रक",
+        "en": "Village brief"
+      }
+    },
+    {
+      "value": 71,
+      "label": {
+        "mr": "शेततळी",
+        "en": "Farm ponds"
+      },
+      "source": {
+        "mr": "पान ५ नमुना",
+        "en": "Page-5 form"
+      }
+    },
+    {
+      "value": 33,
+      "label": {
+        "mr": "ठिबक व तुषार संच",
+        "en": "Drip & sprinkler sets"
+      },
+      "source": {
+        "mr": "पुण्यनगरी बातमी",
+        "en": "Punyanagari report"
+      }
+    }
+  ],
+  "handpumpsSummary": {
+    "total": 11,
+    "closed": 7,
+    "working": 4,
+    "workingPlaces": {
+      "mr": "देशमुखवस्ती, मोलदरा, नवलेवाडी, गावठाण",
+      "en": "Deshmukh vasti, Moldara, Navlewadi, Gaothan"
+    }
+  },
+  "hamletWaterZones": [
+    {
+      "id": "gaothan",
+      "place": {
+        "mr": "गावठाण",
+        "en": "Gaothan"
+      },
+      "households": 183,
+      "status": "ok",
+      "summary": {
+        "mr": "जिल्हा परिषद नळपाणी योजना कार्यरत (७ वाड्यांना पुरवठा); हातपंप चालू.",
+        "en": "ZP piped scheme working (serving 7 bastis); handpump working."
+      }
+    },
+    {
+      "id": "lalwadi-nimdara",
+      "place": {
+        "mr": "लालवाडी, निमदरा",
+        "en": "Lalwadi, Nimdara"
+      },
+      "households": 31,
+      "status": "ok",
+      "summary": {
+        "mr": "पान ६ वर लालवाडीत पाणी आहे असे नमूद (हातपंप, खाजगी विहीर).",
+        "en": "Page 6 notes water available at Lalwadi (handpump & private well)."
+      }
+    },
+    {
+      "id": "navlewadi",
+      "place": {
+        "mr": "नवलेवाडी",
+        "en": "Navlewadi"
+      },
+      "households": 54,
+      "status": "partial",
+      "summary": {
+        "mr": "फेब्रुवारीपासून टंचाई. नवीन HDP लाईन झाली; अंतर्गत लाईन व नळ कनेक्शन बाकी.",
+        "en": "Shortage from Feb. New HDPE line laid; internal pipeline & tap connections missing."
+      }
+    },
+    {
+      "id": "surkulwadi",
+      "place": {
+        "mr": "सुरकुलवाडी",
+        "en": "Surkulwadi"
+      },
+      "households": 51,
+      "status": "partial",
+      "summary": {
+        "mr": "मार्चपासून टंचाई; जुनी योजना विस्कळीत. नवीन HDP लाईन झाली; नळ कनेक्शन बाकी.",
+        "en": "Shortage from Mar; old scheme disrupted. New HDPE line laid; tap connections missing."
+      }
+    },
+    {
+      "id": "moldara",
+      "place": {
+        "mr": "मोलदरा",
+        "en": "Moldara"
+      },
+      "households": 37,
+      "status": "partial",
+      "summary": {
+        "mr": "हातपंप चालू; नवीन HDP लाईन झाली, पण टाकी, अंतर्गत लाईन व नळ कनेक्शन बाकी.",
+        "en": "Handpump working; new HDPE line laid, but tank, internal line & taps missing."
+      }
+    },
+    {
+      "id": "hadki-hadwala",
+      "place": {
+        "mr": "हाडकी हडवळा",
+        "en": "Hadki Hadwala"
+      },
+      "households": 26,
+      "status": "partial",
+      "summary": {
+        "mr": "नवीन HDP लाईन झाली, पण टाकी, अंतर्गत लाईन व नळ कनेक्शन बाकी.",
+        "en": "New HDPE line laid, but tank, internal line & taps missing."
+      }
+    },
+    {
+      "id": "kanoba-mal",
+      "place": {
+        "mr": "कान्होबा माळ",
+        "en": "Kanoba Mal"
+      },
+      "households": 11,
+      "status": "partial",
+      "summary": {
+        "mr": "नवीन HDP लाईन झाली, पण टाकी, अंतर्गत लाईन व नळ कनेक्शन बाकी.",
+        "en": "New HDPE line laid, but tank, internal line & taps missing."
+      }
+    },
+    {
+      "id": "malwasti",
+      "place": {
+        "mr": "माळवस्ती",
+        "en": "Malwasti"
+      },
+      "households": 8,
+      "status": "none",
+      "summary": {
+        "mr": "गावापासून >२ कि.मी. दूर; कोणतीही पाईपलाईन नाही. खाजगी सिंचन विहिरींवर अवलंबून.",
+        "en": ">2 km from village; no pipeline. Relies on private irrigation wells."
+      }
+    },
+    {
+      "id": "bedki-wasti",
+      "place": {
+        "mr": "बेडकी वस्ती",
+        "en": "Bedki vasti"
+      },
+      "households": 7,
+      "status": "none",
+      "summary": {
+        "mr": "गावापासून >२ कि.मी. दूर; कोणतीही पाईपलाईन नाही. खाजगी सिंचन विहिरींवर अवलंबून.",
+        "en": ">2 km from village; no pipeline. Relies on private irrigation wells."
+      }
+    }
+  ],
+  "acuteScarcityHamlets": [
+    {
+      "place": {
+        "mr": "गुंडवस्ती",
+        "en": "Gundwasti"
+      },
+      "note": {
+        "mr": "पाण्याची पातळी खोल, पाणी नाही. टँकर प्रस्ताव तयार (पान ६).",
+        "en": "Water table fallen, no water. Tanker proposal prepared (page 6)."
+      }
+    },
+    {
+      "place": {
+        "mr": "वडमाळ",
+        "en": "Wadmal"
+      },
+      "note": {
+        "mr": "पाण्याची पातळी खोल, पाणी नाही (पान ६).",
+        "en": "Water table fallen, no water (page 6)."
+      }
+    },
+    {
+      "place": {
+        "mr": "उबाळेवस्ती",
+        "en": "Ubale vasti"
+      },
+      "note": {
+        "mr": "पाण्याची पातळी खोल, पाणी नाही (पान ६).",
+        "en": "Water table fallen, no water (page 6)."
+      }
+    }
+  ],
+  "mahajalNote": {
+    "mr": "महाजल योजनेअंतर्गत विहीर व टाकीपर्यंत पाईपलाईन पूर्ण. तिसऱ्या हप्त्याची मागणी केली आहे; गावठाण, गुंडवस्ती व देशमुखवस्ती येथे लाईन टाकणे बाकी आहे (गाव पत्रक, पान ७).",
+    "en": "Under Mahajal scheme, pipeline to well & tank is done. Third instalment requested; laying lines at Gaothan, Gundwasti & Deshmukh vasti is pending (brief, page 7)."
+  },
+  "cards": [
+    {
+      "id": "film-jalyukta",
+      "title": {
+        "mr": "दुष्काळग्रस्त नळवणे ते जलयुक्त नळवणे",
+        "en": "Dushkalgrasta Nalawane te Jalyukta Nalawane"
+      },
+      "body": {
+        "mr": "अपलोड करणारे तुषार देशमुख. युट्यूबवर १२ ऑक्टोबर २०१७ रोजी टाकलेला चित्रपट. कालावधी १९:५७. शीर्षक दुष्काळग्रस्त गावापासून जलयुक्त गावापर्यंतची कहाणी सांगते. हा व्हिडिओ या संकेतस्थळावर ठेवलेला नाही. प्लेअर युट्यूबवरून उघडतो.",
+        "en": "Uploader: Tushar Deshmukh. The film was posted on YouTube on 12 October 2017. Length 19:57. The title tells a story from a drought-hit village to a jalyukta (water-sufficient) village. This site does not host the video file. The player loads from YouTube."
+      },
+      "source": {
+        "mr": "युट्यूब, तुषार देशमुख",
+        "en": "YouTube, Tushar Deshmukh"
+      },
+      "date": "2017-10-12",
+      "terms": [
+        "जलयुक्त",
+        "jalyukta",
+        "दुष्काळ",
+        "drought",
+        "नळवणे",
+        "nalavane",
+        "nalawane"
+      ],
+      "embedUrl": "https://www.youtube-nocookie.com/embed/x8NpiIChmvg",
+      "watchUrl": "https://www.youtube.com/watch?v=x8NpiIChmvg",
+      "image": "/media/video/jalyukta-tank.jpg"
+    },
+    {
+      "id": "film-lokmat",
+      "title": {
+        "mr": "लोकमत सरपंच ऑफ द इयर",
+        "en": "Lokmat Sarpanch of the Year"
+      },
+      "body": {
+        "mr": "अपलोड करणारे तुषार देशमुख. युट्यूबवर १७ जानेवारी २०१८ रोजी टाकलेला चित्रपट. कालावधी १:०५. पहिला फ्रेम सभागृहाचा आहे, शीर्षक कार्ड नाही. दैनिक प्रभात, १९ सप्टेंबर २०२६, तुषार देशमुख यांना माजी सरपंच म्हणते. ती प्रादेशिक नोंद आहे आणि सद्य पदाधिकारी यादी नाही. हा चित्रपटही ती यादी नाही.",
+        "en": "Uploader: Tushar Deshmukh. The film was posted on YouTube on 17 January 2018. Length 1:05. The first frame is an auditorium, not a title card. Dainik Prabhat, 19 September 2026, names Tushar Deshmukh as a former Sarpanch. That is a regional record, not the current office-bearer list. This film is not that list either."
+      },
+      "source": {
+        "mr": "युट्यूब, तुषार देशमुख",
+        "en": "YouTube, Tushar Deshmukh"
+      },
+      "date": "2018-01-17",
+      "terms": [
+        "सरपंच",
+        "sarpanch",
+        "लोकमत",
+        "lokmat",
+        "तुषार",
+        "tushar"
+      ],
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ihWR7TjF5JQ",
+      "watchUrl": "https://www.youtube.com/watch?v=ihWR7TjF5JQ",
+      "image": "/media/video/lokmat-stage.webp"
+    },
+    {
+      "id": "press-morshet",
+      "title": {
+        "mr": "मोरशेत पाझर तलावाचे खोलीकरण",
+        "en": "Deepening of the Morshet percolation tank"
+      },
+      "body": {
+        "mr": "पुढारीच्या पुणे ग्रामीण आवृत्तीत, २८ जून २०२६, पान ३, मथळा मोरशेत पाझर तलावाचे खोलीकरण. बातमी जुन्नर तालुक्यातील नळवणे येथील मोरशेत पाझर तलावाबद्दल आहे. बातमीच्या सुरुवातीला आणि चौकटीत खोलीकरण व सांडव्याची उंची वाढविल्याने सुमारे ९९ कोटी लिटर अतिरिक्त जलसाठा होणार असल्याचे म्हटले आहे. तलाव सुमारे साडेआठ एकर आहे, सरासरी सुमारे आठ फूट खोलीकरण करण्यात आले, आणि गळती असलेल्या सांडव्याची दुरुस्ती करून उंची दोन फूट वाढविण्यात आली. पुढच्या वाक्यात कामामुळे सुमारे सात कोटी लिटर, आणि सांडव्याची उंची वाढविल्याने आणखी सुमारे चार कोटी लिटर, असेही म्हटले आहे. या कामादरम्यान सुमारे ३,९०० हून अधिक माती व गाळ बाहेर काढण्यात आले.",
+        "en": "Pudhari, Pune Gramin edition, 28 June 2026, page 3, headline मोरशेत पाझर तलावाचे खोलीकरण. The report is about the Morshet percolation tank at Nalavane in Junnar taluka. The lead and the boxed line say deepening and raising the waste weir add about 99 crore litres. The tank is about 8.5 acres and was deepened by an average of about 8 feet. The leaking waste weir was repaired and raised by 2 feet. A later sentence says the work adds about 7 crore litres, and raising the waste weir adds about 4 crore litres more. It says more than about 3,900 of soil and silt was removed."
+      },
+      "source": {
+        "mr": "पुढारी, पुणे ग्रामीण, पान ३",
+        "en": "Pudhari, Pune Gramin, page 3"
+      },
+      "date": "2026-06-28",
+      "terms": [
+        "मोरशेत",
+        "morshet",
+        "पाझर",
+        "जलयुक्त",
+        "jalyukta",
+        "९९",
+        "99"
+      ],
+      "image": "/media/press/morshet-tank.jpg"
+    },
+    {
+      "id": "press-palasthika",
+      "title": {
+        "mr": "पळसठिका तलावाची क्षमता वाढणार",
+        "en": "More capacity at the Palasthika tank"
+      },
+      "body": {
+        "mr": "पुढारीच्या पुणे ग्रामीण आवृत्तीत, २८ जून २०२६, पान ३, मथळा पळसठिका तलावाची क्षमता वाढणार. बातमी जुन्नर तालुक्यातील नळवणे येथील पळसठिका पाझर तलावाबद्दल आहे. लोकसहभागातून सुमारे पाच फूट खोलीकरण, सुमारे २.२५ कोटी लिटर अतिरिक्त साठा, आणि सुमारे १,९०० ट्रक गाळ व माती, असे बातमीत म्हटले आहे. लुपिन फाउंडेशनच्या सीएसआर निधीचा उल्लेख आहे.",
+        "en": "Pudhari, Pune Gramin edition, 28 June 2026, page 3, headline पळसठिका तलावाची क्षमता वाढणार. The report is about the Palasthika percolation tank at Nalavane in Junnar taluka. It says about five feet of deepening through public participation, about 2.25 crore litres of additional storage, and about 1,900 trucks of silt and soil. It mentions Lupin Foundation CSR funds."
+      },
+      "source": {
+        "mr": "पुढारी, पुणे ग्रामीण, पान ३",
+        "en": "Pudhari, Pune Gramin, page 3"
+      },
+      "date": "2026-06-28",
+      "terms": [
+        "पळसठिका",
+        "palasthika",
+        "पाझर",
+        "लुपिन",
+        "lupin"
+      ],
+      "image": "/media/press/palasthika-tank.jpg"
+    },
+    {
+      "id": "press-drip",
+      "title": {
+        "mr": "नळवणेतील शेतकऱ्यांना ठिबक सिंचन संचांचे वाटप",
+        "en": "Drip irrigation sets for farmers in Nalavane"
+      },
+      "body": {
+        "mr": "पुण्यनगरी, २१ नोव्हेंबर २०२६, पान २, पिंपरी चिंचवड आवृत्ती. मथळा नळवणेतील शेतकऱ्यांना ठिबक सिंचन संचांचे वाटप. बातमीनुसार लुपिन फाउंडेशनच्या माध्यमातून नळवणे (ता. जुन्नर) येथील ३३ शेतकऱ्यांना ठिबक व तुषार सिंचन संच वाटण्यात आले. त्याच बातमीत मोरशेत व पळसठिका पाझर तलावांमधून जलसाठा वाढवण्याची कामे म्हटली आहेत. ३३ हा त्या वर्तमानपत्राचा आकडा आहे, ग्रामपंचायतीची लाभार्थी यादी नाही. जाहिराती येथे दिल्या नाहीत. ठिबक सिंचन, शेततळे आणि जलसंधारण विभागीय पोर्टलवर शोधा.",
+        "en": "Punya Nagari, 21 November 2026, page 2, Pimpri Chinchwad edition. Headline: नळवणेतील शेतकऱ्यांना ठिबक सिंचन संचांचे वाटप. The paper says the Lupin Foundation distributed drip and sprinkler sets to 33 farmers in Nalavane (taluka Junnar). The same report mentions water-storage works through the Morshet and Palasthika percolation tanks. The figure 33 is that newspaper's count, not a Gram Panchayat beneficiary list. Advertisements on the clipping are not repeated here. Look up drip irrigation, farm ponds, and watershed works on the department portal."
+      },
+      "source": {
+        "mr": "पुण्यनगरी, पिंपरी चिंचवड, पान २",
+        "en": "Punya Nagari, Pimpri Chinchwad, page 2"
+      },
+      "date": "2026-11-21",
+      "terms": [
+        "ठिबक",
+        "drip",
+        "तुषार",
+        "sprinkler",
+        "मोरशेत",
+        "morshet",
+        "पळसठिका",
+        "palasthika",
+        "लुपिन",
+        "lupin"
+      ],
+      "image": "/media/press/drip-irrigation.jpg"
+    }
+  ]
+}

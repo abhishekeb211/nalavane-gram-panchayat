@@ -1,0 +1,58 @@
+{
+  "updatedAt": "2026-12-31",
+  "monthlyAccounts": [],
+  "grants": [],
+  "welfareAllocations": [
+    {
+      "id": "divyang",
+      "pct": 5,
+      "title": {
+        "mr": "दिव्यांग कल्याण तरतूद",
+        "en": "Divyang (PwD) Welfare Allocation"
+      },
+      "rule": {
+        "mr": "GR 1.12 नुसार किमान ५% तरतूद व १००% खर्च अपेक्षित.",
+        "en": "Minimum 5% allocation & 100% utilisation expected under GR item 1.12."
+      },
+      "amount": ""
+    },
+    {
+      "id": "women-child",
+      "pct": 10,
+      "title": {
+        "mr": "महिला व बाल कल्याण तरतूद",
+        "en": "Women & Child Welfare Allocation"
+      },
+      "rule": {
+        "mr": "GR 1.12 नुसार किमान १०% तरतूद व १००% खर्च अपेक्षित.",
+        "en": "Minimum 10% allocation & 100% utilisation expected under GR item 1.12."
+      },
+      "amount": ""
+    },
+    {
+      "id": "backward-class",
+      "pct": 15,
+      "title": {
+        "mr": "मागासवर्गीय कल्याण तरतूद",
+        "en": "Backward Class Welfare Allocation"
+      },
+      "rule": {
+        "mr": "GR 1.12 नुसार किमान १५% तरतूद व १००% खर्च अपेक्षित.",
+        "en": "Minimum 15% allocation & 100% utilisation expected under GR item 1.12."
+      },
+      "amount": ""
+    }
+  ],
+  "taxInfo": {
+    "sources": {
+      "mr": "घरपट्टी आणि पाणीपट्टी (गाव माहिती पत्रक)",
+      "en": "House tax and water tax (Village brief)"
+    },
+    "onlineQrStatus": "pending",
+    "note": {
+      "mr": "GR 2.1 नुसार ऑनलाइन / QR कोडद्वारे कर वसुली सुविधा ग्रामपंचायतीकडून अद्ययावत होणे बाकी आहे.",
+      "en": "Online / QR-code tax payment under GR item 2.1 is pending setup from the Gram Panchayat."
+    }
+  },
+  "eGramSwarajUrl": "https://egramswaraj.gov.in/"
+}

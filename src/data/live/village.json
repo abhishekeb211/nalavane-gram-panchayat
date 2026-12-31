@@ -1,0 +1,1043 @@
+{
+  "updatedAt": "2026-12-31",
+  "name": {
+    "mr": "नळवणे ग्रामपंचायत",
+    "en": "Nalavane Gram Panchayat"
+  },
+  "place": {
+    "mr": "ता. जुन्नर, जि. पुणे",
+    "en": "Taluka Junnar, District Pune"
+  },
+  "established": {
+    "iso": "1956-03-24",
+    "display": {
+      "mr": "२४ मार्च १९५६",
+      "en": "24 March 1956"
+    },
+    "source": {
+      "mr": "कार्यालयीन फलक (इतिहास)",
+      "en": "Office painted board (history)"
+    }
+  },
+  "summary": {
+    "about": {
+      "mr": "नळवणे हे तालुका जुन्नर, जिल्हा पुणे येथील एकखंडी ग्रामपंचायत आहे. गाव कोड ५५५३९०. ग्रामपंचायत एलजीडी १८५९७७. पिन ४१२४१०. तपशील गाव पानावर स्रोतसहित आहे.",
+      "en": "Nalavane is a single-village Gram Panchayat in Taluka Junnar, District Pune. Village code 555390. Gram Panchayat LGD 185977. PIN 412410. Detail with sources is on the village page."
+    },
+    "specialities": {
+      "mr": "प्रादेशिक वर्णन: दुष्काळी आणे पठार, खरीप सोयाबीन, करवंद, ग्रामदैवत श्री कुलस्वामी खंडेराय. देवस्थान ट्रस्टकडून प्रमाणित तपशील बाकी.",
+      "en": "Regional description: drought-prone Ane plateau, kharif soybean, karvand, and the deity Shri Kulsami Khanderay. Certified temple-trust detail is pending."
+    }
+  },
+  "office": {
+    "address": {
+      "mr": "ग्रामपंचायत कार्यालय, नळवणे, ता. जुन्नर, जि. पुणे - ४१२४१०, महाराष्ट्र",
+      "en": "Gram Panchayat office, Nalavane, Taluka Junnar, District Pune - 412410, Maharashtra"
+    },
+    "email": "gpnalavane660@gmail.com",
+    "emailNote": {
+      "mr": "लेटरहेडवरील नोंद, कार्यालय पुष्टी बाकी.",
+      "en": "Recorded on a letterhead. Office confirmation is still pending."
+    },
+    "stdCodeNote": {
+      "mr": "एसटीडी ०२० हा दूरसंचार वर्तुळाचा क्षेत्र संकेत आहे. तो कार्यालयीन दूरध्वनी क्रमांक नाही.",
+      "en": "STD 020 is the telecom-circle area code. It is not an office phone number."
+    },
+    "mapQuery": "Gram Panchayat Office, Nalavane, Junnar, Pune 412410",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Gram%20Panchayat%20Office%2C%20Nalavane%2C%20Junnar%2C%20Pune%20412410",
+    "coordinates": {
+      "lat": 19.1926,
+      "lng": 74.1954
+    },
+    "phone": "",
+    "officeHours": {
+      "mr": "",
+      "en": ""
+    }
+  },
+  "officialPortals": {
+    "aapleSarkar": "https://aaplesarkar.mahaonline.gov.in/",
+    "aapleSarkarCitizenServices": "https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
+    "eGramSwaraj": "https://egramswaraj.gov.in/",
+    "puneZillaParishad": "https://www.punezp.gov.in/",
+    "civilRegistrationSystem": "https://dc.crsorgi.gov.in/",
+    "namoShetkari": "https://nsmny.mahait.org",
+    "aapleSarkarHelpline": "1800 120 8040"
+  },
+  "codes": [
+    {
+      "label": {
+        "mr": "ग्रामपंचायत LGD कोड",
+        "en": "Gram Panchayat LGD Code"
+      },
+      "value": "185977"
+    },
+    {
+      "label": {
+        "mr": "गाव LGD / जनगणना कोड",
+        "en": "Village LGD / Census Code"
+      },
+      "value": "555390"
+    },
+    {
+      "label": {
+        "mr": "तालुका / ब्लॉक (जुन्नर)",
+        "en": "Taluka / Block (Junnar)"
+      },
+      "value": "4187"
+    },
+    {
+      "label": {
+        "mr": "समर्थ पंचायत BPID",
+        "en": "Samarth Panchayat BPID"
+      },
+      "value": "4872"
+    },
+    {
+      "label": {
+        "mr": "पुणे जिल्हा (DPID)",
+        "en": "Pune District (DPID)"
+      },
+      "value": "521 (446)"
+    },
+    {
+      "label": {
+        "mr": "प्राथमिक पिन कोड",
+        "en": "Primary PIN Code"
+      },
+      "value": "412410"
+    },
+    {
+      "label": {
+        "mr": "विधानसभा मतदारसंघ",
+        "en": "Assembly Constituency"
+      },
+      "value": "195"
+    },
+    {
+      "label": {
+        "mr": "लोकसभा मतदारसंघ",
+        "en": "Lok Sabha Constituency"
+      },
+      "value": "Shirur"
+    }
+  ],
+  "censusSnapshot": [
+    {
+      "id": "pop",
+      "valueMr": "१,७५५",
+      "valueEn": "1,755",
+      "label": {
+        "mr": "एकूण लोकसंख्या",
+        "en": "Total Population"
+      },
+      "note": {
+        "mr": "पुरुष ८४८ · महिला ९०७",
+        "en": "Male 848 · Female 907"
+      }
+    },
+    {
+      "id": "hh",
+      "valueMr": "४२६",
+      "valueEn": "426",
+      "label": {
+        "mr": "कुटुंबे",
+        "en": "Households"
+      },
+      "note": {
+        "mr": "सरासरी ४.१ सदस्य/कुटुंब",
+        "en": "Avg. 4.1 per household"
+      }
+    },
+    {
+      "id": "ratio",
+      "valueMr": "१,०७०",
+      "valueEn": "1,070",
+      "label": {
+        "mr": "लिंग गुणोत्तर",
+        "en": "Sex Ratio"
+      },
+      "note": {
+        "mr": "तालुका ९७५ · जिल्हा ९३३",
+        "en": "Taluka 975 · District 933"
+      }
+    },
+    {
+      "id": "area",
+      "valueMr": "२,०६८ हे.",
+      "valueEn": "2,068 ha",
+      "label": {
+        "mr": "एकूण क्षेत्र",
+        "en": "Total Area"
+      },
+      "note": {
+        "mr": "पेरणी १,२९१ · वन ४९८ हे.",
+        "en": "Sown 1,291 · Forest 498 ha"
+      }
+    }
+  ],
+  "briefSnapshot": [
+    {
+      "id": "nonres",
+      "valueMr": "४,०००",
+      "valueEn": "4,000",
+      "label": {
+        "mr": "परगावी नळवणेकर",
+        "en": "Non-Resident Villagers"
+      },
+      "note": {
+        "mr": "निवासी १,७५५ पेक्षा वेगळी नोंद",
+        "en": "Separate from 1,755 resident count"
+      }
+    },
+    {
+      "id": "hh-brief",
+      "valueMr": "४०८ / ४५०",
+      "valueEn": "408 / 450",
+      "label": {
+        "mr": "कुटुंबे (पत्रक)",
+        "en": "Households (Brief)"
+      },
+      "note": {
+        "mr": "पायाभूत ४०८ · १ एप्रिल २०२५: ४५०",
+        "en": "Baseline 408 · 1 Apr 2025: 450"
+      }
+    },
+    {
+      "id": "hamlets",
+      "valueMr": "१८",
+      "valueEn": "18",
+      "label": {
+        "mr": "वाड्या व वस्त्या",
+        "en": "Hamlets & Vastis"
+      },
+      "note": {
+        "mr": "APL ३२७ · BPL ८१ (४०८)",
+        "en": "APL 327 · BPL 81 (408)"
+      }
+    },
+    {
+      "id": "area-brief",
+      "valueMr": "१,७९३.७३ हे.",
+      "valueEn": "1,793.73 ha",
+      "label": {
+        "mr": "एकूण क्षेत्र (पत्रक)",
+        "en": "Total Area (Brief)"
+      },
+      "note": {
+        "mr": "बागायती ४५० · जिरायती ८६७.६६ हे.",
+        "en": "Irrigated 450 · Rainfed 867.66 ha"
+      }
+    }
+  ],
+  "demographics": {
+    "total": 1755,
+    "male": 848,
+    "female": 907,
+    "sexRatio": 1070,
+    "talukaSexRatio": 975,
+    "districtSexRatio": 933,
+    "children0to6": 184,
+    "sc": 123,
+    "scPct": 7.01,
+    "st": 401,
+    "stPct": 22.85,
+    "literacyPct": 76.77,
+    "maleLiteracyPct": 88.46,
+    "femaleLiteracyPct": 65.97,
+    "workers": 991,
+    "workersPct": 56.5,
+    "nonResidentEstimate": 4000,
+    "modelEstimate2026": "2,019–2,020"
+  },
+  "landUse": [
+    {
+      "id": "sown",
+      "ha": 1291.34,
+      "pct": 62.4,
+      "label": {
+        "mr": "निव्वळ पेरणी क्षेत्र",
+        "en": "Net sown farmland"
+      }
+    },
+    {
+      "id": "forest",
+      "ha": 497.94,
+      "pct": 24.1,
+      "label": {
+        "mr": "वन क्षेत्र (जुन्नर वनविभाग)",
+        "en": "Forest (Junnar division)"
+      }
+    },
+    {
+      "id": "nonAgri",
+      "ha": 272.66,
+      "pct": 13.2,
+      "label": {
+        "mr": "बिगरशेती क्षेत्र",
+        "en": "Non-agricultural land"
+      }
+    },
+    {
+      "id": "waste",
+      "ha": 6.06,
+      "pct": 0.3,
+      "label": {
+        "mr": "लागवडीयोग्य पडीक",
+        "en": "Culturable waste"
+      }
+    }
+  ],
+  "profileSections": [
+    {
+      "id": "about",
+      "title": {
+        "mr": "गावाची माहिती",
+        "en": "About the village"
+      },
+      "body": {
+        "mr": "नळवणे (Nalawane / Nalavane) हे एकखंडी ग्रामपंचायतीचे एकमेव महसुली गाव आहे. गाव एलजीडी / जनगणना २०११ कोड ५५५३९०. ग्रामपंचायत नाव नळवणे, एलजीडी १८५९७७ (अद्यतन २१ ऑक्टोबर २०२६ पर्यंत). तालुका / ब्लॉक जुन्नर, एलजीडी ४१८७ / ०४१८७. समर्थ पंचायत ब्लॉक कोड ४८७२. जिल्हा पुणे (५२१), राज्य महाराष्ट्र (२७). पंचायत राज: नळवणे ग्रामपंचायत, जुन्नर पंचायत समिती, पुणे जिल्हा परिषद. प्राथमिक पिन ४१२४१० (Nalavane B.O., Belhe S.O. अंतर्गत). स्रोत: इंडिया पोस्ट निर्देशिका, निवडणूक आयोगाची २०२६ मसुदा यादी, महाराष्ट्र राजपत्र. काही एलजीडी संग्रहक ४१२४०९ दाखवतात; हे संकेतस्थळ ४१२४१० वापरते. विधानसभा १९५ जुन्नर (ईसीआय मसुदा यादी २०२६). गाव पोर्टलवरील आमदार नोंद: शरददादा भीमाजी सोनवणे (अपक्ष, २०२४ पासून). कार्यालय पडताळणी बाकी. लोकसभा शिरूर. गाव-माहिती पोर्टलवरील खासदार: डॉ. अमोल रामसिंग कोळ्हे (राष्ट्रवादी काँग्रेस शरदचंद्र पवार गट, २०२४ पासून). कार्यालय पडताळणी बाकी. एसटीडी ०२० हा क्षेत्र संकेत आहे, कार्यालयीन फोन नाही.",
+        "en": "Nalavane (also spelled Nalawane) is a single-village Gram Panchayat and its only revenue village. Village LGD / Census 2011 code 555390. Gram Panchayat name Nalavane, LGD 185977 (updated through 21 October 2026). Taluka / block Junnar, LGD 4187 / 04187. Samarth Panchayat block code 4872. District Pune (521), state Maharashtra (27). Panchayat Raj: Nalavane GP, Junnar Panchayat Samiti, Pune Zilla Parishad. Primary PIN 412410 (Nalavane B.O. under Belhe S.O.). Sources: India Post directory, ECI draft roll 2026, Maharashtra gazette. Some LGD aggregators show 412409; this site uses 412410. Assembly 195 Junnar (ECI draft roll 2026). MLA noted on village portals: Sharadadada Bhimaji Sonawane (Independent, from 2024). Office verification pending. Lok Sabha: Shirur. MP on village-data portals: Dr Amol Ramsing Kolhe (NCP-SP, from 2024). Office verification pending. STD 020 is an area code, not an office phone."
+      }
+    },
+    {
+      "id": "geography",
+      "title": {
+        "mr": "भूगोल",
+        "en": "Geography"
+      },
+      "body": {
+        "mr": "ग्रामपंचायत कार्यालय, नळवणे यासाठी डेटा अहवालातील स्थान १९.१९२६ उत्तर, ७४.१९५४ पूर्व, आणे पठार, पूर्व जुन्नर. ओपनस्ट्रीटमॅपवर स्वतंत्र सर्वेक्षण केलेला कार्यालय पिन नाही, त्यामुळे हे प्रसिद्ध निर्देशांक वापरले आहेत. रस्त्याचे अंतर जुन्नरपासून सुमारे ६१ कि.मी. / सुमारे १.७ तास, पुण्यापासून सुमारे १०५ कि.मी. / सुमारे ३ तास. जवळचे रेल्वे स्थानक विळद (VL). हवाई अंतराने जवळचे विमानतळ शिर्डी, सुमारे ४५.८ कि.मी. सर्वऋतू रस्ता आहे. एक मुख्य जिल्हा रस्ता आणि एक जिल्हा रस्ता गावातून जातात. राष्ट्रीय महामार्ग ५ ते १० कि.मी.च्या आत. गावात सार्वजनिक बस आहे. खाजगी बस १० कि.मी.पलीकडे.",
+        "en": "The location used for ग्रामपंचायत कार्यालय, नळवणे is the data-report coordinate 19.1926 N, 74.1954 E, on the Ane plateau in eastern Junnar. OpenStreetMap has no separate surveyed office pin, so this published coordinate is what the site uses. Road distance is about 61 km / about 1.7 hours from Junnar and about 105 km / about 3 hours from Pune. Nearest rail: Vilad (VL). Nearest airport by air: Shirdi, about 45.8 km. The road is all-weather. A major district road and a district road pass through. A national highway is within 5–10 km. A public bus serves the village. A private bus is beyond 10 km."
+      }
+    },
+    {
+      "id": "land",
+      "title": {
+        "mr": "जमीन वापर, जनगणना २०११",
+        "en": "Land use, Census 2011"
+      },
+      "body": {
+        "mr": "एकूण भौगोलिक क्षेत्र २,०६८ हेक्टर (२०.६८ चौ.कि.मी.). निव्वळ पेरणी १,२९१.३४ हेक्टर (६२.४%). एका जनगणना-निर्देशिका पोर्टलवर सिंचित १,०७८.७९ हेक्टर आणि कोरडवाहू २१२.५५ हेक्टर, विहिरी / कूपनलिका २१० हेक्टर, इतर स्रोत २.५५ हेक्टर, कालवा आणि तलाव ०. ही सिंचन फाळणी महसूल नोंदीशिवाय निश्चित केलेली नाही. वन ४९७.९४ हेक्टर (२४.१%), जुन्नर वनविभाग कार्ययोजनेत नोंद. बिगरशेती २७२.६६ हेक्टर (१३.२%). लागवडीयोग्य पडीक ६.०६ हेक्टर (०.३%). कायम चराई, पडीक आणि पडीत त्या तक्त्यात ० हेक्टर.",
+        "en": "Total geographical area 2,068 ha (20.68 km²). Net sown 1,291.34 ha (62.4%). A census-directory portal also lists irrigated 1,078.79 ha and unirrigated 212.55 ha, wells and tubewells 210 ha, other sources 2.55 ha, and canal and tank 0. That irrigation split still needs confirmation from the revenue record. Forest 497.94 ha (24.1%), listed in the Junnar forest division working plan. Non-agricultural 272.66 ha (13.2%). Culturable waste 6.06 ha (0.3%). Permanent pasture, fallow, and barren are 0 ha in that census table."
+      }
+    },
+    {
+      "id": "people",
+      "title": {
+        "mr": "लोकसंख्या, जनगणना २०११",
+        "en": "Population, Census 2011"
+      },
+      "body": {
+        "mr": "अधिकृत आकडा जनगणना २०११ चा आहे. लोकसंख्या १,७५५ (पुरुष ८४८, महिला ९०७). जुन्नर तालुक्यातील १७८ वस्ती असलेल्या गावांत ६७ वा क्रमांक. लिंग गुणोत्तर १,०७० (तालुका ९७५, जिल्हा ९३३). कुटुंबे ४२६. सरासरी कुटुंब ४.१. घनता सुमारे ८५ प्रति चौ.कि.मी. तालुका / जिल्हा सरासरी कुटुंब आकार ४.७ असा उल्लेख आहे. ० ते ६ वर्षे १८४ (पुरुष ९४, महिला ९०). अनुसूचित जाती १२३ (७.०१%): पुरुष ५७, महिला ६६. अनुसूचित जमाती ४०१ (२२.८५%): पुरुष १९९, महिला २०२. साक्षरता ७+ : १,२०६ (७६.७७%). पुरुष ६६७ (८८.४६%), महिला ५३९ (६५.९७%). तफावत २२.४९ गुण. तालुका साक्षरता ८३.४%, जिल्हा ८०.९%. निरक्षर ५४९ (पुरुष १८१, महिला ३६८). कामगार ९९१ (५६.५%), प्रामुख्याने शेती आणि पशुधन. २०२६ चे आकडे जनगणना नाहीत, फक्त अंदाज: सुमारे २,०२० (अधिक १५.१%, Voice of Village, महाराष्ट्र आरजीआय) आणि सुमारे २,०१९ (अधिक १५.०%, Maps of India). कुटुंबे सुमारे ४९० ते ५२४. पुढील जनगणनेचे गाव आकडे अद्याप प्रसिद्ध नाहीत.",
+        "en": "The official figure is Census 2011. Population 1,755 (848 male, 907 female). Rank 67 of 178 inhabited villages in Junnar taluka. Sex ratio 1,070 (taluka 975, district 933). Households 426. Average household 4.1. Density about 85 per km². Taluka and district average household size is cited as 4.7. Children aged 0–6: 184 (94 male, 90 female). Scheduled Caste 123 (7.01%): 57 male, 66 female. Scheduled Tribe 401 (22.85%): 199 male, 202 female. Literacy age 7+: 1,206 (76.77%). Male 667 (88.46%), female 539 (65.97%). Gap 22.49 points. Taluka literacy 83.4%, district 80.9%. Illiterate 549 (181 male, 368 female). Workers 991 (56.5%), mainly farming and livestock. The 2026 numbers are model estimates, not a census: about 2,020 (+15.1%, Voice of Village, Maharashtra RGI) and about 2,019 (+15.0%, Maps of India). Households about 490 to 524. The next census village figures are not published yet."
+      }
+    },
+    {
+      "id": "specialities",
+      "title": {
+        "mr": "गावाची वैशिष्ट्ये",
+        "en": "Village character"
+      },
+      "body": {
+        "mr": "आणे पठार दुष्काळी भागात गणले जाते. खरीप कोरडवाहू. मुख्य पीक सोयाबीन. दुग्ध आणि पशुधन महत्त्वाचे. नळवणे–पेमदराच्या झुडपी आणि वन भागातील करवंद स्थानिक बाजारात विकले जाते. कालवा किंवा तलाव सिंचन नाही. शेतकऱ्यांनी कुकडी प्रकल्पाचे पाणी वळवण्याची मागणी केली आहे. सप्टेंबर २०२६: सुमारे २ ते २.५ महिने पाऊस नव्हता, सोयाबीन करपले, चाराटंचाई (दैनिक प्रभात, १९ सप्टेंबर २०२६). टंचाईच्या काळात टँकरचा उल्लेख आहे. एका जमीन आदेशात “CR 16 solar agriculture Nalavane” असा प्रशासनिक उल्लेख आहे. तो पूर्ण झालेला ग्रामपंचायत प्रकल्प म्हणून दाखवलेला नाही. ग्रामदैवत श्री कुलस्वामी खंडेराय मंदिर, यात्रा चैत्र पौर्णिमेला. शिंदेवाडी परिसरात साई मंदिर. इतिहास, ट्रस्ट पदाधिकारी आणि जुनी कागदपत्रे ऑनलाइन सापडली नाहीत. देवस्थान ट्रस्टकडून प्रमाणित तपशील बाकी.",
+        "en": "The Ane plateau is described as drought-prone. Kharif is rainfed. The main crop is soybean. Dairy and livestock are important. Karvand from the Nalavane–Pemdara scrub and forest is sold in local markets. There is no canal or tank irrigation. Farmers have asked for Kukadi project water to be reallocated. September 2026: about 2 to 2.5 months without rain, soybean scorched, fodder shortage (Dainik Prabhat, 19 September 2026). Water tankers are reported in shortage periods. A land order mentions “CR 16 solar agriculture Nalavane” only as an administrative reference, not as a completed Gram Panchayat project. Village deity: Shri Kulsami Khanderay temple, yatra on Chaitra Purnima. A Sai temple is in the Shindewadi area. History, trust office-bearers, and old records were not found online. Certified detail from the temple trust is pending."
+      }
+    },
+    {
+      "id": "water",
+      "title": {
+        "mr": "पाणी आणि स्वच्छता",
+        "en": "Water and sanitation"
+      },
+      "body": {
+        "mr": "जनगणना २०११ मध्ये प्रक्रिया केलेले नळाचे पाणी उपलब्ध म्हणून नोंदले आहे. जल जीवन मिशनची घरगुती नळ जोडणी टक्केवारी आणि स्वच्छ भारत शौचालयांची गाव आकडेवारी सार्वजनिक शोधात सापडली नाही. पुरवलेल्या गाव माहितीतील सद्य पाणी स्थिती खाली स्वतंत्र नोंद म्हणून आहे. दुष्काळातील टँकर ही बातमीची नोंद आहे, योजना आकडा नाही. कार्यालय पडताळणी बाकी.",
+        "en": "Census 2011 recorded treated tap water as available. The Jal Jeevan Mission household tap percentage and Swachh Bharat toilet counts for the village were not found. The current water status from the supplied village brief is in a separate note below. Tankers during drought are a news note, not a scheme statistic. Office verification is pending."
+      }
+    },
+    {
+      "id": "directory",
+      "title": {
+        "mr": "जनगणना निर्देशिका आणि नकाशा नोंद",
+        "en": "Census directory and map record"
+      },
+      "body": {
+        "mr": "या ओळी स्रोताच्या नोंदी आहेत, ग्रामपंचायतीचा ठराव नाही. जनगणना २०११, जिल्हा जनगणना हस्तपुस्तिका, पुणे, मालिका-२८, भाग XII-अ, गाव निर्देशिका, सामुदायिक विकास खंड जुन्नर (जनगणना कोड ०२३८), गाव Nalawane, एमडीडीएस कोड ५५५३९०. त्या यादीतील २००१ चा स्थान कोड २५०००१०३०२५९००. गावाबाहेरच्या सुविधेसाठी हस्तपुस्तिकेचा अंतर कोड: a म्हणजे ५ कि.मी.च्या आत, b म्हणजे ५ ते १० कि.मी., c म्हणजे १० कि.मी.पेक्षा जास्त. उच्च माध्यमिक शाळा: b. कला, विज्ञान व वाणिज्य पदवी महाविद्यालय: b. तंत्रनिकेतन: b. अभियांत्रिकी महाविद्यालय, वैद्यकीय महाविद्यालय आणि व्यवस्थापन संस्था: c. पिण्याचे पाणी होय: नळ (तो स्तंभ प्रक्रिया केलेले किंवा न केलेले दोन्ही धरतो), विहीर, हातपंप, आणि तलाव, तळे किंवा सरोवर. नाही: कूपनलिका किंवा बोअरवेल, झरा, आणि नदी किंवा कालवा. या पानावरील जमीन-वापर तक्त्यात विहिरी आणि कूपनलिका मिळून २१० हेक्टर सिंचन आधीच दिले आहे; ती फाळणी या पिण्याच्या-पाण्याच्या ओळीपेक्षा वेगळी आहे. बिगरशासकीय वैद्यकीय मोजणी: एमबीबीएस वैद्य ०, इतर पदवीचे वैद्य १, औषध दुकान ०. संपर्क: उपटपाल कार्यालय होय; टपाल कार्यालय आणि टपाल-तार कार्यालय c; पिन ४१२४१०; लँडलाइन, सार्वजनिक दूरध्वनी केंद्र आणि भ्रमणध्वनी कव्हरेज होय. स्नानासह सामुदायिक शौचालय: नाही. स्नानाशिवाय सामुदायिक शौचालय: नाही. ग्रामीण स्वच्छता साहित्य दुकान: नाही. सामुदायिक बायोगॅस किंवा कचरा पुनर्वापर: नाही. सुविधा यादीतील इंडिया पोस्ट नळवणे शाखा टपाल कार्यालय बेल्हे उपकार्यालयाखाली दाखवते. ती टपाल नावे आणि जनगणनेची नावे येथे एकत्र केलेली नाहीत. या पानावर आधी दिलेल्या सुविधा सोडून, निर्देशिकेत होय असलेल्या आणखी नोंदी: स्वयंसहायता गट, सार्वजनिक वितरण दुकान, आठवडी हाट, आशा, वर्तमानपत्र पुरवठा, विधानसभा मतदान केंद्र, जन्म व मृत्यू नोंदणी कार्यालय, आणि घरगुती, शेती, व्यापारी व सर्व वापरासाठी वीज. त्या तक्त्यांत c (१० कि.मी.पेक्षा जास्त) असलेल्या आणखी नोंदी: नियमित बाजार, कृषी पणन संस्था, सामुदायिक केंद्र, क्रीडांगण, क्रीडा मंडळ, सार्वजनिक वाचनालय, वाचन कक्ष, आणि चित्रपट किंवा व्हिडिओ हॉल. ओपनस्ट्रीटमॅप नोड ८९०९७२८४५४, आवृत्ती दिनांक २१ नोव्हेंबर २०२६, ही गाव-स्थान नोंद आहे, कार्यालय सर्वेक्षण नाही: नाव Nalawane, मराठी टॅग नाळवणे, पिन ४१२४१०, १९.१९३२८१७ उत्तर, ७४.१९५२७२२ पूर्व. नोड data.gov.in पिन निर्देशिका उद्धृत करतो. परवाना: ओपन डेटाबेस लायसन्स. हे संकेतस्थळ नळवणे / Nalavane हे स्पेलिंग ठेवते.",
+        "en": "These are the source records, not a Gram Panchayat resolution. Census of India 2011, District Census Handbook, Pune, Series-28, Part XII-A, Village Directory, C.D. block Junnar (census code 0238), village Nalawane, MDDS code 555390. The 2001 census location code in that list is 25000103025900. For a facility outside the village, the handbook distance code is: a under 5 km, b 5–10 km, and c more than 10 km. Senior secondary school: b. Degree college of arts, science and commerce: b. Polytechnic: b. Engineering college, medical college, and management institute: c. Drinking water marked Yes: tap (that column covers treated or untreated), well, hand pump, and tank, pond, or lake. Marked No: tube well or bore well, spring, and river or canal. The land-use table already on this page lists wells and tube wells together as 210 ha irrigated, which is a different split from this drinking-water row. Non-government medical counts: 0 MBBS practitioners, 1 practitioner with another degree, 0 medicine shops. Communication: sub post office Yes; post office and post-and-telegraph office c; PIN 412410; landline, public call office, and mobile coverage Yes. Community toilet with a bath: No. Community toilet without a bath: No. Rural sanitary mart: No. Community biogas or waste recycling: No. India Post, in the facilities list, names Nalavane B.O. under Belhe S.O. Those postal labels are not merged with the census labels. Further Yes marks in that directory, beyond facilities already listed on this page, include a self-help group, a public distribution shop, a weekly haat, an ASHA, newspaper supply, an assembly polling station, a birth and death registration office, and power for domestic, agricultural, commercial, and all uses. Further marks of c, more than 10 km, in those tables include a regular market, an agricultural marketing society, a community centre, a sports field, a sports club, a public library, a public reading room, and a cinema or video hall. OpenStreetMap node 8909728454, version dated 21 November 2026, is a village place point, not an office survey: name Nalawane, Marathi tag नाळवणे, postal code 412410, 19.1932817 N, 74.1952722 E. The node cites the data.gov.in PIN directory. Licence: Open Database Licence. This website keeps the spelling नळवणे / Nalavane."
+      }
+    }
+  ],
+  "brief": {
+    "sourcePdf": "pdfs/Nalavane_Info.pdf",
+    "sourceNote": {
+      "mr": "गावाची संक्षिप्त माहिती – नळवणे. ही पुरवलेली गाव माहिती आहे, जनगणना २०११ नाही आणि ग्रामपंचायत ठराव नाही.",
+      "en": "Village brief गावाची संक्षिप्त माहिती – नळवणे. This is a supplied village note, not Census 2011 and not a Gram Panchayat resolution."
+    },
+    "overview": {
+      "title": {
+        "mr": "गावाची संक्षिप्त माहिती",
+        "en": "Village brief"
+      },
+      "intro": {
+        "mr": "खालील आकडे गावाची संक्षिप्त माहिती – नळवणे या पुरवलेल्या नोंदीतील आहेत. जनगणना २०११, निर्देशिका अंतर आणि पुढारीच्या तलाव बातम्या त्यांच्या स्रोतांसह वर आणि पाणी कहाणीवर राहतात.",
+        "en": "The figures below come from the supplied brief गावाची संक्षिप्त माहिती – नळवणे. Census 2011, the directory distances, and the Pudhari tank reports stay with their own sources above and on the water-story page."
+      },
+      "facts": [
+        {
+          "mr": "तालुका मुख्यालयापासून अंतर ७२ कि.मी. जिल्हा अंतर १२५ कि.मी.",
+          "en": "Distance from the taluka headquarters: 72 km. District distance: 125 km."
+        },
+        {
+          "mr": "एकूण क्षेत्र १७९३.७३ हेक्टर. बागायती ४५०, जिरायती ८६७.६६, वनजमीन ४५७.७४, गायरान १३.८५, गावठाण ४.४८ हेक्टर.",
+          "en": "Total area 1,793.73 ha. Bagayat 450, jirayat 867.66, forest 457.74, grazing 13.85, gaothan 4.48 ha."
+        },
+        {
+          "mr": "वाड्या आणि वस्त्या: गावठाण, नवलेवाडी, सुरकुलवाडी, निमदरावस्ती, मोरशेतवस्ती, लालवाडी, पैसावस्ती, पाईनवस्ती, वडमाळ वाखारीवस्ती, तुकाईवस्ती, देशमुखवस्ती, हाडकी हाडवळावस्ती, बेडकीवस्ती, माळवस्ती, कान्होबा माळवस्ती, मोलदरावस्ती, जमदडीवस्ती, गुंडवस्ती. नवलेवाडी ३ कि.मी. सुरकुलवाडी ४ कि.मी.",
+          "en": "Hamlets named: Gaothan, Navlewadi, Surkulwadi, Nimdara vasti, Morshet vasti, Lalwadi, Paisawasti, Painwasti, Wadmal Wakhari vasti, Tukaiwasti, Deshmukh vasti, Hadki Hadwala vasti, Bedki vasti, Malwasti, Kanoba Mal vasti, Moldara vasti, Jamdadivasti, Gundwasti. Navlewadi 3 km. Surkulwadi 4 km."
+        },
+        {
+          "mr": "१ एप्रिल २०२५: कुटुंब संख्या ४५०. दुकाने ०३, हॉटेल ०२, सहकारी संस्था ०१, दुग्ध डेअरी ०१, पतसंस्था ००. शाळा प्राथमिक खोल्यांची संख्या ०७. उत्पन्नाचे स्रोत: घरपट्टी, पाणीपट्टी.",
+          "en": "1 April 2025: 450 households. Shops 3, hotels 2, cooperative societies 1, milk dairies 1, credit societies 0. Primary-school rooms: 7. Income sources named: house tax and water tax."
+        },
+        {
+          "mr": "लोकसंख्या सन २०११ च्या जनगणनेनुसार १७५५. त्याच नोंदीत परगावी असणारी लोकसंख्या ४००० अशी वेगळी ओळ आहे.",
+          "en": "Population as per Census 2011: 1,755. The same brief has a separate line for non-resident population living outside the village (परगावी असणारी लोकसंख्या): 4,000."
+        },
+        {
+          "mr": "पायाभूत यादी: कुटुंबे ४०८, APL ३२७, BPL ८१. हातपंप ११, त्यापैकी ७ बंद. वाडीनिहाय कुटुंबे या ४०८ शी जुळतात: गावठाण १८३, नवलेवाडी ५४, सुरकुलवाडी ५१, मोलदरा ३७, कान्होबा माळ ११, बेडकी वस्ती ०७, माळवस्ती ०८, लालवाडी-निमदरा ३१, हाडकी हडवळा २६.",
+          "en": "Baseline list: 408 households, APL 327, BPL 81. Handpumps 11, of which 7 are closed. Hamlet household counts add to 408: Gaothan 183, Navlewadi 54, Surkulwadi 51, Moldara 37, Kanoba Mal 11, Bedki vasti 7, Malwasti 8, Lalwadi-Nimdara 31, Hadki Hadwal 26."
+        }
+      ],
+      "conflictsWithOtherSources": {
+        "mr": "या नोंदीतील काही आकडे साइटवरील इतर स्रोतांशी जुळत नाहीत. कुटुंबे: यादी ४०८, १ एप्रिल २०२५ रोजी ४५०, जनगणना २०११ मध्ये ४२६. प्राथमिक शाळा: पान २ वर प्राथमिक शाळा खोल्या ०७, पान ५ च्या नमुन्यावर प्राथमिक शाळा ०३, सुविधा यादी जनगणना निर्देशिकेची आहे. लोकसंख्या: जनगणना निवासी १७५५, परगावी असणारी लोकसंख्या ४०००. आरोग्यकेंद्र व तलाठी: पान ५ वर आरोग्यकेंद्र आहे आणि चावडी (तलाठी) आहे; जनगणना निर्देशिका प्राथमिक आरोग्य केंद्र नाही असे सांगते. दुग्ध संस्था: पान २ वर १ एप्रिल २०२५ रोजी दुग्ध डेअरी ०१; पान ५ वर दुध संस्था नाही. क्षेत्र: ही नोंद १७९३.७३ हेक्टर, निर्देशिका २,०६८ हेक्टर. अंतर: ही नोंद ७२ आणि १२५ कि.मी., निर्देशिका सुमारे ६१ आणि १०५ कि.मी. पाझर तलाव: पान ३ आणि शेवटची नोंद तीन तलाव सांगते; पान ५ चा नमुना तलाव २ छापतो.",
+        "en": "Some figures in this brief do not match other sources already on the site. Households: 408 on the baseline list, 450 on 1 April 2025, and 426 in Census 2011. Primary schools: 7 primary-school rooms on page 2, 3 primary schools on the page-5 form, and the facilities list from the census directory. Population: Census 1,755 resident, and a separate line of 4,000 living outside the village. Health centre and talathi: the page-5 form marks आरोग्यकेंद्र present and चावडी (तलाठी) present, while the census directory lists no primary health centre in the village. Milk dairy: page 2 lists 1 milk dairy as of 1 April 2025, while the page-5 form marks दुध संस्था as no. Area: this brief prints 1,793.73 ha; the directory figure is 2,068 ha. Distances: this brief prints 72 km and 125 km; the directory figures are about 61 km and 105 km. Percolation tanks: page 3 and the closing note name three tanks; the page-5 form prints 2 tanks."
+      },
+      "page5PhotographedForm": {
+        "mr": "पान ५ हा छायाचित्रित नमुना आहे. वाचता आलेल्या नोंदी: गाव नळवणे, तालुका जुन्नर, जिल्हा पुणे, लोकसंख्या १७५५, आठवडे बाजार शनिवार, व्यावसायिक गाळे नाही, चावडी (तलाठी) आहे, आरोग्यकेंद्र आहे, खाजगी दवाखाने नाही, पशुवैद्यकीय दवाखाने नाही, अंगणवाड्या ०४, प्राथमिक शाळा ०३, माध्यमिक शाळा नाही, कनिष्ठ आणि वरिष्ठ महाविद्यालय नाही, बंदिस्त गटार, बँक नाही, विकास सोसायटी १, दुध संस्था नाही, पतसंस्था नाही, शेततळी ७१, ओढे ४, बंधारे २, तलाव २, नदी-कालवे-धरण नाही, प्रमुख पिके बाजरी भुईमूग सोयाबीन, पोल्ट्री आहे, साठवणूक शेतीमाल, मोबाईल इंटरनेट कंपन्या नाही, डांबरी रस्ते, मोठ्या बाजारपेठ बेल्हे १५ कि.मी. आणि २० मिनिटे, भारनियम तास २ तास. कृषी सेवा केंद्र शीर्षकाखाली बायोगॅस ०६ (चालु ०४, बंद ०२, एकूण ०६) छापलेले आहे. नमुन्यावरील पुरस्कार: तंटामुक्त पुरस्कार आणि पर्यावरण संतुलित समृद्ध योजना. नमुन्यावर छापलेली लोकप्रतिनिधी नावे (दिनांक नसलेला जुना नमुना, सद्य डिसेंबर २०२६ यादी नाही): जि.प. सौ. स्नेहलताई वल्लभ शेळके, पं.स. सौ. वर्षाताई पिंगट. नमुन्यातील कोरे रकाने (क्षेत्र, घरे, पाऊस-तापमान, पशुधन, विहीर-बोअरवेल, शोषखड्डे, घनकचरा, ट्रॅक्टर संस्था, शेतीसाठी स्वतंत्र फिडर) येथे दिलेले नाहीत.",
+        "en": "Page 5 is a photographed form. Cells that could be read: village Nalavane, taluka Junnar, district Pune, population 1,755, weekly market Saturday, no commercial plots, chavadi (talathi) present, health centre present, no private clinic, no veterinary clinic, anganwadi 4, primary schools 3, no secondary school, no junior or senior college, enclosed drains, no bank, vikas society 1, no milk society, no credit society, farm ponds 71, streams 4, bandhare 2, tanks 2, no river, canal, or dam, main crops bajra, groundnut, and soybean, poultry present, storage for farm produce, no mobile-internet provider companies, paved roads, nearest major market Belhe 15 km and 20 minutes, load-shedding 2 hours. Under the agri-service-centre heading it prints biogas 6 (4 working, 2 closed, total 6). Awards printed on the form: Tantamukta award and Paryavaran Santulit Samruddha Yojana. Representatives printed on this undated form (not the current December 2026 list): ZP Sau. Snehaltai Vallabh Shelke, PS Sau. Varshatai Pingat. Blank cells (area, house counts, rainfall/temperature, livestock, wells/borewells, soak pits, solid waste, tractor org, agricultural feeder status) are left unpublished."
+      }
+    },
+    "waterStatus": {
+      "title": {
+        "mr": "पाणी स्थिती, गाव माहिती नोंद",
+        "en": "Water status, village brief"
+      },
+      "summary": {
+        "mr": "पिण्याच्या पाण्याचे स्रोत: सार्वजनिक विहीर, हातपंप. पाझर तलाव: मोरशेत, पळसठिका, सुरकुलवाडी. मातीबंधारे ३५. सिमेंट बंधारे व दगडी बंधारे १७. शेतीसाठी दरवर्षी माहे डिसेंबरपर्यंत पाणीसाठा उपलब्ध असतो, असे या नोंदीत आहे. मोरशेत पाझर तलावाचे १००% लिकेज काढले आहे, त्यामुळे बाराही महिने पाणी असते आणि दरवर्षी अंदाजे ३० ते ४०% पाणीसाठा शिल्लक असतो. पळसठिका आणि सुरकुलवाडी माहे मार्च अखेरपर्यंत पाणीसाठा टिकतो. कृषी विभाग, वन विभाग अंतर्गत सन २०१८/१९ मध्ये CCT झाले आहेत, मोरशेत पाझर तलावाच्या वरील बाजूस. नळवणे येथे सध्या पाणी टंचाई जाणवत आहे आणि चाऱ्याचा प्रश्न उद्भवत आहे. पाणी नसल्यामुळे गावात चाराटंचाई जाणवू लागली आहे. ही नोंद ग्रामपंचायत ठराव नाही.",
+        "en": "Drinking-water sources named: public well and handpump. Percolation tanks: Morshet, Palasthika, and Surkulwadi. Earthen bunds 35. Cement and stone bunds 17. The brief says crop-water storage is available each year through December. Morshet percolation tank is recorded as having 100% of its leakage sealed/repaired, so water remains through all twelve months with about 30 to 40% storage left each year. Palasthika and Surkulwadi hold water through the end of March. CCT works under the Agriculture and Forest departments in 2018/19 are noted above Morshet percolation tank. The brief says water shortage is now felt in Nalavane and a fodder problem is arising. This note is not a Gram Panchayat resolution."
+      },
+      "hamletWiseStatus": {
+        "mr": "वाडीनिहाय स्थिती, या नोंदीनुसार: गावठाण हातपंप पाणी आहे आणि नळ योजना चालू; देशमुखवस्ती, मोलदरा, लालवाडी, नवलेवाडी (सरकारी विहीर), सुरकुलवाडी येथे पाणी आहे; गुंडवस्ती, वडमाळ, उबाळेवस्ती येथे पाण्याची पातळी खोल गेली आहे आणि पाणी नाही; गुंडवस्तीसाठी टँकर प्रस्ताव तयार. हातपंप ११ पैकी ७ पाण्याची पातळी खोल गेल्याने बंद आहेत; देशमुखवस्ती, मोलदरा, नवलेवाडी व गावठाण येथील हातपंप चालू आहेत. महाजल योजनेअंतर्गत पाणीपुरवठा सुरू आहे; विहीर व टाकीपर्यंत पाईपलाईन झाली आहे आणि तिसऱ्या हप्त्याची मागणी केली आहे; गावठाण, गुंडवस्ती व देशमुखवस्ती येथे लाईन टाकणे बाकी आहे. नवलेवाडी येथे फेब्रुवारीपासून आणि सुरकुलवाडी येथे मार्चपासून पाणी टंचाई, सरकारी नळपाणी विहिरीला जिवंत स्रोत नाही आणि जुनी पाईपलाईन विस्कळीत असल्याची नोंद आहे. नवलेवाडी, सुरकुलवाडी, मोलदरा, कान्होबा माळ आणि हाडकी हडवळा येथे नवीन HDP पाईपलाईन झाली असली तरी अंतर्गत पाईपलाईन व नळ कनेक्शन नसल्यामुळे पाणी वापरण्यास अडचणी येत आहेत. बेडकी वस्ती आणि माळवस्ती येथे पाईपलाईन गेलेली नाही. या ओळी चालू नळ म्हणून वाचू नयेत.",
+        "en": "Hamlet status in this brief: Gaothan handpump has water and tap scheme is running; water present at Deshmukh vasti, Moldara, Lalwadi, Navlewadi (government well), and Surkulwadi; water table fallen and no water at Gundwasti, Wadmal, and Ubale vasti; a tanker proposal is ready for Gundwasti. Of 11 handpumps, 7 are closed because the water table fell; handpumps at Deshmukh vasti, Moldara, Navlewadi, and Gaothan are working. Under the Mahajal water-supply scheme, pipeline to the well and tank is done and the third instalment has been requested; laying lines at Gaothan, Gundwasti, and Deshmukh vasti is pending. Navlewadi faces shortage from February and Surkulwadi from March, with no live source in their government drinking-water wells and disrupted old pipelines. At Navlewadi, Surkulwadi, Moldara, Kanoba Mal, and Hadki Hadwala, new HDPE pipeline has been laid, but missing internal pipeline and tap connections obstruct use. Bedki vasti and Malwasti have no pipeline. These lines are not to be read as a working tap supply."
+      }
+    },
+    "worksNamedInBrief": {
+      "title": {
+        "mr": "गाव माहितीतील कामे",
+        "en": "Works named in the village brief"
+      },
+      "summary": {
+        "mr": "ही यादी गावाची संक्षिप्त माहिती – नळवणे मधील आहे. ती मंजूर विकास कामांची यादी नाही. महाराष्ट्र ग्रामीण रोजगार हमी योजनेअंतर्गत मौजे नळवणे येथे ६ विहिरींचे काम २०१४/२०१५ मध्ये पूर्ण झाले आहे. २०१५/२०१६ मध्ये म.ग्रा.रो.हमी योजनेअंतर्गत दोन विहिरींची कामे मंजूर आहेत. पाणलोट, कोरडवाहू व जलयुक्त शिवार: मातीनाला बांध खोलीकरण ०७ पूर्ण; प्रस्तावित १३ मातीनाला बांध आणि सिमेंट नाला बांध १ (मूळ नोंदीत छपाई क्रमांक २४). योजनेत नावे: सलग समतल चर, नवीन सिमेंट केटीवेअर, जुने मातीनालाबांध दुरुस्ती व खोलीकरण, सामूहिक शेततळे, ठिबक सिंचन, तुषार सिंचन, पशुपालन, कुक्कुट पालन, पाणी अडवा पाणी जिरवा, वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन. साई मंदिर ते शिंदेवस्ती रस्त्याची मसुदा नोंद या यादीत नाही आणि सार्वजनिक यादीत प्रसिद्ध नाही.",
+        "en": "This list comes from the village brief गावाची संक्षिप्त माहिती – नळवणे. It is not the approved development-works list. Under the Maharashtra rural employment guarantee scheme, 6 well works at Mauje Nalavane were completed in 2014/2015. Two well works were sanctioned in 2015/2016. Watershed, dryland, and Jalyukt Shivar: 7 earthen nala-bund deepening works completed; 13 earthen nala bunds and 1 cement nala bund proposed (printed serial typo 24 in the scan). Scheme names: continuous contour trenches, new cement KT weirs, repair and deepening of old earthen nala bunds, community farm ponds, drip irrigation, sprinkler irrigation, animal husbandry, poultry, Pani Adva Pani Jirva, and a drinking-water pipeline for hamlets. The draft Sai-temple to Shindevasti road is not in this list and is not published on the public works list."
+      }
+    },
+    "schemesNamedInBrief": [
+      {
+        "mr": "सलग समतल चर करणे. नाव गाव माहिती नोंदीतील आहे. लाभार्थी संख्या दिलेली नाही.",
+        "en": "Continuous contour trenches. The name is from the village brief. No beneficiary count is stated."
+      },
+      {
+        "mr": "नवीन सिमेंट केटीवेअर करणे. नाव गाव माहिती नोंदीतील आहे. रक्कम दिलेली नाही.",
+        "en": "New cement KT weirs. The name is from the village brief. No amount is stated."
+      },
+      {
+        "mr": "जुने मातीनालाबांध दुरुस्ती करणे व खोलीकरण करणे.",
+        "en": "Repair and deepening of old earthen nala bunds."
+      },
+      {
+        "mr": "सामूहिक शेततळे खोदणे.",
+        "en": "Digging community farm ponds."
+      },
+      {
+        "mr": "शेतीसाठी ठिबक सिंचन योजना आणि तुषार सिंचन योजना. स्थानिक लाभार्थी संख्या या नोंदीत नाही.",
+        "en": "Drip and sprinkler irrigation schemes. This brief does not give a local beneficiary count."
+      },
+      {
+        "mr": "पशुपालन योजना आणि कुक्कुट पालन योजना.",
+        "en": "Animal-husbandry and poultry schemes."
+      },
+      {
+        "mr": "पाणी अडवा पाणी जिरवा योजना.",
+        "en": "Pani Adva Pani Jirva scheme."
+      },
+      {
+        "mr": "वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन योजना. काही वाड्यांवर लाईन असली तरी कनेक्शन नसल्याची नोंद आहे.",
+        "en": "A drinking-water pipeline scheme for hamlets. The brief also records missing connections on some hamlet lines."
+      }
+    ]
+  },
+  "conflicts": [
+    {
+      "metric": {
+        "mr": "कुटुंब संख्या",
+        "en": "Households"
+      },
+      "official": {
+        "mr": "४२६ (जनगणना २०११)",
+        "en": "426 (Census 2011)"
+      },
+      "brief": {
+        "mr": "४०८ (पायाभूत) आणि ४५० (१ एप्रिल २०२५)",
+        "en": "408 (baseline) and 450 (1 April 2025)"
+      }
+    },
+    {
+      "metric": {
+        "mr": "लोकसंख्या",
+        "en": "Population"
+      },
+      "official": {
+        "mr": "१,७५५ (जनगणना २०११) · अंदाज ~२,०२०",
+        "en": "1,755 (Census 2011) · est. ~2,020"
+      },
+      "brief": {
+        "mr": "१,७५५ निवासी + ४,००० परगावी",
+        "en": "1,755 resident + 4,000 non-resident"
+      }
+    },
+    {
+      "metric": {
+        "mr": "भौगोलिक क्षेत्र",
+        "en": "Total Area"
+      },
+      "official": {
+        "mr": "२,०६८ हेक्टर (निर्देशिका)",
+        "en": "2,068 ha (Directory)"
+      },
+      "brief": {
+        "mr": "१,७९३.७३ हेक्टर (गाव पत्रक)",
+        "en": "1,793.73 ha (Village brief)"
+      }
+    },
+    {
+      "metric": {
+        "mr": "अंतर (जुन्नर / पुणे)",
+        "en": "Distance (Junnar / Pune)"
+      },
+      "official": {
+        "mr": "~६१ कि.मी. / १०५ कि.मी.",
+        "en": "~61 km / 105 km"
+      },
+      "brief": {
+        "mr": "७२ कि.मी. / १२५ कि.मी.",
+        "en": "72 km / 125 km"
+      }
+    },
+    {
+      "metric": {
+        "mr": "प्राथमिक शाळा",
+        "en": "Primary Schools"
+      },
+      "official": {
+        "mr": "२ शासकीय प्राथमिक (निर्देशिका)",
+        "en": "2 govt primary (Directory)"
+      },
+      "brief": {
+        "mr": "पान २: ७ खोल्या; पान ५: ३ शाळा",
+        "en": "Page 2: 7 rooms; Page 5: 3 schools"
+      }
+    },
+    {
+      "metric": {
+        "mr": "आरोग्य केंद्र",
+        "en": "Health Centre"
+      },
+      "official": {
+        "mr": "गावात PHC नाही (>१० कि.मी.)",
+        "en": "No PHC in village (>10 km)"
+      },
+      "brief": {
+        "mr": "पान ५ नमुना: 'आहे'",
+        "en": "Page-5 form: 'Yes'"
+      }
+    },
+    {
+      "metric": {
+        "mr": "दुग्ध डेअरी / संस्था",
+        "en": "Milk Dairy / Society"
+      },
+      "official": {
+        "mr": "— (स्वतंत्र नोंद नाही)",
+        "en": "— (no directory entry)"
+      },
+      "brief": {
+        "mr": "पान २: १ डेअरी; पान ५: 'नाही'",
+        "en": "Page 2: 1 dairy; Page 5: 'No'"
+      }
+    },
+    {
+      "metric": {
+        "mr": "पाझर तलाव",
+        "en": "Percolation Tanks"
+      },
+      "official": {
+        "mr": "२ (पुढारी: मोरशेत, पळसठिका)",
+        "en": "2 (Pudhari: Morshet, Palasthika)"
+      },
+      "brief": {
+        "mr": "३ (सुरकुलवाडीसह); पान ५: २",
+        "en": "3 (incl. Surkulwadi); Page 5: 2"
+      }
+    },
+    {
+      "metric": {
+        "mr": "मोरशेत अतिरिक्त साठा",
+        "en": "Morshet Added Storage"
+      },
+      "official": {
+        "mr": "मथळा: ९९ कोटी लि.; वाक्य: ७ + ४ कोटी लि.",
+        "en": "Lead: 99 crore L; body: 7 + 4 crore L"
+      },
+      "brief": {
+        "mr": "१००% लिकेज काढले; ३०–४०% साठा राहतो",
+        "en": "100% leakage repaired; 30–40% stays"
+      }
+    }
+  ],
+  "hamlets18": [
+    {
+      "mr": "गावठाण",
+      "en": "Gaothan"
+    },
+    {
+      "mr": "नवलेवाडी (३ कि.मी.)",
+      "en": "Navlewadi (3 km)"
+    },
+    {
+      "mr": "सुरकुलवाडी (४ कि.मी.)",
+      "en": "Surkulwadi (4 km)"
+    },
+    {
+      "mr": "निमदरावस्ती",
+      "en": "Nimdara vasti"
+    },
+    {
+      "mr": "मोरशेतवस्ती",
+      "en": "Morshet vasti"
+    },
+    {
+      "mr": "लालवाडी",
+      "en": "Lalwadi"
+    },
+    {
+      "mr": "पैसावस्ती",
+      "en": "Paisawasti"
+    },
+    {
+      "mr": "पाईनवस्ती",
+      "en": "Painwasti"
+    },
+    {
+      "mr": "वडमाळ वाखारीवस्ती",
+      "en": "Wadmal Wakhari vasti"
+    },
+    {
+      "mr": "तुकाईवस्ती",
+      "en": "Tukaiwasti"
+    },
+    {
+      "mr": "देशमुखवस्ती",
+      "en": "Deshmukh vasti"
+    },
+    {
+      "mr": "हाडकी हाडवळावस्ती",
+      "en": "Hadki Hadwala vasti"
+    },
+    {
+      "mr": "बेडकीवस्ती",
+      "en": "Bedki vasti"
+    },
+    {
+      "mr": "माळवस्ती",
+      "en": "Malwasti"
+    },
+    {
+      "mr": "कान्होबा माळवस्ती",
+      "en": "Kanoba Mal vasti"
+    },
+    {
+      "mr": "मोलदरावस्ती",
+      "en": "Moldara vasti"
+    },
+    {
+      "mr": "जमदाडीवस्ती",
+      "en": "Jamdadivasti"
+    },
+    {
+      "mr": "गुंडवस्ती",
+      "en": "Gundwasti"
+    }
+  ],
+  "householdBaseline": {
+    "total": 408,
+    "apl": 327,
+    "bpl": 81,
+    "zones": [
+      {
+        "place": {
+          "mr": "गावठाण",
+          "en": "Gaothan"
+        },
+        "households": 183
+      },
+      {
+        "place": {
+          "mr": "नवलेवाडी",
+          "en": "Navlewadi"
+        },
+        "households": 54
+      },
+      {
+        "place": {
+          "mr": "सुरकुलवाडी",
+          "en": "Surkulwadi"
+        },
+        "households": 51
+      },
+      {
+        "place": {
+          "mr": "मोलदरा",
+          "en": "Moldara"
+        },
+        "households": 37
+      },
+      {
+        "place": {
+          "mr": "लालवाडी, निमदरा",
+          "en": "Lalwadi, Nimdara"
+        },
+        "households": 31
+      },
+      {
+        "place": {
+          "mr": "हाडकी हडवळा",
+          "en": "Hadki Hadwala"
+        },
+        "households": 26
+      },
+      {
+        "place": {
+          "mr": "कान्होबा माळ",
+          "en": "Kanoba Mal"
+        },
+        "households": 11
+      },
+      {
+        "place": {
+          "mr": "माळवस्ती",
+          "en": "Malwasti"
+        },
+        "households": 8
+      },
+      {
+        "place": {
+          "mr": "बेडकी वस्ती",
+          "en": "Bedki vasti"
+        },
+        "households": 7
+      }
+    ]
+  },
+  "neighbouringPlaces": [
+    {
+      "id": "unchkhadakwadi",
+      "name": {
+        "mr": "उंचखडकवाडी",
+        "en": "Unchkhadakwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "3.33 km नैऋत्य",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Unchkhadakwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही. उघडण्याची वेळ किंवा प्रवेश शुल्क नाही.",
+        "en": "Straight-line distance. Not a tourist site. No opening hours or entry fee."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 3.33,
+      "bearingDeg": 222,
+      "direction": {
+        "mr": "नैऋत्य",
+        "en": "Southwest"
+      }
+    },
+    {
+      "id": "rajuri",
+      "name": {
+        "mr": "राजुरी",
+        "en": "Rajuri"
+      },
+      "category": "शेजारी गाव",
+      "distance": "6.90 km नैऋत्य",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Rajuri%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 6.9,
+      "bearingDeg": 232,
+      "direction": {
+        "mr": "नैऋत्य",
+        "en": "Southwest"
+      }
+    },
+    {
+      "id": "ane",
+      "name": {
+        "mr": "आणे",
+        "en": "Ane"
+      },
+      "category": "शेजारी गाव",
+      "distance": "4.40 km पूर्व",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Ane%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 4.4,
+      "bearingDeg": 78,
+      "direction": {
+        "mr": "पूर्व",
+        "en": "East"
+      }
+    },
+    {
+      "id": "pemdara",
+      "name": {
+        "mr": "पेमदरा",
+        "en": "Pemdara"
+      },
+      "category": "शेजारी गाव",
+      "distance": "7.32 km पूर्व",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Pemdara%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 7.32,
+      "bearingDeg": 98,
+      "direction": {
+        "mr": "पूर्व",
+        "en": "East"
+      }
+    },
+    {
+      "id": "bangarwadi",
+      "name": {
+        "mr": "बांगरवाडी",
+        "en": "Bangarwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "4.82 km दक्षिण",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Bangarwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 4.82,
+      "bearingDeg": 168,
+      "direction": {
+        "mr": "दक्षिण",
+        "en": "South"
+      }
+    },
+    {
+      "id": "gulunchwadi",
+      "name": {
+        "mr": "गुलुंचवाडी",
+        "en": "Gulunchwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "6.94 km दक्षिण",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Gulunchwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 6.94,
+      "bearingDeg": 188,
+      "direction": {
+        "mr": "दक्षिण",
+        "en": "South"
+      }
+    },
+    {
+      "id": "anandwadi",
+      "name": {
+        "mr": "आनंदवाडी",
+        "en": "Anandwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "7.05 km आग्नेय",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Anandwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 7.05,
+      "bearingDeg": 135,
+      "direction": {
+        "mr": "आग्नेय",
+        "en": "Southeast"
+      }
+    },
+    {
+      "id": "dongarwadi",
+      "name": {
+        "mr": "डोंगरवाडी",
+        "en": "Dongarwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "5.84 km उत्तर",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Dongarwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 5.84,
+      "bearingDeg": 0,
+      "direction": {
+        "mr": "उत्तर",
+        "en": "North"
+      }
+    },
+    {
+      "id": "kelewadi",
+      "name": {
+        "mr": "केळेवाडी",
+        "en": "Kelewadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "6.13 km वायव्य",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Kelewadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 6.13,
+      "bearingDeg": 315,
+      "direction": {
+        "mr": "वायव्य",
+        "en": "Northwest"
+      }
+    },
+    {
+      "id": "santwadi",
+      "name": {
+        "mr": "संतवाडी",
+        "en": "Santwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": "6.79 km पश्चिम",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Santwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "सरळ रेषेतील अंतर. पर्यटन स्थळ नाही.",
+        "en": "Straight-line distance. Not a tourist site."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": 6.79,
+      "bearingDeg": 272,
+      "direction": {
+        "mr": "पश्चिम",
+        "en": "West"
+      }
+    },
+    {
+      "id": "shindewadi",
+      "name": {
+        "mr": "शिंदेवाडी",
+        "en": "Shindewadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": null,
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Shindewadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "प्रादेशिक बातम्यांमध्ये उल्लेख. अंतर दिलेले नाही. साई मंदिर परिसराचा उल्लेख आहे. पर्यटन शुल्क नाही.",
+        "en": "Mentioned in regional news. Distance was not stated. A Sai temple in the area is mentioned. No tourist fee."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": null,
+      "bearingDeg": null,
+      "direction": null
+    },
+    {
+      "id": "vahrundi",
+      "name": {
+        "mr": "वहुरुंडी",
+        "en": "Vahrundi"
+      },
+      "category": "शेजारी गाव",
+      "distance": null,
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Vahrundi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "प्रादेशिक बातम्यांमध्ये उल्लेख. अंतर दिलेले नाही.",
+        "en": "Mentioned in regional news. Distance was not stated."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": null,
+      "bearingDeg": null,
+      "direction": null
+    },
+    {
+      "id": "gunjalwadi",
+      "name": {
+        "mr": "गुंजलवाडी",
+        "en": "Gunjalwadi"
+      },
+      "category": "शेजारी गाव",
+      "distance": null,
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Gunjalwadi%2C%20Junnar%2C%20Pune",
+      "hours": null,
+      "fee": null,
+      "accessibilityNote": {
+        "mr": "प्रादेशिक बातम्यांमध्ये उल्लेख. अंतर दिलेले नाही.",
+        "en": "Mentioned in regional news. Distance was not stated."
+      },
+      "updatedAt": "2026-12-16",
+      "straightLineKm": null,
+      "bearingDeg": null,
+      "direction": null
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "updatedAt": "2026-12-31",
+  "items": [
+    {
+      "id": "zp-sai-road",
+      "title": {
+        "mr": "नळवणे साई मंदिर ते शिंदेवस्ती रस्ता करणे, ता. जुन्नर",
+        "en": "Road from the Nalavane Sai temple to Shindevasti, Taluka Junnar"
+      },
+      "summary": {
+        "mr": "पुणे जिल्हा परिषदेच्या सार्वजनिक निविदेतील रस्ता. स्थिती: निविदा प्रसिद्ध. मंजूर खर्च येथे दिलेला नाही.",
+        "en": "A Zilla Parishad public-amenity road with a published tender. Status: tender published. Approved cost is not shown."
+      },
+      "body": {
+        "mr": "स्रोत: जिल्हा परिषद सार्वजनिक सुविधा निविदा.\n\nकामाचे नाव: नळवणे साई मंदिर ते शिंदेवस्ती रस्ता करणे, ता. जुन्नर. स्थिती निविदा प्रसिद्ध. हा नमुना प्रकल्प नाही. मंजूर खर्च सार्वजनिक निविदेतून येथे उचललेला नाही, म्हणून रक्कम दाखवलेली नाही.\n\nआराखडा (GPDP) आणि १५ व्या वित्त आयोगाच्या कामांची यादी सार्वजनिक शोधात सापडली नाही. समर्थ पंचायत नळवणे (१८५९७७) पुणे DPID ४४६ आणि जुन्नर BPID ४८७२ खाली दाखवते, आणि सार्वजनिक प्रगती तक्ता No/0 होता. आकडे ई-ग्रामस्वराजवरून येणे बाकी. रक्कम येथे दिली नाही.",
+        "en": "Source: Zilla Parishad public-amenity tender.\n\nWork name: road from the Nalavane Sai temple to Shindevasti, Taluka Junnar. Status: tender published. This is not a sample project. An approved cost was not taken from the tender into this page, so no amount is shown.\n\nGPDP and 15th Finance Commission work lists were not found in public search. Samarth Panchayat lists Nalavane (185977) under Pune DPID 446 and Junnar BPID 4872, and the public progress table showed No/0. Figures must come from eGramSwaraj. No amount is stated here."
+      },
+      "category": "रस्ता",
+      "workStatus": "planned",
+      "displayStatus": {
+        "mr": "निविदा प्रसिद्ध",
+        "en": "Tender published"
+      },
+      "progressNote": {
+        "mr": "निविदा प्रसिद्ध. स्रोत: जिल्हा परिषद सार्वजनिक सुविधा निविदा. मंजूर खर्च दिलेला नाही.",
+        "en": "Tender published. Source: Zilla Parishad public-amenity tender. Approved cost is not shown."
+      },
+      "approvedCost": "",
+      "location": {
+        "mr": "नळवणे",
+        "en": "Nalavane"
+      },
+      "publishedOn": "2026-12-16",
+      "updatedAt": "2026-12-16",
+      "sourceLabel": {
+        "mr": "पुणे जिल्हा परिषद सार्वजनिक निविदा",
+        "en": "Pune Zilla Parishad public tender"
+      }
+    }
+  ],
+  "mgnregaNote": {
+    "id": "mgnrega",
+    "title": {
+      "mr": "मनरेगा सार्वजनिक तक्ते",
+      "en": "MGNREGA public tables"
+    },
+    "body": {
+      "mr": "पंचायत २०११-१२ ते २०१३-१४ च्या पंधरवडा रोजगार अहवालात दिसते. NALVANE ची २०१८-१९ ची सुरुवातीची शिल्लक -०.२४ नोंदली आहे. अकुशल मजुरी अहवाल २०२१-२२ मध्ये ०.८३ आणि ०.४८ (एकूण १.३१) दिसते. उपलब्ध तक्त्यात एकक “रुपये लाख” स्पष्ट नाही, म्हणून एकक निश्चित करणे बाकी. ग्रामीण विकास मंत्रालयाच्या vbgramgrep नोंदीत एकत्रित खर्च ०.२९ लाख आहे. शेजारी अपूर्ण ओळीत २, ३, ९३, ४६.५, ३१७, ०, ३६, ३१७ असे आकडे आहेत; स्तंभ शीर्षके अपूर्ण असल्याने ते स्वच्छ आकडेवारी म्हणून दिलेले नाहीत. कामाच्या प्रकाराच्या गोठवलेल्या तक्त्यात २१, ८, ३७, १५ (एकूण ५८, संबंधित स्तंभ २३). हे आकडे फक्त या मर्यादेसह आहेत.",
+      "en": "The panchayat appears in fortnightly employment reports from 2011–12 to 2013–14. The 2018–19 opening balance for NALVANE is recorded as -0.24. The 2021–22 unskilled wage report shows 0.83 and 0.48 (total 1.31). The unit “rupees lakh” is not clear in the available tables, so the unit must be confirmed. MoRD vbgramgrep recorded cumulative expenditure of 0.29 lakh. An adjacent partial row shows 2, 3, 93, 46.5, 317, 0, 36, 317, but the column headers were incomplete, so those values are not presented as a clean statistic. A work-category freeze table counts 21, 8, 37, 15 (total 58, related column 23). Publish these only with that unit and header caveat."
+    }
+  },
+  "gpdpNote": {
+    "id": "gpdp",
+    "title": {
+      "mr": "आराखडा आणि वित्त आयोग",
+      "en": "GPDP and Finance Commission"
+    },
+    "body": {
+      "mr": "आराखडा आणि १५ व्या वित्त आयोगाच्या कामांची यादी सार्वजनिक शोधात सापडली नाही. समर्थ पंचायत नळवणे (१८५९७७) पुणे DPID ४४६ आणि जुन्नर BPID ४८७२ खाली दाखवते. सार्वजनिक प्रगती तक्ता No/0 होता. आकडे ई-ग्रामस्वराजवरून येणे बाकी. रक्कम येथे दिली नाही. माहिती अद्ययावत करणे बाकी. कार्यालय पडताळणी बाकी.",
+      "en": "GPDP and 15th Finance Commission work lists were not found in public search. Samarth Panchayat lists Nalavane (185977) under Pune DPID 446 and Junnar BPID 4872. The public progress table showed No/0. Figures must come from eGramSwaraj. No amount is stated here. Information awaiting update. Office verification is pending."
+    }
+  },
+  "briefWorksNote": {
+    "title": {
+      "mr": "गाव माहितीतील कामे",
+      "en": "Works named in the village brief"
+    },
+    "summary": {
+      "mr": "ही यादी गावाची संक्षिप्त माहिती – नळवणे मधील आहे. ती मंजूर विकास कामांची यादी नाही. महाराष्ट्र ग्रामीण रोजगार हमी योजनेअंतर्गत मौजे नळवणे येथे ६ विहिरींचे काम २०१४/२०१५ मध्ये पूर्ण झाले आहे. २०१५/२०१६ मध्ये म.ग्रा.रो.हमी योजनेअंतर्गत दोन विहिरींची कामे मंजूर आहेत. पाणलोट, कोरडवाहू व जलयुक्त शिवार: मातीनाला बांध खोलीकरण ०७ पूर्ण; प्रस्तावित १३ मातीनाला बांध आणि सिमेंट नाला बांध १ (मूळ नोंदीत छपाई क्रमांक २४). योजनेत नावे: सलग समतल चर, नवीन सिमेंट केटीवेअर, जुने मातीनालाबांध दुरुस्ती व खोलीकरण, सामूहिक शेततळे, ठिबक सिंचन, तुषार सिंचन, पशुपालन, कुक्कुट पालन, पाणी अडवा पाणी जिरवा, वाड्या वस्त्यांना पिण्याच्या पाण्याची पाईप लाईन. साई मंदिर ते शिंदेवस्ती रस्त्याची मसुदा नोंद या यादीत नाही आणि सार्वजनिक यादीत प्रसिद्ध नाही.",
+      "en": "This list comes from the village brief गावाची संक्षिप्त माहिती – नळवणे. It is not the approved development-works list. Under the Maharashtra rural employment guarantee scheme, 6 well works at Mauje Nalavane were completed in 2014/2015. Two well works were sanctioned in 2015/2016. Watershed, dryland, and Jalyukt Shivar: 7 earthen nala-bund deepening works completed; 13 earthen nala bunds and 1 cement nala bund proposed (printed serial typo 24 in the scan). Scheme names: continuous contour trenches, new cement KT weirs, repair and deepening of old earthen nala bunds, community farm ponds, drip irrigation, sprinkler irrigation, animal husbandry, poultry, Pani Adva Pani Jirva, and a drinking-water pipeline for hamlets. The draft Sai-temple to Shindevasti road is not in this list and is not published on the public works list."
+    }
+  },
+  "briefHighlights": [
+    {
+      "id": "wells-2014-15",
+      "status": "brief",
+      "title": {
+        "mr": "६ विहिरींची कामे पूर्ण (२०१४–१५)",
+        "en": "6 well works completed (2014–15)"
+      },
+      "source": {
+        "mr": "गाव माहिती पत्रक (मनरेगा)",
+        "en": "Village brief (MGNREGA)"
+      }
+    },
+    {
+      "id": "wells-2015-16",
+      "status": "brief",
+      "title": {
+        "mr": "२ विहिरींची कामे मंजूर (२०१५–१६)",
+        "en": "2 well works sanctioned (2015–16)"
+      },
+      "source": {
+        "mr": "गाव माहिती पत्रक (मनरेगा)",
+        "en": "Village brief (MGNREGA)"
+      }
+    },
+    {
+      "id": "nala-deepening",
+      "status": "brief",
+      "title": {
+        "mr": "मातीनाला बांध खोलीकरण: ०७ पूर्ण",
+        "en": "Earthen nala-bund deepening: 7 completed"
+      },
+      "source": {
+        "mr": "गाव माहिती पत्रक (जलयुक्त शिवार)",
+        "en": "Village brief (Jalyukt Shivar)"
+      }
+    },
+    {
+      "id": "nala-proposed",
+      "status": "planned",
+      "title": {
+        "mr": "प्रस्तावित: १३ मातीनाला बांध व १ सिमेंट नाला बांध",
+        "en": "Proposed: 13 earthen nala bunds & 1 cement nala bund"
+      },
+      "source": {
+        "mr": "गाव माहिती पत्रक (नोंद)",
+        "en": "Village brief (note)"
+      }
+    }
+  ]
+}
