@@ -168,16 +168,16 @@
         "en": "Marriage registration"
       },
       "summary": {
-        "mr": "विवाह नोंदणी दाखल्यासाठी राज्य सेवा सनदेतील मुदत आणि शुल्क. वयाची स्वतंत्र स्थानिक अट येथे घातलेली नाही.",
-        "en": "Time and fee for a marriage registration certificate from the state service charter. No extra local age rule is added here."
+        "mr": "लग्नाची नोंद करायला ७ दिवस व २० रुपये लागतात.",
+        "en": "Marriage registration takes 7 days and Rs 20."
       },
       "eligibility": {
-        "mr": "विवाह नोंदवू इच्छिणारे पक्ष पोर्टलवरील अटींनुसार अर्ज करतात.",
-        "en": "The parties who want the marriage registered apply under the portal conditions."
+        "mr": "लग्न झालेले पती-पत्नी अर्ज करू शकतात.",
+        "en": "The married couple can apply."
       },
       "documents": [
         {
-          "mr": "दोन्ही जोडीदारांचे आधार आणि वयाचा पुरावा",
+          "mr": "दोघांचे आधार कार्ड आणि वयाचा पुरावा",
           "en": "Aadhaar and age proof of both spouses"
         },
         {
@@ -185,8 +185,8 @@
           "en": "Wedding card and photograph"
         },
         {
-          "mr": "३ साक्षीदारांची ओळख",
-          "en": "Identity proof of 3 witnesses"
+          "mr": "३ साक्षीदारांचे आधार कार्ड",
+          "en": "Aadhaar card of 3 witnesses"
         }
       ],
       "otherItems": [],
@@ -247,17 +247,17 @@
         "en": "No-dues certificate"
       },
       "summary": {
-        "mr": "राज्य सेवा सनदेतील थकबाकी नाही दाखला. स्थानिक नाव किंवा शुल्कात फरक असल्यास कार्यालय तपासा.",
-        "en": "The no-dues certificate in the state service charter. Check with the office if the local name or fee differs."
+        "mr": "थकबाकी नाही दाखला काढायला ५ दिवस व २० रुपये लागतात.",
+        "en": "A no-dues certificate takes 5 days and Rs 20."
       },
       "eligibility": {
-        "mr": "ग्रामपंचायतीकडे थकबाकी नसलेला धारक अर्ज करू शकतो. नेमकी पात्रता कार्यालयीन नोंदीप्रमाणे.",
-        "en": "A holder with no dues at the Gram Panchayat may apply. Exact eligibility follows the office record."
+        "mr": "ज्यांच्याकडे ग्रामपंचायतीचा कर बाकी नाही ते अर्ज करू शकतात.",
+        "en": "Anyone with no pending Gram Panchayat tax can apply."
       },
       "documents": [
         {
-          "mr": "ओळख आणि मालमत्ता किंवा कर नोंद",
-          "en": "Identity and the property or tax record"
+          "mr": "आधार कार्ड आणि घराच्या कराची पावती",
+          "en": "Aadhaar card and house-tax receipt"
         }
       ],
       "otherItems": [],
@@ -310,21 +310,21 @@
         "en": "Namuna 8 extract"
       },
       "summary": {
-        "mr": "नमुना ८ हा गावठाणातील मालमत्ता कराचा ग्रामपंचायत उतारा आहे. महसूल नमुना ८-अ ही वेगळी नोंद आहे.",
-        "en": "Namuna 8 is the Gram Panchayat property-tax extract inside the village site. Revenue Namuna 8-A is a different record."
+        "mr": "नमुना ८ म्हणजे गावातील घराचा कर उतारा (५ दिवस, २० रुपये). शेतीचा ७/१२ वेगळा असतो.",
+        "en": "Namuna 8 is the village house-tax extract (5 days, Rs 20). Farm 7/12 is separate."
       },
       "eligibility": {
-        "mr": "संबंधित मालमत्ता धारक किंवा त्याचा अधिकृत अर्जदार. नेमकी पात्रता पोर्टल किंवा कार्यालयावर.",
-        "en": "The property holder or an authorised applicant. Exact eligibility is on the portal or at the office."
+        "mr": "घराचे मालक किंवा घरचे लोक अर्ज करू शकतात.",
+        "en": "The house owner or family member can apply."
       },
       "documents": [
         {
-          "mr": "ओळख",
-          "en": "Identity proof"
+          "mr": "आधार कार्ड",
+          "en": "Aadhaar card"
         },
         {
-          "mr": "मालमत्ता ओळखण्यास पुरेशी माहिती",
-          "en": "Enough detail to identify the property"
+          "mr": "घर क्रमांक किंवा जुनी कर पावती",
+          "en": "House number or old tax receipt"
         }
       ],
       "otherItems": [],
@@ -385,17 +385,17 @@
         "en": "Niradhar certificate"
       },
       "summary": {
-        "mr": "निराधार दाखल्यासाठी राज्य सेवा सनदेतील मुदत. शुल्क सनदेत मोफत आहे.",
-        "en": "Time for a Niradhar certificate in the state charter. The charter fee is free."
+        "mr": "निराधार दाखला काढायला २० दिवस लागतात. हा दाखला मोफत आहे.",
+        "en": "A Niradhar certificate takes 20 days. It is free."
       },
       "eligibility": {
-        "mr": "सनदेतील निराधार व्यक्ती. स्थानिक पडताळणी कार्यालयात होते.",
-        "en": "A person who meets the charter definition. Local verification is at the office."
+        "mr": "निराधार व्यक्ती अर्ज करू शकतात. ऑफिसमधून पडताळणी होते.",
+        "en": "Eligible persons can apply. Verification happens at the office."
       },
       "documents": [
         {
-          "mr": "ओळख आणि रहिवासाचा आधार",
-          "en": "Identity and a basis for residence"
+          "mr": "आधार कार्ड आणि रेशन कार्ड",
+          "en": "Aadhaar card and ration card"
         }
       ],
       "otherItems": [],

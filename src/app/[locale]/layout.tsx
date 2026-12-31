@@ -53,9 +53,9 @@ export async function generateMetadata({
   const { locale: raw } = await params;
   const lang: Locale = isLocale(raw) ? raw : "mr";
   const dict = getDictionary(lang);
-  const origin = siteBaseUrl();
+  const origin = siteBaseUrl() ?? "https://nalavane-gram-panchayat.vercel.app";
   return {
-    metadataBase: origin ? new URL(origin) : undefined,
+    metadataBase: new URL(origin),
     title: {
       default: `${dict.site.name} | ${dict.site.place}`,
       template: `%s | ${dict.site.name}`,

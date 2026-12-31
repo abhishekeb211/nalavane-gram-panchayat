@@ -5,6 +5,7 @@ import { formatDigits, formatNumber } from "@/i18n/format";
 import { getDictionary, getFacilities, getGallery, getTourism, getVillage } from "@/data/loaders";
 import { SourceChip } from "@/components/ui/SourceChip";
 import { CompassExplorer, MasonryGallery } from "@/components/gaav/GaavInteractive";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -32,9 +33,17 @@ export default async function GaavPage({ params }: { params: Promise<{ locale: s
   return (
     <div className="sm-container space-y-14 py-10">
       <header className="space-y-4">
-        <div className="max-w-3xl space-y-2">
-          <h1 className="font-display text-4xl text-[#0F172A] sm:text-5xl">{dict.gaav.title}</h1>
-          <p className="text-base text-[#334155] sm:text-lg">{dict.gaav.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-3xl space-y-2">
+            <h1 className="font-display text-4xl text-[#0F172A] sm:text-5xl">{dict.gaav.title}</h1>
+            <p className="text-base text-[#334155] sm:text-lg">{dict.gaav.subtitle}</p>
+          </div>
+          <SpeakButton
+            lang={lang}
+            text={`${dict.gaav.title}. ${dict.gaav.subtitle}`}
+            listenLabel={dict.speak.listen}
+            stopLabel={dict.speak.stop}
+          />
         </div>
         <nav className="flex flex-wrap gap-2 rounded-full border border-[#CBD5E1] bg-[#F1F5F9] p-1.5">
           {[

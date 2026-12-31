@@ -3,12 +3,12 @@
   "pio": null,
   "firstAppellate": null,
   "actInfo": {
-    "mr": "माहिती अधिकार अधिनियम, २००५ अंतर्गत कोणताही नागरिक ग्रामपंचायतीकडे लेखी अर्ज करून सार्वजनिक माहिती मागवू शकतो.",
-    "en": "Under the Right to Information Act, 2005, any citizen may submit a written request to the Gram Panchayat seeking public information."
+    "mr": "माहिती अधिकार कायदा २००५ नुसार कोणीही गावाची सरकारी माहिती लेखी अर्ज देऊन मागू शकतो.",
+    "en": "Under the Right to Information Act, 2005, anyone can ask for public village records in writing."
   },
   "feeNote": {
-    "mr": "अधिकृत शुल्क दरपत्रक ग्रामपंचायत कार्यालयाकडून प्रसिद्ध होणे बाकी आहे.",
-    "en": "The official fee schedule is awaiting publication by the Gram Panchayat office."
+    "mr": "अधिकृत फी दरपत्रक अजून ऑफिसमधून आलेले नाही.",
+    "en": "The official fee list has not come from the office yet."
   },
   "disclosures": [
     {
@@ -35,8 +35,8 @@
       "id": "norms",
       "section": "4(1)(b)(iv)",
       "title": {
-        "mr": "नागरिकांची सनद व सेवा निकष",
-        "en": "Citizen's Charter & service norms"
+        "mr": "वेळ व फी (दाखले नियम)",
+        "en": "Time & Fee (Service rules)"
       },
       "status": "published",
       "href": "/seva?tab=charter"
@@ -65,8 +65,8 @@
       "id": "directory",
       "section": "4(1)(b)(ix)",
       "title": {
-        "mr": "पदाधिकारी व कर्मचारी निर्देशिका",
-        "en": "Directory of officials & employees"
+        "mr": "सरपंच व कर्मचारी यादी",
+        "en": "Officials & staff list"
       },
       "status": "pending",
       "href": "/karbhar#panchayat"
@@ -75,8 +75,8 @@
       "id": "budget",
       "section": "4(1)(b)(xi)",
       "title": {
-        "mr": "अर्थसंकल्प, जमा-खर्च व अनुदान",
-        "en": "Budget, receipts, expenditure & grants"
+        "mr": "गावाचा जमा-खर्च व निधी",
+        "en": "Village accounts & grants"
       },
       "status": "pending",
       "href": "/karbhar#finance"
