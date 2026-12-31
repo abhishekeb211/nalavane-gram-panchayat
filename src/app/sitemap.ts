@@ -2,7 +2,17 @@ import type { MetadataRoute } from "next";
 import { localePath, siteBaseUrl } from "@/i18n/config";
 import { getNotices, getServices, getWorks } from "@/data/loaders";
 
-const HUBS = ["/", "/seva", "/karbhar", "/jalyukta", "/gaav", "/sampark", "/policies"];
+const HUBS = [
+  "/",
+  "/seva",
+  "/karbhar",
+  "/jalyukta",
+  "/jalyukta/drought-resilience",
+  "/gaav",
+  "/gaav/agriculture",
+  "/sampark",
+  "/policies",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = siteBaseUrl() ?? "https://nalavane-gram-panchayat.vercel.app";
@@ -12,13 +22,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getWorks().items.map((w) => `/karbhar/works/${w.id}`),
     ...getNotices().regionalPress.map((n) => `/karbhar/notices/${n.id}`),
   ];
-  const now = new Date();
+
   return all.flatMap((bare) => {
-    const mrUrl = `${origin}${localePath("mr", bare)}`;
-    const enUrl = `${origin}${localePath("en", bare)}`;
+    const mrRel = localePath("mr", bare);
+    const enRel = localePath("en", bare);
+    const mrUrl = mrRel === "/" ? origin : `${origin}${mrRel}`;
+    const enUrl = `${origin}${enRel}`;
+    const alternates = {
+      languages: {
+        mr: mrUrl,
+        en: enUrl,
+        "x-default": mrUrl,
+      },
+    };
     return [
-      { url: mrUrl, lastModified: now, alternates: { languages: { mr: mrUrl, en: enUrl } } },
-      { url: enUrl, lastModified: now, alternates: { languages: { mr: mrUrl, en: enUrl } } },
+      { url: mrUrl, alternates },
+      { url: enUrl, alternates },
     ];
   });
 }

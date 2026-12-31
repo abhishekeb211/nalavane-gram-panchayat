@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
-import { buildAlternates, isLocale, pickText, type Locale } from "@/i18n/config";
+import { buildAlternates, isLocale, localePath, pickText, type Locale } from "@/i18n/config";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { getDictionary, getWaterStory } from "@/data/loaders";
 import { ScrollyWatershed } from "@/components/jalyukta/ScrollyWatershed";
@@ -88,6 +88,21 @@ export default async function JalyuktaPage({ params }: { params: Promise<{ local
       </header>
 
       <ScrollyWatershed lang={lang} dict={dict} steps={w.steps} />
+
+      <div className="flex flex-wrap gap-3">
+        <a
+          href={localePath(lang, "/jalyukta/drought-resilience")}
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-5 py-2 text-xs font-bold text-[#075985] shadow-sm transition hover:bg-[#E0F2FE]"
+        >
+          {lang === "mr" ? "दुष्काळ व पाणीटंचाई माहिती पहा →" : "Read Drought Resilience Guide →"}
+        </a>
+        <a
+          href={localePath(lang, "/gaav/agriculture")}
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-5 py-2 text-xs font-bold text-[#065F46] shadow-sm transition hover:bg-[#D1FAE5]"
+        >
+          {lang === "mr" ? "नळवणे शेती व ठिबक सिंचन →" : "Agriculture & Drip Irrigation →"}
+        </a>
+      </div>
 
       {/* 12-Month Hydrograph */}
       <section id="hydrograph" className="sm-card space-y-6 p-6 sm:p-8">

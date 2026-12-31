@@ -13,7 +13,19 @@ export function proxy(request: NextRequest) {
   if (pathname === "/mr" || pathname.startsWith("/mr/")) {
     const stripped = pathname.replace(/^\/mr(?=\/|$)/, "") || "/";
     const url = request.nextUrl.clone();
-    url.pathname = stripped;
+    url.pathname = stripped === "/village" ? "/gaav" : stripped;
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (pathname === "/village" || pathname === "/village/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/gaav";
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (pathname === "/en/village" || pathname === "/en/village/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/en/gaav";
     return NextResponse.redirect(url, 308);
   }
 

@@ -70,8 +70,11 @@ export function siteBaseUrl(): string | null {
 }
 
 export function buildAlternates(lang: Locale, barePath: string): Metadata["alternates"] {
-  const mr = localePath("mr", barePath);
-  const en = localePath("en", barePath);
+  const origin = siteBaseUrl() ?? "https://nalavane-gram-panchayat.vercel.app";
+  const mrRel = localePath("mr", barePath);
+  const enRel = localePath("en", barePath);
+  const mr = mrRel === "/" ? origin : `${origin}${mrRel}`;
+  const en = `${origin}${enRel}`;
   return {
     canonical: lang === "en" ? en : mr,
     languages: { mr, en, "x-default": mr },

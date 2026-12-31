@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { buildAlternates, isLocale, pickText, type Locale } from "@/i18n/config";
+import { buildAlternates, isLocale, localePath, pickText, type Locale } from "@/i18n/config";
 import { formatDigits, formatNumber } from "@/i18n/format";
 import { getDictionary, getFacilities, getGallery, getTourism, getVillage } from "@/data/loaders";
 import { SourceChip } from "@/components/ui/SourceChip";
@@ -53,6 +53,7 @@ export default async function GaavPage({ params }: { params: Promise<{ locale: s
             { href: "#facilities", label: dict.gaav.secFacilities },
             { href: "#heritage", label: dict.gaav.secHeritage },
             { href: "#gallery", label: dict.gaav.secGallery },
+            { href: localePath(lang, "/gaav/agriculture"), label: lang === "mr" ? "शेती व ठिबक सिंचन" : "Agriculture" },
           ].map((l) => (
             <a
               key={l.href}
